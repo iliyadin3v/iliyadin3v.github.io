@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-17T18:00:00Z",
+  "generatedAt": "2026-12-08T14:06:47Z",
   "title": "Design System: Iliya Dinev, Product Designer",
   "extensions": {
     "rootTokens": [
@@ -258,7 +258,7 @@
       },
       "mono": {
         "displayName": "Mono",
-        "purpose": "Times and indices only."
+        "purpose": "Times and indices only: years, step indices, the numbered pins on the How I work line, case-study table-of-contents and finding numbers."
       }
     },
     "shadows": [
@@ -338,6 +338,31 @@
         "name": "view-transition",
         "value": "260ms root, 380ms shot",
         "purpose": "Cross-document transition from a work preview to its case study."
+      },
+      {
+        "name": "nav-bar-spring",
+        "value": "spring, stiffness 220, damping 30, mass 0.8",
+        "purpose": "The active-link bar moving between header links; the only spring on the site."
+      },
+      {
+        "name": "smooth-scroll",
+        "value": "Lenis lerp 0.14, wheel only (touch stays native)",
+        "purpose": "Light wheel smoothing; removed under reduced motion."
+      },
+      {
+        "name": "link-glide",
+        "value": "1.6s ease-in-out (cubic)",
+        "purpose": "In-page link clicks gliding to their section; jumps under reduced motion."
+      },
+      {
+        "name": "hiw-plan",
+        "value": "rule 1100ms ease-out, then rings and words 240ms apart",
+        "purpose": "How I work plan entrance: the ruled line draws left to right and each step arrives as it passes."
+      },
+      {
+        "name": "hiw-pen",
+        "value": "2600ms linear, each segment timed by its length",
+        "purpose": "How I work real line drawn like a pen; each pin set down as the pen passes its knot."
       }
     ],
     "breakpoints": [
@@ -392,7 +417,7 @@
       "name": "Header Navigation",
       "kind": "nav",
       "refersTo": "nav-button",
-      "description": "Sticky 60px bar over night: wide wordmark, then control-style links on the right with a lavender bar under the active link. No clock, no language switch (the site is English only) and no CV: the CV lives in the contact section.",
+      "description": "Sticky 60px bar that takes the ground beneath it: wide wordmark, then control-style links on the right with an accent bar under the active link that springs between links. No clock, no language switch (the site is English only) and no CV: the CV lives in the contact section. At 640px and below the links move into a full-screen menu behind a Menu button.",
       "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-mark\" href=\"#\">Iliya Dinev</a><div class=\"ds-nav-links\"><a href=\"#\" aria-current=\"page\">Work</a><a href=\"#\">About</a><a href=\"#\">Contact</a></div></nav>",
       "css": ".ds-nav { display: flex; align-items: center; gap: 16px; height: 60px; padding: 0 24px; background: oklch(15% 0.01 270); color: oklch(95% 0.006 85); font-family: var(--font-sans); } .ds-nav-mark { font-size: 1.0625rem; font-weight: 700; font-stretch: 118%; letter-spacing: -0.02em; color: inherit; text-decoration: none; } .ds-nav-mark:hover { color: oklch(81% 0.1 295); } .ds-nav-links { display: flex; align-items: center; gap: 12px; margin-left: auto; } .ds-nav-links a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 0.9375rem; font-weight: 520; font-stretch: 104%; color: oklch(78% 0.008 270); text-decoration: none; transition: color 200ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-nav-links a:hover, .ds-nav-links a[aria-current] { color: oklch(95% 0.006 85); } .ds-nav-links a[aria-current]::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: 6px; height: 2px; background: oklch(81% 0.1 295); } .ds-nav a:focus-visible { outline: 2px solid oklch(81% 0.1 295); outline-offset: 3px; }"
     },
@@ -418,6 +443,13 @@
       "description": "Pillar proof lines marked with short lavender dashes instead of bullets.",
       "html": "<ul class=\"ds-proof\"><li>Design system of 40+ components with tokens</li><li>Per-tenant theming and light/dark</li></ul>",
       "css": ".ds-proof { list-style: none; margin: 0; padding: 16px; display: grid; gap: 8px; background: oklch(15% 0.01 270); color: oklch(78% 0.008 270); font-family: var(--font-sans); font-size: 0.9375rem; } .ds-proof li { position: relative; padding-left: 18px; } .ds-proof li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 8px; height: 2px; background: oklch(81% 0.1 295); }"
+    },
+    {
+      "name": "Knot Pin",
+      "kind": "custom",
+      "description": "How I work on Plater: a numbered round pin in each knot of the hand-drawn line. Hairline ring on night; hover lights the ring; pressed fills lavender with graphite numerals and shows that knot's note.",
+      "html": "<button class=\"ds-pin\" type=\"button\" aria-pressed=\"false\"><span>1</span></button> <button class=\"ds-pin\" type=\"button\" aria-pressed=\"true\"><span>2</span></button>",
+      "css": ".ds-pin { position: relative; display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 1.5px solid oklch(66% 0.01 270); border-radius: 50%; background: oklch(15% 0.01 270); color: oklch(78% 0.008 270); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 560; font-stretch: 87.5%; line-height: 1; cursor: pointer; transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms cubic-bezier(0.2, 0.7, 0.2, 1), background-color 320ms cubic-bezier(0.2, 0.7, 0.2, 1), color 320ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-pin::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; } .ds-pin:hover { border-color: oklch(81% 0.1 295); color: oklch(95% 0.006 85); transform: scale(1.1); } .ds-pin[aria-pressed='true'] { border-color: oklch(81% 0.1 295); background: oklch(81% 0.1 295); color: oklch(15% 0.01 270); transform: scale(1.12); } .ds-pin:active { transform: scale(0.96); transition-duration: 140ms; } .ds-pin:focus-visible { outline: 2px solid oklch(81% 0.1 295); outline-offset: 4px; }"
     },
     {
       "name": "Findings Ledger Row",
@@ -472,6 +504,16 @@
         "name": "The Glass Belongs to the Parts Rule",
         "body": "Translucency describes only small 3D parts: the opening's glass card and toggle track, and in the pillar scenes the token selector and small component keys. Device screens and boards in those scenes are opaque night, and panels, cards, the header and every sheet stay opaque.",
         "section": "elevation"
+      },
+      {
+        "name": "The Frame Rule",
+        "body": "Every picture, and every 3D art panel, sits in the same frame: 8px corners (`--frame-r`), a 1px hairline drawn just outside its edge, and the ground's shadow (panel on night, sheet on paper). The hairline is dark on paper (`oklch(19% 0.01 270 / 0.1)`) and light on night (`oklch(95% 0.006 85 / 0.1)`), and doubles where the picture's own edge would melt into the ground: a light-edged picture on paper, a dark-edged one on night. The edge tone is measured at build time (`scripts/edge-tone.mjs`, stored as `edge` in images.json and set on the img as `data-edge`). Phone screens keep their device rounding inside the same hairline.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Light 3D Rule",
+        "body": "The 3D scenes stay cheap enough that scrolling never waits on them: motion is transform and opacity only (all of it runs on the compositor), soft shadows are painted (box-shadow, or a blur inside the SVG) rather than CSS `filter` blurs, which force 3D layers to be redrawn, and every art panel carries `content-visibility: auto` so off-screen scenes are skipped entirely. Each scene pauses its animations when its section leaves the screen, and all of them hold still while the page is being smooth-scrolled (`html.lenis-scrolling`), resuming when it settles.",
+        "section": "shapes"
       }
     ],
     "dos": [
@@ -480,7 +522,8 @@
       "Do use lavender (`oklch(81% 0.1 hue)`) for every accent on night, with graphite text on lavender fills, and the deeper violet (`oklch(54% 0.2 hue)`) for every accent on paper.",
       "Do set the name and big headings in Mona Sans 620 at 100% width, and keep reading text at normal width.",
       "Do separate groups with a single hairline rule before reaching for a panel.",
-      "Do animate with transforms and opacity only, pause off screen, and give every animation a still state under reduced motion."
+      "Do animate with transforms and opacity only, pause off screen, and give every animation a still state under reduced motion.",
+      "Do give every control a 40px tap area on touch screens (`pointer: coarse`), widening with padding and matching negative margin where the layout must not move, and keep text at 13px or larger on phones (the mono indices step up from 12px to 13px at 640px and below)."
     ],
     "donts": [
       "Don't use pill buttons; controls cap at 10px corners.",
