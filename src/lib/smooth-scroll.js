@@ -36,7 +36,10 @@ export function initSmoothScroll() {
     const link = e.target.closest('a[href]');
     if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
     const url = new URL(link.href, window.location.href);
-    if (url.origin !== window.location.origin || url.pathname !== window.location.pathname || url.search !== window.location.search) return;
+    // A link that names its own query is another page; one without (the name in the header) is
+    // this page even when the address carries tracking parameters.
+    if (url.origin !== window.location.origin || url.pathname !== window.location.pathname) return;
+    if (url.search && url.search !== window.location.search) return;
     if (!url.hash) {
       if (link.getAttribute('href').includes('#')) return;
       e.preventDefault();

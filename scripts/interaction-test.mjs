@@ -117,6 +117,12 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
   await page.click('.wordmark');
   await page.waitForTimeout(2100);
   ok('the name glides back to the top without reloading', await page.evaluate(() => window.__samePage === true && scrollY < 2 && location.pathname === '/'));
+  await page.goto(BASE + '/?utm_source=test', { waitUntil: 'networkidle' });
+  await page.evaluate(() => { window.__samePage = true; window.scrollTo({ top: document.getElementById('about').offsetTop, behavior: 'instant' }); });
+  await page.waitForTimeout(400);
+  await page.click('.wordmark');
+  await page.waitForTimeout(2100);
+  ok('the name glides to the top even with tracking parameters in the address', await page.evaluate(() => window.__samePage === true && scrollY < 2));
 
   ok('no page errors (home)', errors.length === 0, errors.join(' | '));
   await ctx.close();
