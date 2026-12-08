@@ -1,133 +1,47 @@
 import { useEffect, useRef, useState } from 'react';
 import './HowIWork.css';
+import { buildLine } from './hiwLine.js';
 
 /* "How I work on Plater": the plan as four straight steps on a ruled line, then the same work as it
-   really went, drawn as one line that knots once per step. A step and its knot are one selection:
+   really went, drawn as one line that loops once per step. A step and its loop are one selection:
    pick either and both light up, and the note under the line says what actually happened.
 
-   The line is built here, not drawn in a tool: each knot is an ellipse the pen goes round once,
-   entering low on the left and crossing its own stroke on the way out, and the points are joined
-   with a Catmull-Rom spline. Wide screens and phones get their own proportions (phones need
-   bigger knots on a shorter line), from the same recipe. */
+   The line is one continuous curve (see hiwLine.js), so it bends without a corner anywhere. Each
+   knot is set by where it sits (c), how much of the line it takes (half), how far the pen swings
+   back (back: about 0.6 of half on wide screens, rounder still on phones), how high it climbs (h),
+   which side of the line it falls on (up) and how far it leans. Wide screens and phones get their
+   own proportions: phones need bigger loops on a shorter line, so each pin has room inside its loop
+   down to a 320px screen. */
 
 const WIDE = {
   w: 1280,
   y: 150,
-  lead: [[4, 150], [90, 151], [168, 149]],
+  from: 6,
+  to: 1274,
+  drift: 5,
+  waves: [{ c: 750, half: 80, h: 30 }],
   knots: [
-    { cx: 318, rx: 58, ry: 52, up: true, tilt: -10 },
-    { cx: 590, rx: 42, ry: 36, up: false, tilt: 8, before: [[470, 146]] },
-    { cx: 960, rx: 40, ry: 56, up: true, tilt: 12, pre: false, before: [[702, 142], [742, 166], [778, 206], [812, 222], [848, 210], [880, 190]] },
-    { cx: 1106, rx: 33, ry: 28, up: true, tilt: -6, before: [[1034, 150]] },
+    { c: 290, half: 100, back: 62, h: 118, up: true, lean: 0.1 },
+    { c: 560, half: 95, back: 59, h: 104, up: false, lean: -0.12 },
+    { c: 930, half: 92, back: 57, h: 128, up: true, lean: -0.14 },
+    { c: 1115, half: 88, back: 55, h: 100, up: true, lean: 0.12 },
   ],
-  tail: [[1200, 150], [1238, 150], [1276, 150]],
 };
 
 const NARROW = {
   w: 400,
   y: 120,
-  lead: [[3, 120]],
+  from: 4,
+  to: 396,
+  drift: 2,
+  waves: [],
   knots: [
-    { cx: 66, rx: 34, ry: 36, up: true, tilt: -8, post: false },
-    { cx: 168, rx: 30, ry: 30, up: false, tilt: 8, pre: false, post: false },
-    { cx: 262, rx: 26, ry: 40, up: true, tilt: 10, pre: false },
-    { cx: 345, rx: 22, ry: 22, up: true, tilt: -6, pre: false },
+    { c: 60, half: 46, back: 38, h: 70, up: true, lean: 0.08 },
+    { c: 153, half: 46, back: 38, h: 64, up: false, lean: -0.08 },
+    { c: 246, half: 46, back: 38, h: 76, up: true, lean: -0.1 },
+    { c: 339, half: 45, back: 37, h: 66, up: true, lean: 0.08 },
   ],
-  tail: [[397, 120]],
 };
-
-// One knot, the way a pen writes a cursive loop: from the line it dips a little, rises into the
-// ellipse, goes up its right side, over the top and down its left, then leaves heading down and to
-// the right, crossing its own way in, and settles back on the line. `up: false` mirrors it below
-// the line; `tilt` leans the ellipse so no two knots look stamped.
-function knotPoints({ cx, rx, ry, up, tilt = 0, pre = true, post = true }, y) {
-  const cy = y - 0.95 * ry;
-  const t = (tilt * Math.PI) / 180;
-  const lean = ([x, yy]) => [cx + (x - cx) * Math.cos(t) - (yy - cy) * Math.sin(t), cy + (x - cx) * Math.sin(t) + (yy - cy) * Math.cos(t)];
-  const flip = ([x, yy]) => (up ? [x, yy] : [x, 2 * y - yy]);
-  const pts = [];
-  if (pre) pts.push([cx - 1.5 * rx, y]);
-  pts.push([cx - 0.72 * rx, y + 0.62 * ry]);
-  for (let deg = 60; deg >= -240; deg -= 30) {
-    const a = (deg * Math.PI) / 180;
-    pts.push(lean([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]));
-  }
-  pts.push([cx + 0.72 * rx, y + 0.62 * ry]);
-  if (post) pts.push([cx + 1.5 * rx, y]);
-  return { pts: pts.map(flip), center: flip([cx, cy]) };
-}
-
-const f = (n) => Math.round(n * 10) / 10;
-
-function cubicLength(p0, c1, c2, p3) {
-  let len = 0;
-  let prev = p0;
-  for (let i = 1; i <= 10; i++) {
-    const t = i / 10;
-    const u = 1 - t;
-    const x = u * u * u * p0[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * p3[0];
-    const yy = u * u * u * p0[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * p3[1];
-    len += Math.hypot(x - prev[0], yy - prev[1]);
-    prev = [x, yy];
-  }
-  return len;
-}
-
-// Points in order, tagged by part: 'lead', a knot index, a connector before a knot, or 'tail'. The
-// spline runs through every point; each part becomes its own path so a knot can light up alone.
-function buildLine(spec) {
-  const pts = [];
-  const part = [];
-  const push = (list, tag) => list.forEach((p) => (pts.push(p), part.push(tag)));
-  push(spec.lead, 'lead');
-  const centers = [];
-  spec.knots.forEach((k, i) => {
-    if (k.before) push(k.before, 'lead');
-    const { pts: kp, center } = knotPoints(k, spec.y);
-    push(kp, i);
-    centers.push(center);
-  });
-  push(spec.tail, 'tail');
-
-  // Uniform Catmull-Rom to cubic Bézier, one curve per pair of points. A curve belongs to a knot only
-  // when both its ends do, so each knot path starts where the pen leaves the line and ends where it
-  // rejoins it; everything between knots is connector, and the last stretch is the tail.
-  const at = (i) => pts[Math.max(0, Math.min(pts.length - 1, i))];
-  const parts = [];
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = at(i - 1);
-    const p1 = at(i);
-    const p2 = at(i + 1);
-    const p3 = at(i + 2);
-    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-    const tag = part[i] === part[i + 1] ? part[i] : part[i + 1] === 'tail' ? 'tail' : 'lead';
-    const last = parts[parts.length - 1];
-    const seg = `C${f(c1[0])} ${f(c1[1])} ${f(c2[0])} ${f(c2[1])} ${f(p2[0])} ${f(p2[1])}`;
-    const len = cubicLength(p1, c1, c2, p2);
-    if (last && last.tag === tag) {
-      last.d += seg;
-      last.len += len;
-    } else parts.push({ tag, d: `M${f(p1[0])} ${f(p1[1])}${seg}`, len });
-  }
-  // Timing for the draw: each part takes its share of the whole stroke, at one steady pen speed.
-  const total = parts.reduce((s, p) => s + p.len, 0);
-  let run = 0;
-  for (const p of parts) {
-    p.start = run / total;
-    p.share = p.len / total;
-    run += p.len;
-  }
-  const knotAt = spec.knots.map((_, i) => {
-    const p = parts.find((q) => q.tag === i);
-    return p.start + p.share * 0.55;
-  });
-  // The box hugs the drawing: from just above the highest loop to just below the lowest.
-  const ys = pts.map((p) => p[1]);
-  const top = Math.floor(Math.min(...ys) - 14);
-  const h = Math.ceil(Math.max(...ys) + 14) - top;
-  return { ...spec, parts, centers, knotAt, top, h };
-}
 
 const LINES = { wide: buildLine(WIDE), narrow: buildLine(NARROW) };
 const DRAW_MS = 2600;
@@ -171,11 +85,11 @@ function Line({ line, which, active }) {
           style={{ '--d': `${Math.round(p.start * DRAW_MS)}ms`, '--t': `${Math.max(1, Math.round(p.share * DRAW_MS))}ms` }}
         />
       ))}
-      <circle className="hiw-line__start" cx={line.lead[0][0] + 3} cy={line.y} r={line.w > 600 ? 5 : 4.5} />
+      <circle className="hiw-line__start" cx={line.start[0]} cy={line.start[1]} r={line.w > 600 ? 5 : 4.5} />
       <circle
         className="hiw-line__end"
-        cx={line.tail[line.tail.length - 1][0] - 4}
-        cy={line.y}
+        cx={line.end[0]}
+        cy={line.end[1]}
         r={line.w > 600 ? 6 : 5.5}
         style={{ '--d': `${DRAW_MS}ms` }}
       />
