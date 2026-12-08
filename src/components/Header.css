@@ -81,7 +81,8 @@
 .nav__link[aria-current] {
   color: var(--h-fg);
 }
-.nav__cv {
+/* Outlined controls in the bar: Contact on wide screens, Menu on phones */
+.nav__boxed {
   border: 1px solid var(--h-line);
   border-radius: var(--radius-small);
   min-height: 36px;
@@ -90,7 +91,10 @@
   color: var(--h-fg);
   transition: border-color var(--dur-hover) var(--ease), color var(--dur-hover) var(--ease);
 }
-.nav__cv:hover {
+.nav__boxed[aria-current] {
+  border-color: var(--h-accent);
+}
+.nav__boxed:hover {
   border-color: var(--h-accent);
   color: var(--h-accent);
 }
@@ -104,11 +108,6 @@
   opacity: 0;
 }
 
-@media (max-width: 640px) {
-  .nav__cv {
-    margin-left: 2px;
-  }
-}
 @media (max-width: 420px) {
   .wordmark__name {
     font-stretch: 100%;
@@ -134,11 +133,8 @@
     padding: 0 5px;
     font-size: 0.875rem;
   }
-  .nav__cv {
-    padding: 0 7px;
-  }
 }
-/* The narrowest phones: CV keeps its label but drops the icon, and spacing tightens a little */
+/* The narrowest phones: spacing tightens a little */
 @media (max-width: 380px) {
   .wordmark__name {
     font-size: 0.9375rem;
@@ -146,15 +142,6 @@
   .nav__link {
     padding: 0 4px;
     font-size: 0.8125rem;
-  }
-  .nav__cv svg {
-    display: none;
-  }
-}
-/* Phones: bordered buttons keep their labels and drop the icons */
-@media (max-width: 560px) {
-  .nav__cv svg {
-    display: none;
   }
 }
 
@@ -210,11 +197,17 @@
   overscroll-behavior: contain;
   animation: menu-in var(--dur-move) var(--ease-out) both;
 }
+/* The sheet's top edge is the only rule above the links */
 .menu-sheet__list {
   list-style: none;
   padding: 0;
   margin: 0;
-  border-top: 1px solid var(--h-rule);
+}
+/* The links drop in one after another, then the contact details */
+.menu-sheet__list li,
+.menu-sheet__contact {
+  animation: menu-item-in 420ms var(--ease-out) both;
+  animation-delay: calc(40ms + var(--i, 0) * 55ms);
 }
 .menu-sheet__link {
   display: flex;
@@ -230,6 +223,55 @@
 .menu-sheet__link[aria-current] {
   color: var(--h-accent);
 }
+/* Email and profiles sit at the foot of the sheet, where the thumb is */
+.menu-sheet__contact {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.menu-sheet__email {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: var(--text-body);
+  font-weight: 560;
+  color: var(--h-fg);
+  text-decoration: underline;
+  text-decoration-color: var(--h-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color var(--dur-hover) var(--ease), text-decoration-color var(--dur-hover) var(--ease);
+}
+.menu-sheet__out {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(var(--s-4), 6vw, var(--s-5));
+}
+.menu-sheet__out a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: var(--text-small);
+  font-weight: 520;
+  color: var(--h-fg-2);
+  text-decoration: none;
+  transition: color var(--dur-hover) var(--ease);
+}
+.menu-sheet__email:hover {
+  color: var(--h-accent);
+  text-decoration-color: currentColor;
+}
+.menu-sheet__out a:hover {
+  color: var(--h-fg);
+}
 /* only the root: locking body too would unstick the header (see lockScroll in Header.jsx) */
 html.menu-open {
   overflow: hidden;
@@ -237,11 +279,18 @@ html.menu-open {
 @keyframes menu-in {
   from {
     opacity: 0;
-    transform: translateY(-8px);
+  }
+}
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .menu-sheet {
+  .menu-sheet,
+  .menu-sheet__list li,
+  .menu-sheet__contact {
     animation: none;
   }
 }
@@ -267,7 +316,7 @@ html.menu-open {
 
 /* Touch screens wider than a phone (tablets): bordered buttons are 40px tall */
 @media (pointer: coarse) {
-  .nav__cv {
+  .nav__boxed {
     min-height: 40px;
   }
 }

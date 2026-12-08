@@ -2,11 +2,14 @@ import { useLayoutEffect, useEffect, useRef, useState } from 'react';
 import { m } from 'motion/react';
 import { useActiveSection, useScrolled } from '../lib/hooks.js';
 import { useSite } from '../i18n/index.jsx';
+import { Icon } from './Icon.jsx';
 import './Header.css';
 
 const useIsoLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 const NAV = ['work', 'about', 'contact'];
+// Contact is the one action in the bar: it gets a thin outline instead of the sliding bar.
+const BOXED = 'contact';
 
 // Which ground (night pass or paper) sits under the header right now.
 function useGroundUnderHeader(initial) {
@@ -52,7 +55,8 @@ function lockScroll(on) {
 }
 
 export function Header({ page = 'home' }) {
-  const { t } = useSite();
+  const { content, t } = useSite();
+  const { person } = content;
   const scrolled = useScrolled();
   const ground = useGroundUnderHeader('night');
   const sectionActive = useActiveSection(page === 'home' ? NAV : ['contact']);
@@ -61,12 +65,14 @@ export function Header({ page = 'home' }) {
   const listRef = useRef(null);
   const [bar, setBar] = useState(null);
 
-  // Measure the active link so the pencil bar can slide between links.
+  // Measure the active link so the pencil bar can slide between links. On the outlined Contact the
+  // bar fades out where it is; the outline turns lavender instead.
   useIsoLayout(() => {
     const measure = () => {
       const list = listRef.current;
       const el = list?.querySelector(`[data-nav="${active}"]`);
       if (!list || !el) return setBar(null);
+      if (active === BOXED) return setBar((b) => (b ? { ...b, off: true } : null));
       const a = list.getBoundingClientRect();
       const b = el.getBoundingClientRect();
       setBar({ x: b.left - a.left, w: b.width });
@@ -116,7 +122,8 @@ export function Header({ page = 'home' }) {
         {t.skip}
       </a>
       <div className="page site-header__row">
-        <a className="wordmark" href="/" aria-label={t.home}>
+        {/* On the home page the name glides back to the top instead of reloading (smooth-scroll.js). */}
+        <a className="wordmark" href="/" aria-label={t.home} onClick={open ? closeMenu : undefined}>
           <span className="wordmark__name">Iliya Dinev</span>
         </a>
         <nav aria-label={t.navLabel}>
@@ -124,7 +131,7 @@ export function Header({ page = 'home' }) {
             {NAV.map((id) => (
               <li key={id}>
                 <a
-                  className="nav__link"
+                  className={id === BOXED ? 'nav__link nav__boxed' : 'nav__link'}
                   data-nav={id}
                   href={href(id)}
                   aria-current={active === id ? (page === 'home' ? 'location' : 'page') : undefined}
@@ -138,7 +145,7 @@ export function Header({ page = 'home' }) {
                 aria-hidden="true"
                 className="nav__bar"
                 initial={false}
-                animate={{ x: bar.x, width: bar.w, opacity: 1 }}
+                animate={{ x: bar.x, width: bar.w, opacity: bar.off ? 0 : 1 }}
                 transition={{ type: 'spring', stiffness: 220, damping: 30, mass: 0.8 }}
               />
             ) : null}
@@ -147,7 +154,7 @@ export function Header({ page = 'home' }) {
         <button
           ref={menuBtnRef}
           type="button"
-          className="nav__link nav__cv menu-btn"
+          className="nav__link nav__boxed menu-btn"
           aria-expanded={open}
           aria-controls="site-menu"
           onClick={() => setOpen((v) => !v)}
@@ -163,8 +170,8 @@ export function Header({ page = 'home' }) {
         <div className="menu-sheet" id="site-menu" ref={sheetRef} data-lenis-prevent>
           <nav aria-label={t.navLabel}>
             <ul className="menu-sheet__list">
-              {NAV.map((id) => (
-                <li key={id}>
+              {NAV.map((id, i) => (
+                <li key={id} style={{ '--i': i }}>
                   <a
                     className="menu-sheet__link"
                     href={href(id)}
@@ -177,6 +184,20 @@ export function Header({ page = 'home' }) {
               ))}
             </ul>
           </nav>
+          <div className="menu-sheet__contact" style={{ '--i': NAV.length }}>
+            <a className="menu-sheet__email" href={`mailto:${person.email}`}>
+              {person.email}
+            </a>
+            <ul className="menu-sheet__out">
+              {person.links.map((l) => (
+                <li key={l.label}>
+                  <a href={l.href} rel="noopener">
+                    {l.label} <Icon name="external" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       ) : null}
     </header>

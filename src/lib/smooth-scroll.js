@@ -7,6 +7,8 @@ import 'lenis/dist/lenis.css';
 // off-screen scenes are skipped (content-visibility), and the header reads its ground from an
 // IntersectionObserver instead of measuring on scroll.
 // In-page links glide to their target over 1.6s, clear the sticky header, and move focus there.
+// A link to the page you are on (the name in the header, on the home page) glides back to the top
+// instead of reloading it.
 const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const DURATION = 1.6;
 
@@ -31,10 +33,18 @@ export function initSmoothScroll() {
 
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const link = e.target.closest('a[href*="#"]');
-    if (!link) return;
+    const link = e.target.closest('a[href]');
+    if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
     const url = new URL(link.href, window.location.href);
-    if (url.origin !== window.location.origin || url.pathname !== window.location.pathname || !url.hash) return;
+    if (url.origin !== window.location.origin || url.pathname !== window.location.pathname || url.search !== window.location.search) return;
+    if (!url.hash) {
+      if (link.getAttribute('href').includes('#')) return;
+      e.preventDefault();
+      if (lenis) lenis.scrollTo(0, { duration: DURATION, easing: easeInOutCubic });
+      else window.scrollTo({ top: 0, behavior: 'instant' });
+      if (window.location.hash) window.history.pushState(null, '', url.pathname + url.search);
+      return;
+    }
     const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
     if (!target) return;
     e.preventDefault();

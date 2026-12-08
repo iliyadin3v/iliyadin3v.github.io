@@ -109,6 +109,15 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
   await page.waitForTimeout(200);
   ok('copy button copies and says so', (await page.textContent('.copy-btn')).includes('Copied'));
 
+  // The bar: Contact is the one outlined link, and the name takes you back to the top without a reload
+  const boxed = await page.evaluate(() => [...document.querySelectorAll('.site-header nav .nav__link')].map((a) => { const cs = getComputedStyle(a); return [a.dataset.nav, cs.borderTopWidth, parseFloat(cs.borderTopLeftRadius)]; }));
+  ok('Contact is the one outlined link in the bar', boxed.every(([id, bw, r]) => (id === 'contact' ? bw === '1px' && r > 0 && r <= 10 : bw === '0px')), JSON.stringify(boxed));
+  await page.evaluate(() => { window.__samePage = true; window.scrollTo({ top: document.getElementById('about').offsetTop, behavior: 'instant' }); });
+  await page.waitForTimeout(400);
+  await page.click('.wordmark');
+  await page.waitForTimeout(2100);
+  ok('the name glides back to the top without reloading', await page.evaluate(() => window.__samePage === true && scrollY < 2 && location.pathname === '/'));
+
   ok('no page errors (home)', errors.length === 0, errors.join(' | '));
   await ctx.close();
 }
@@ -128,6 +137,11 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
   await page.waitForSelector('#site-menu');
   ok('menu opens with the three links and no CV', (await page.locator('#site-menu .menu-sheet__link').count()) === 3 && (await page.locator('#site-menu a[download]').count()) === 0 && (await page.getAttribute('.menu-btn', 'aria-expanded')) === 'true');
   ok('menu links are at least 56px tall', (await page.locator('#site-menu .menu-sheet__link').first().boundingBox()).height >= 56);
+  ok('menu ends with the email and the three profiles', (await page.locator('#site-menu .menu-sheet__email[href^="mailto:"]').count()) === 1 && (await page.locator('#site-menu .menu-sheet__out a').count()) === 3);
+  ok('one rule above the menu links', (await page.evaluate(() => getComputedStyle(document.querySelector('.menu-sheet__list')).borderTopWidth)) === '0px');
+  const delays = await page.evaluate(() => [...document.querySelectorAll('.menu-sheet__list li, .menu-sheet__contact')].map((e) => parseFloat(getComputedStyle(e).animationDelay)));
+  ok('menu links arrive one after another', delays.every((d, i) => i === 0 || d > delays[i - 1]), delays.join(' '));
+  ok('the profiles fit on one row at 390px', new Set(await page.evaluate(() => [...document.querySelectorAll('.menu-sheet__out a')].map((a) => Math.round(a.getBoundingClientRect().top)))).size === 1);
   ok('page under the menu does not scroll', await page.evaluate(() => document.documentElement.classList.contains('menu-open')));
   await page.keyboard.press('Escape');
   ok('Escape closes the menu and returns focus', (await page.locator('#site-menu').count()) === 0 && (await page.evaluate(() => document.activeElement?.classList.contains('menu-btn'))));
@@ -331,6 +345,14 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
   ok('reduced motion: pillar scenes hold still', (await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.target?.closest?.('.ik')).length)) === 0);
   ok('reduced motion: 3D name holds still', (await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.target?.closest?.('.nb')).length)) === 0);
   ok('reduced motion: no scroll smoothing on the page', (await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)) === 'auto');
+  await page.click('.wordmark');
+  await page.waitForTimeout(150);
+  ok('reduced motion: the name jumps straight to the top', await page.evaluate(() => scrollY < 2 && location.pathname === '/'));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(200);
+  await page.click('.menu-btn');
+  await page.waitForSelector('#site-menu');
+  ok('reduced motion: the phone menu appears without movement', (await page.evaluate(() => document.getAnimations().filter((a) => a.effect?.target?.closest?.('#site-menu')).length)) === 0);
   ok('no page errors (reduced motion)', errors.length === 0, errors.join(' | '));
   await ctx.close();
 }
