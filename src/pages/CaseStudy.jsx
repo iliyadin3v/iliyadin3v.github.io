@@ -9,7 +9,7 @@ import { CompareStates } from '../components/CompareStates.jsx';
 import { DecisionLens } from '../components/DecisionLens.jsx';
 import { OrderDemo } from '../components/OrderDemo.jsx';
 import { useActiveSection } from '../lib/hooks.js';
-import { useSite, localPath } from '../i18n/index.jsx';
+import { useSite } from '../i18n/index.jsx';
 import './CaseStudy.css';
 
 // Reusable case-study layout. Content comes from a data file (see src/content/plater.js);
@@ -426,7 +426,7 @@ const RENDER = {
 };
 
 export function CaseStudy({ slug }) {
-  const { content, lang, t } = useSite();
+  const { content, t } = useSite();
   const study = content[slug];
   const ids = study.sections.map((s) => s.id);
   const active = useActiveSection(ids, { rootMargin: '-30% 0px -60% 0px' });
@@ -438,7 +438,7 @@ export function CaseStudy({ slug }) {
       <main id="main" className="cs">
         <header className="cs-hero" data-ground="night">
           <div className="page">
-            <a className="cs-back link-arrow" href={localPath('/#work', lang)}>
+            <a className="cs-back link-arrow" href="/#work">
               <Icon name="arrow-left" /> {t.allWork}
             </a>
             <div className="cs-hero__grid">

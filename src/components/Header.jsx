@@ -1,8 +1,7 @@
 import { useLayoutEffect, useEffect, useRef, useState } from 'react';
 import { m } from 'motion/react';
-import { useActiveSection, useScrolled, useSofiaTime } from '../lib/hooks.js';
-import { Icon } from './Icon.jsx';
-import { useSite, localPath } from '../i18n/index.jsx';
+import { useActiveSection, useScrolled } from '../lib/hooks.js';
+import { useSite } from '../i18n/index.jsx';
 import './Header.css';
 
 const useIsoLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect;
@@ -52,25 +51,10 @@ function lockScroll(on) {
   window.dispatchEvent(new CustomEvent('site:scroll-lock', { detail: on }));
 }
 
-// One bordered language button: a globe and the language it switches to (BG on English pages, EN
-// on Bulgarian ones). It opens the same page in that language, at the top. The CV download lives
-// in the contact section only, not in the header.
-function LangButton() {
-  const { lang, path, t } = useSite();
-  const to = lang === 'bg' ? 'en' : 'bg';
-  return (
-    <a className="nav__link nav__cv lang-btn" href={localPath(path, to)} hrefLang={to} lang={to} aria-label={t.langName[to]}>
-      <Icon name="globe" size={14} />
-      {to.toUpperCase()}
-    </a>
-  );
-}
-
 export function Header({ page = 'home' }) {
-  const { lang, t } = useSite();
+  const { t } = useSite();
   const scrolled = useScrolled();
   const ground = useGroundUnderHeader('night');
-  const time = useSofiaTime();
   const sectionActive = useActiveSection(page === 'home' ? NAV : ['contact']);
   const active = page === 'home' ? sectionActive : sectionActive === 'contact' ? 'contact' : 'work';
   const listRef = useRef(null);
@@ -92,7 +76,7 @@ export function Header({ page = 'home' }) {
     return () => window.removeEventListener('resize', measure);
   }, [active]);
 
-  const href = (id) => (page === 'home' ? `#${id}` : localPath(`/#${id}`, lang));
+  const href = (id) => (page === 'home' ? `#${id}` : `/#${id}`);
 
   // Phones: the links live in a full-screen menu opened from the header. It closes on a link,
   // on Escape and when the screen grows past the phone layout; the page underneath does not scroll.
@@ -131,12 +115,9 @@ export function Header({ page = 'home' }) {
         {t.skip}
       </a>
       <div className="page site-header__row">
-        <a className="wordmark" href={localPath('/', lang)} aria-label={t.home}>
+        <a className="wordmark" href="/" aria-label={t.home}>
           <span className="wordmark__name">Iliya Dinev</span>
         </a>
-        <p className="nav-clock">
-          {t.clock} <time className="t-mono">{time}</time>
-        </p>
         <nav aria-label={t.navLabel}>
           <ul className="nav" ref={listRef}>
             {NAV.map((id) => (
@@ -162,7 +143,6 @@ export function Header({ page = 'home' }) {
             ) : null}
           </ul>
         </nav>
-        <LangButton />
         <button
           ref={menuBtnRef}
           type="button"

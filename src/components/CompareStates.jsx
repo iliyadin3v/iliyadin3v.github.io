@@ -21,7 +21,7 @@ function useTabKeys(count, index, set, refs) {
 }
 
 export function CompareStates({ section }) {
-  const { lang, t: tr } = useSite();
+  const { t: tr } = useSite();
   const { topics, states } = section;
   const [t, setT] = useState(0);
   const [s, setS] = useState(2); // start on "Shipped"
@@ -100,7 +100,7 @@ export function CompareStates({ section }) {
               <p className="quote__bg" lang="bg">
                 {topic.quote.bg}
               </p>
-              {lang === 'bg' ? null : <p className="quote__en">{topic.quote.en}</p>}
+              <p className="quote__en">{topic.quote.en}</p>
             </blockquote>
           ) : null}
           <a className="compare__finding link-arrow" href={`#finding-${topic.finding}`}>

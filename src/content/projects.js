@@ -97,34 +97,56 @@ export const archive = [
 ];
 
 // "One order": the pinned scroll scene. Every line is checked against the CV or plater.bg.
-export const orderScene = {
-  heading: 'One order, four people',
-  intro: 'A guest with a minute to spare, a cook with ten tickets on the rail, a waiter walking past, and the owner going through the week’s numbers the next morning. Plater has to make sense to all four.',
+// "How I work on Plater": the plan as four straight steps, then the same work as it really went,
+// drawn as a line with a knot per step. Every knot is a fact already told elsewhere on the site.
+export const platerProcess = {
+  ideal: { lead: 'How I work on Plater,', tail: 'in a perfect world' },
+  real: { lead: 'How I work on Plater,', tail: 'in the real world' },
   steps: [
     {
-      id: 'order-table',
-      station: 'Table',
-      art: 'table',
-      body: 'The guest scans the QR code and orders from the table without installing anything. Photos, add-ons and allergens, and one shared bill for the whole table.',
+      id: 'watch',
+      title: 'Watch',
+      body: 'See how the restaurant runs today: who takes the order, who cooks it, who carries the plate and who counts the money. Agree on what has to get better and how we’ll know it did.',
+      knot: {
+        title: 'Six problems, one homepage',
+        body: 'Two weeks of walking plater.bg turned up six problems, starting with a first screen that made five promises at once. The redesign started from that list.',
+      },
     },
     {
-      id: 'order-kitchen',
-      station: 'Kitchen',
-      art: 'kitchen',
-      body: 'The order lands on the kitchen board in the New column. One colour per state, so the board reads from a metre away.',
+      id: 'sketch',
+      title: 'Sketch and test',
+      body: 'Map the journey, sketch the flow and put rough prototypes in front of owners and waiting staff. Keep changing them until nobody gets stuck.',
+      knot: {
+        title: 'Four screens became two',
+        body: 'Eight sessions inside restaurants, with owners and waiting staff, sent the order flow back to the sketch. Taking an order went from four screens to two.',
+      },
     },
     {
-      id: 'order-waiter',
-      station: 'Waiter',
-      art: 'waiter',
-      body: 'The waiter’s phone shows when the order is ready and when the table asks for the bill, with everything on one card and one action.',
+      id: 'system',
+      title: 'Design the system',
+      body: 'Design every screen on one system: 40+ components with tokens, light and dark themes and a theme for each venue, so the developer builds straight from Figma.',
+      knot: {
+        title: 'Not what I proposed',
+        body: 'What shipped isn’t exactly what I designed. The live homepage went further than my proposal, and the contact form shipped simpler.',
+      },
     },
     {
-      id: 'order-owner',
-      station: 'Owner',
-      art: 'owner',
-      body: 'The owner runs the venue from the management panel: menu, staff, delivery zones with automatic fees. Every week an email report sums up the numbers, and one pilot restaurant now orders its stock from it.',
+      id: 'check',
+      title: 'Check, then repeat',
+      body: 'Review each build against the designs before it reaches a pilot venue. Watch how it’s used, fix what we got wrong, then start the next round.',
+      knot: {
+        title: 'Every two weeks, again',
+        body: 'Plater releases every two weeks, so the checking never really ends. I review each build before it reaches pilot venues, including a 100-table restaurant.',
+      },
     },
   ],
-  outro: 'Eight usability sessions inside restaurants changed this flow the most: taking an order went from four screens to two.',
+  start: 'June 2024',
+  end: 'Live at pilot venues',
+  hint: 'Select a knot in the line, or a step above, to see what really happened.',
+  story:
+    'Plater rarely follows the plan above. With a team of three and a release every two weeks, steps get swapped, squeezed or done twice, and that’s fine. The one thing I never skip is putting something in front of the people who will use it. I understand a problem best when I can watch someone try it.',
+  stance: {
+    text: 'If you need a designer who perfects one screen for a month, I’m probably not the right fit. If you need the whole product designed, built with the developers and checked where people use it,',
+    link: 'let’s talk.',
+  },
 };

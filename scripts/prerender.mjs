@@ -6,19 +6,15 @@ import path from 'node:path';
 
 const { render } = await import(pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href);
 const pages = [
-  ['home', 'dist/index.html', 'en'],
-  ['plater', 'dist/work/plater/index.html', 'en'],
-  ['vault', 'dist/work/vault/index.html', 'en'],
-  ['aura', 'dist/work/aura/index.html', 'en'],
-  ['home', 'dist/bg/index.html', 'bg'],
-  ['plater', 'dist/bg/work/plater/index.html', 'bg'],
-  ['vault', 'dist/bg/work/vault/index.html', 'bg'],
-  ['aura', 'dist/bg/work/aura/index.html', 'bg'],
-  ['404', 'dist/404.html', 'en'],
+  ['home', 'dist/index.html'],
+  ['plater', 'dist/work/plater/index.html'],
+  ['vault', 'dist/work/vault/index.html'],
+  ['aura', 'dist/work/aura/index.html'],
+  ['404', 'dist/404.html'],
 ];
-for (const [page, file, lang] of pages) {
+for (const [page, file] of pages) {
   const html = await readFile(file, 'utf8');
-  const out = html.replace('<div id="root"></div>', `<div id="root">${render(page, lang)}</div>`);
+  const out = html.replace('<div id="root"></div>', `<div id="root">${render(page)}</div>`);
   if (out === html) throw new Error(`root not found in ${file}`);
   await writeFile(file, out);
   console.log('prerendered', file);

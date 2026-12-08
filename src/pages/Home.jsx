@@ -50,14 +50,14 @@ function Hero() {
 }
 
 export function Home() {
-  const { pillars, selected, archive, orderScene, about } = useSite().content;
+  const { pillars, selected, archive, platerProcess, about } = useSite().content;
   return (
     <>
       <Header page="home" />
       <main id="main">
         <Hero />
         <Pillars items={pillars} />
-        <Work projects={selected} archive={archive} scene={orderScene} />
+        <Work projects={selected} archive={archive} process={platerProcess} />
         <About data={about} />
       </main>
       <Contact />

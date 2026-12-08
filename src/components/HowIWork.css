@@ -1,0 +1,508 @@
+/* ===== How I work on Plater: the plan, then the real line =====
+   Night ground, inside the Plater feature. The plan is ruled and straight; the real line is drawn
+   with a pen and knots once per step. One accent: lavender for the selected step and knot, the
+   tail of the line and its end. */
+.hiw {
+  padding-top: var(--section);
+}
+.hiw__h {
+  max-width: 22ch;
+  font-size: var(--text-h2);
+  font-stretch: var(--width-text);
+  font-weight: 620;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--on-night);
+  text-wrap: balance;
+}
+.hiw__h-tail {
+  color: var(--on-night-3);
+}
+
+/* ---------- The plan: four steps on one ruled line ---------- */
+.hiw-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hiw-steps::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--night-rule);
+  transform-origin: left center;
+}
+.hiw-step {
+  position: relative;
+  padding-top: 36px;
+}
+.hiw-step__node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--on-night-3);
+  border-radius: 50%;
+  background: var(--night);
+  transition: background-color var(--dur-move) var(--ease), border-color var(--dur-move) var(--ease), transform var(--dur-move) var(--ease-out);
+}
+.hiw-step[data-on] .hiw-step__node {
+  border-color: var(--accent-on-night);
+  background: var(--accent-on-night);
+  transform: scale(1.25);
+}
+.hiw-step__btn {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.hiw-step__btn:focus-visible {
+  outline-offset: 6px;
+  border-radius: var(--radius-small);
+}
+.hiw-step__n {
+  color: var(--on-night-3);
+  transition: color var(--dur-hover) var(--ease);
+}
+.hiw-step__title {
+  font-size: var(--text-h3);
+  font-weight: 620;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--on-night);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+  transition: color var(--dur-hover) var(--ease), text-decoration-color var(--dur-hover) var(--ease);
+}
+.hiw-step__btn:hover .hiw-step__title {
+  text-decoration-color: var(--accent-on-night);
+}
+.hiw-step[data-on] .hiw-step__title,
+.hiw-step[data-on] .hiw-step__n {
+  color: var(--accent-on-night);
+}
+.hiw-step__body {
+  max-width: 36ch;
+  margin-top: var(--s-3);
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--on-night-2);
+}
+
+/* the plan's entrance: the rule is drawn left to right and each step arrives as it passes */
+.hiw-ideal[data-anim='ready'] .hiw-steps::before {
+  transform: scaleX(0);
+}
+.hiw-ideal[data-anim='ready'] .hiw-step__node {
+  opacity: 0;
+  transform: scale(0.3);
+}
+.hiw-ideal[data-anim='ready'] .hiw-step__btn,
+.hiw-ideal[data-anim='ready'] .hiw-step__body {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.hiw-ideal[data-anim='play'] .hiw-steps::before {
+  transition: transform 1100ms var(--ease-out);
+}
+.hiw-ideal[data-anim='play'] .hiw-step__node {
+  transition: opacity 260ms var(--ease) calc(var(--i) * 240ms + 80ms), transform 520ms var(--ease-out) calc(var(--i) * 240ms + 80ms),
+    background-color var(--dur-move) var(--ease), border-color var(--dur-move) var(--ease);
+}
+.hiw-ideal[data-anim='play'] .hiw-step__btn,
+.hiw-ideal[data-anim='play'] .hiw-step__body {
+  transition: opacity 600ms var(--ease) calc(var(--i) * 240ms + 160ms), transform 700ms var(--ease-out) calc(var(--i) * 240ms + 160ms);
+}
+.hiw-ideal[data-anim='play'] .hiw-step__body {
+  transition-delay: calc(var(--i) * 240ms + 240ms);
+}
+
+/* ---------- The real line ---------- */
+.hiw-real {
+  margin-top: clamp(96px, 11vw, 176px);
+}
+.hiw-line {
+  margin-top: clamp(24px, 3.4vw, 48px);
+}
+.hiw-line__box {
+  position: relative;
+}
+.hiw-line__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.hiw-line__svg--narrow {
+  display: none;
+}
+.hiw-seg {
+  fill: none;
+  stroke: var(--on-night-3);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+  transition: stroke var(--dur-move) var(--ease), stroke-width var(--dur-move) var(--ease);
+}
+.hiw-seg[data-tail] {
+  stroke: var(--accent-on-night);
+}
+.hiw-seg[data-on] {
+  stroke: var(--accent-on-night);
+  stroke-width: 2.6;
+}
+.hiw-line__start {
+  fill: var(--night);
+  stroke: var(--on-night-3);
+  stroke-width: 1.6;
+}
+.hiw-line__end {
+  fill: var(--accent-on-night);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* a knot: a numbered pin in the eye of its loop */
+.hiw-pin {
+  --x: var(--wx);
+  --y: var(--wy);
+  --delay: var(--wd);
+  --pin: 30px;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  place-items: center;
+  width: var(--pin);
+  height: var(--pin);
+  margin: calc(var(--pin) / -2) 0 0 calc(var(--pin) / -2);
+  padding: 0;
+  border: 1.5px solid var(--on-night-3);
+  border-radius: 50%;
+  background: var(--night);
+  color: var(--on-night-2);
+  cursor: pointer;
+  transition: transform var(--dur-hover) var(--ease-out), border-color var(--dur-hover) var(--ease), background-color var(--dur-move) var(--ease),
+    color var(--dur-move) var(--ease);
+}
+.hiw-pin .t-mono {
+  font-size: 0.75rem;
+  font-weight: 560;
+  line-height: 1;
+}
+/* a target of at least 42px around the pin */
+.hiw-pin::after {
+  content: '';
+  position: absolute;
+  inset: calc((42px - var(--pin)) / -2);
+  border-radius: 50%;
+}
+/* the drawing scales down with the column; so do the pins, to stay inside their loops */
+@media (max-width: 1100px) {
+  .hiw-pin {
+    --pin: 26px;
+  }
+}
+.hiw-pin:hover {
+  border-color: var(--accent-on-night);
+  color: var(--on-night);
+  transform: scale(1.1);
+}
+.hiw-pin[aria-pressed='true'] {
+  border-color: var(--accent-on-night);
+  background: var(--accent-on-night);
+  color: var(--night);
+  transform: scale(1.12);
+}
+.hiw-pin:focus-visible {
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+.hiw-pin:active {
+  transform: scale(0.96);
+  transition-duration: var(--dur-press);
+}
+
+/* on wide screens the two ends are labelled right under the line's start and end dots */
+.hiw-line__ends {
+  position: absolute;
+  top: calc(var(--wbase) + 16px);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-4);
+  font-size: var(--text-label);
+  color: var(--on-night-3);
+  pointer-events: none;
+}
+.hiw-line__end-label {
+  color: var(--accent-on-night);
+  text-align: right;
+}
+
+/* the line's entrance: drawn at one pen speed, each pin set down as the pen passes its knot, the
+   end dot and labels last */
+.hiw-real[data-anim='ready'] .hiw-seg {
+  stroke-dashoffset: 1;
+  /* hidden outright until its turn, or the round cap leaves a dot where the dash waits */
+  opacity: 0;
+}
+.hiw-real[data-anim='play'] .hiw-seg {
+  transition: stroke-dashoffset var(--t) linear var(--d), opacity 0s linear var(--d), stroke var(--dur-move) var(--ease),
+    stroke-width var(--dur-move) var(--ease);
+}
+.hiw-real[data-anim='ready'] .hiw-pin {
+  opacity: 0;
+  transform: scale(0.4);
+}
+.hiw-real[data-anim='play'] .hiw-pin {
+  transition: opacity 240ms var(--ease) var(--delay), transform 520ms var(--ease-out) var(--delay), border-color var(--dur-hover) var(--ease),
+    background-color var(--dur-move) var(--ease), color var(--dur-move) var(--ease);
+}
+.hiw-real[data-anim='ready'] .hiw-line__end {
+  opacity: 0;
+  transform: scale(0.2);
+}
+.hiw-real[data-anim='play'] .hiw-line__end {
+  transition: opacity 200ms var(--ease) var(--d), transform 600ms var(--ease-out) var(--d);
+}
+.hiw-real[data-anim='ready'] .hiw-line__ends span {
+  opacity: 0;
+}
+.hiw-real[data-anim='play'] .hiw-line__ends span {
+  transition: opacity 500ms var(--ease) 200ms;
+}
+.hiw-real[data-anim='play'] .hiw-line__ends .hiw-line__end-label {
+  transition-delay: var(--draw);
+}
+
+/* ---------- What happened: one note at a time ---------- */
+.hiw-note {
+  --x: var(--wx);
+  --card: min(100%, 27rem);
+  display: grid;
+  margin-top: clamp(24px, 3vw, 40px);
+}
+.hiw-note__sizer,
+.hiw-note__live {
+  display: grid;
+  grid-area: 1 / 1;
+}
+.hiw-note__sizer {
+  visibility: hidden;
+}
+.hiw-note__sizer > * {
+  grid-area: 1 / 1;
+}
+.hiw-note__hint {
+  align-self: start;
+  font-size: var(--text-small);
+  color: var(--on-night-3);
+}
+.hiw-note__card {
+  align-self: start;
+  width: var(--card);
+  /* under its knot, kept inside the column */
+  margin-left: clamp(0px, calc(var(--x) - 15px), calc(100% - var(--card)));
+}
+.hiw-note__sizer .hiw-note__card {
+  margin-left: 0;
+}
+.hiw-note__live .hiw-note__card {
+  animation: hiw-note-in 360ms var(--ease-out) both;
+}
+.hiw-note__step {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  font-size: var(--text-label);
+  color: var(--on-night-3);
+}
+.hiw-note__step .t-mono {
+  color: var(--accent-on-night);
+}
+.hiw-note__title {
+  margin-top: var(--s-2);
+  font-size: var(--text-lede);
+  font-weight: 560;
+  line-height: 1.3;
+  color: var(--on-night);
+}
+.hiw-note__body {
+  margin-top: var(--s-2);
+  line-height: 1.6;
+  color: var(--on-night-2);
+}
+@keyframes hiw-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- The two closing paragraphs ---------- */
+.hiw-words {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  row-gap: var(--s-6);
+  margin-top: clamp(48px, 6vw, 88px);
+  font-size: var(--text-lede);
+  line-height: 1.45;
+}
+.hiw-words__story {
+  grid-column: 1 / span 6;
+  color: var(--on-night-2);
+}
+.hiw-words__stance {
+  grid-column: 8 / -1;
+  color: var(--on-night);
+}
+.hiw-words__link {
+  color: var(--accent-on-night);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+  transition: color var(--dur-hover) var(--ease);
+}
+.hiw-words__link:hover {
+  color: var(--accent-on-night-hover);
+}
+
+@media (max-width: 960px) {
+  .hiw-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--s-8);
+  }
+  .hiw-steps::before {
+    display: none;
+  }
+  .hiw-step {
+    padding-top: 30px;
+  }
+  /* two rows: each step carries its own piece of the rule */
+  .hiw-step::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 0;
+    right: calc(-1 * var(--col-gap));
+    height: 1px;
+    background: var(--night-rule);
+    transform-origin: left center;
+  }
+  .hiw-step:nth-child(even)::before {
+    right: 0;
+  }
+  .hiw-step__node {
+    z-index: 1;
+  }
+  .hiw-ideal[data-anim='ready'] .hiw-step::before {
+    transform: scaleX(0);
+  }
+  .hiw-ideal[data-anim='play'] .hiw-step::before {
+    transition: transform 700ms var(--ease-out) calc(var(--i) * 240ms);
+  }
+  .hiw-words__story,
+  .hiw-words__stance {
+    grid-column: 1 / -1;
+    max-width: 60ch;
+  }
+}
+
+/* Phones: the plan becomes a vertical rule; the real line switches to its phone proportions */
+@media (max-width: 640px) {
+  .hiw__h {
+    font-size: clamp(1.75rem, 1.1rem + 3.2vw, 2.25rem);
+  }
+  .hiw-steps {
+    --gap: var(--s-6);
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--gap);
+  }
+  .hiw-step {
+    padding: 0 0 0 32px;
+  }
+  .hiw-step__node {
+    top: 3px;
+  }
+  .hiw-step::before,
+  .hiw-step:nth-child(even)::before {
+    top: 14px;
+    left: 5px;
+    right: auto;
+    bottom: calc(-1 * var(--gap) - 3px);
+    width: 1px;
+    height: auto;
+    transform-origin: center top;
+  }
+  .hiw-step:last-child::before {
+    display: none;
+  }
+  .hiw-ideal[data-anim='ready'] .hiw-step::before {
+    transform: scaleY(0);
+  }
+  .hiw-step__btn {
+    gap: var(--s-1);
+  }
+  .hiw-step__body {
+    margin-top: var(--s-2);
+  }
+  .hiw-line__svg--wide {
+    display: none;
+  }
+  .hiw-line__svg--narrow {
+    display: block;
+  }
+  .hiw-pin {
+    --x: var(--nx);
+    --y: var(--ny);
+    --delay: var(--nd);
+  }
+  /* phones: the ends are labelled in a row under the drawing */
+  .hiw-line {
+    padding-bottom: 28px;
+  }
+  .hiw-line__ends {
+    top: calc(100% + 10px);
+  }
+  .hiw-note {
+    --x: 0%;
+    --card: 100%;
+  }
+  .hiw-words {
+    font-size: var(--text-body);
+    line-height: 1.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hiw-note__live .hiw-note__card {
+    animation: none;
+  }
+  .hiw-pin,
+  .hiw-pin:hover,
+  .hiw-pin[aria-pressed='true'] {
+    transform: none;
+  }
+}

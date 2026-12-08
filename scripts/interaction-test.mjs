@@ -21,8 +21,8 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
   await page.keyboard.press('Tab');
   ok('skip link is first tab stop', (await page.evaluate(() => document.activeElement.className)) === 'skip-link');
 
-  const time = await page.textContent('.nav-clock time');
-  ok('nav shows live Sofia time', /^\d\d:\d\d$/.test(time.trim()), time);
+  ok('header has no clock and no language switch', (await page.locator('.site-header time, .nav-clock, .lang-btn').count()) === 0);
+  ok('English only: no Bulgarian alternate pages linked', (await page.locator('link[hreflang], a[hreflang]').count()) === 0 && (await page.getAttribute('link[rel=canonical]', 'href')) === 'https://iliyadin3v.github.io/');
 
   // Hero: the name built in 3D. One h1 for assistive tech, the build hidden from it, animated,
   // centred on the stage, and paused off screen
@@ -60,25 +60,50 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
   const titles = await page.evaluate(() => [...document.querySelectorAll('.pillar__title')].map((t) => Math.round(t.getBoundingClientRect().top)));
   ok('pillar titles line up', new Set(titles).size === 1, titles.join(','));
 
-  // Pinned order scene steps through stations
-  await page.evaluate(() => window.scrollTo(0, document.getElementById('order').offsetTop + 10));
-  await page.waitForTimeout(1300);
-  const s1 = await page.textContent('.scene-step__station');
-  await page.evaluate(() => window.scrollTo(0, document.getElementById('order').offsetTop + innerHeight * 2.2));
-  await page.waitForTimeout(1300);
-  const s3 = await page.textContent('.scene-step__station');
-  ok('order scene moves table → waiter on scroll', s1.trim() === 'Table' && s3.trim() === 'Waiter', `${s1} → ${s3}`);
-  ok('scene is pinned', (await page.getAttribute('#order', 'data-pinned')) !== null);
-  ok('order scene shows the station in 3D, decorative', (await page.locator('#order .scene-step__art .ik--station').count()) === 1 && (await page.locator('#order .ik--station[aria-hidden="true"]').count()) === 1);
+  // How I work on Plater: the plan, then the real line. A step and its knot are one selection.
+  // A fresh load, because the hero's glide above has already passed the section and played it.
+  await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(400);
+  ok('how I work sits inside the Plater feature, after the old order scene is gone', (await page.locator('#work-plater .hiw').count()) === 1 && (await page.locator('#order, .scene').count()) === 0);
+  ok('plan: four steps, each a toggle', (await page.locator('.hiw-step__btn[aria-pressed]').count()) === 4);
+  const toY = (sel, o = 0.1) => page.evaluate(([q, k]) => window.scrollTo({ top: document.querySelector(q).getBoundingClientRect().top + scrollY - innerHeight * k, behavior: 'instant' }), [sel, o]);
+  await toY('.hiw-ideal', 0.2);
+  await page.waitForTimeout(300);
+  ok('plan: the rule is being drawn on arrival', (await page.getAttribute('.hiw-ideal', 'data-anim')) === 'play');
+  await toY('.hiw-real');
+  await page.waitForTimeout(900);
+  const drawing = await page.evaluate(() => {
+    const segs = [...document.querySelectorAll('.hiw-line__svg--wide .hiw-seg')];
+    return segs.filter((p) => parseFloat(getComputedStyle(p).strokeDashoffset) > 0.01).length;
+  });
+  ok('real line: the pen is still drawing a second in', drawing > 0, `${drawing} parts left`);
+  await page.waitForTimeout(3200);
+  ok('real line: drawn in full, the first knot lit and its note shown', (await page.evaluate(() => [...document.querySelectorAll('.hiw-line__svg--wide .hiw-seg')].every((p) => parseFloat(getComputedStyle(p).strokeDashoffset) < 0.01))) && (await page.getAttribute('.hiw-pin >> nth=0', 'aria-pressed')) === 'true' && (await page.textContent('.hiw-note__live')).includes('Six problems'));
+  const pin3 = await page.locator('.hiw-pin >> nth=2').boundingBox();
+  await page.mouse.click(pin3.x + pin3.width / 2, pin3.y + pin3.height / 2);
+  await page.waitForTimeout(400);
+  ok('knot 3: its loop lights up, step 03 lights up, its note shows', (await page.locator('.hiw-line__svg--wide .hiw-seg[data-on]').count()) === 1 && (await page.locator('.hiw-step[data-on]').count()) === 1 && (await page.textContent('.hiw-step[data-on] .hiw-step__title')) === 'Design the system' && (await page.textContent('.hiw-note__live')).includes('Not what I proposed') && (await page.getAttribute('.hiw-note__live', 'aria-live')) === 'polite');
+  const below = await page.evaluate(() => document.querySelector('.hiw-words').getBoundingClientRect().top);
+  await page.evaluate(() => document.querySelectorAll('.hiw-step__btn')[0].click());
+  await page.waitForTimeout(400);
+  ok('step 01 selects knot 1, and nothing below the note moves', (await page.getAttribute('.hiw-pin >> nth=0', 'aria-pressed')) === 'true' && Math.abs((await page.evaluate(() => document.querySelector('.hiw-words').getBoundingClientRect().top)) - below) < 1);
+  await page.evaluate(() => document.querySelectorAll('.hiw-step__btn')[0].click());
+  await page.waitForTimeout(300);
+  ok('pressing the selected step again clears it', (await page.locator('.hiw-pin[aria-pressed="true"]').count()) === 0 && (await page.textContent('.hiw-note__live')).includes('Select a knot'));
+  await page.locator('.hiw-pin >> nth=1').focus();
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(300);
+  ok('knots work from the keyboard', (await page.getAttribute('.hiw-pin >> nth=1', 'aria-pressed')) === 'true');
+  ok("closing line links to contact", (await page.getAttribute('.hiw-words__link', 'href')) === '#contact');
 
 
   // Header ground follows the section beneath
   await page.evaluate(() => window.scrollTo(0, document.getElementById('about').offsetTop + 200));
   await page.waitForTimeout(1200);
   ok('header turns paper over the menu/about', (await page.getAttribute('.site-header', 'data-under')) === 'paper');
-  await page.evaluate(() => window.scrollTo(0, document.getElementById('order').offsetTop + 200));
+  await page.evaluate(() => window.scrollTo(0, document.querySelector('.hiw').getBoundingClientRect().top + scrollY + 200));
   await page.waitForTimeout(500);
-  ok('header turns night again over the order scene', (await page.getAttribute('.site-header', 'data-under')) === 'night');
+  ok('header turns night again over the work', (await page.getAttribute('.site-header', 'data-under')) === 'night');
 
   await page.click('.copy-btn');
   await page.waitForTimeout(200);
@@ -97,7 +122,7 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
   ok('3D name sits above the words on phones and the action is in the first screen', (await page.locator('.nb__scene').boundingBox()).y < (await page.locator('.hero__lede').boundingBox()).y && (await page.locator('.hero .btn--accent').boundingBox()).y < 844);
 
-  // Phone header: name, language and Menu; the inline links live in the menu sheet
+  // Phone header: the name and Menu; the inline links live in the menu sheet
   ok('inline nav hidden on phones', !(await page.isVisible('.site-header__row nav')));
   await page.click('.menu-btn');
   await page.waitForSelector('#site-menu');
@@ -111,14 +136,14 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
   await page.waitForTimeout(2200);
   ok('menu link closes the menu and reaches its section', (await page.locator('#site-menu').count()) === 0 && (await page.evaluate(() => Math.abs(document.querySelector('#contact').getBoundingClientRect().top) < 140 || innerHeight + scrollY >= document.documentElement.scrollHeight - 2)));
 
-  // Opened deep in the page (inside the pinned scene) the header and Close stay on screen, closing
+  // Opened deep in the page (in the Plater feature) the header and Close stay on screen, closing
   // leaves the page where it was, and a menu link still glides to its section. Real taps, because
   // Playwright's click scrolls sticky elements into view on its own.
   const tapMenu = async () => {
     const r = await page.locator('.menu-btn').boundingBox();
     await page.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2);
   };
-  await page.evaluate(() => window.scrollTo(0, document.querySelector('.scene__track').getBoundingClientRect().top + scrollY + innerHeight));
+  await page.evaluate(() => window.scrollTo(0, document.querySelector('.hiw-real').getBoundingClientRect().top + scrollY));
   await page.waitForTimeout(700);
   const y0 = await page.evaluate(() => scrollY);
   await tapMenu();
@@ -134,24 +159,27 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
   await page.waitForTimeout(2200);
   ok('menu link from mid-page glides to its section', (await page.locator('#site-menu').count()) === 0 && Math.abs(await page.evaluate(() => document.querySelector('#about').getBoundingClientRect().top)) < 140);
 
-  // "One order, four people" pins in its compact form on phones and steps through the stations
-  ok('scene pinned in compact form on phones', (await page.getAttribute('#order', 'data-pinned')) !== null && (await page.getAttribute('#order', 'data-compact')) !== null);
-  const geo = await page.evaluate(() => ({ top: document.querySelector('.scene__track').getBoundingClientRect().top + scrollY, h: document.querySelector('.scene__track').offsetHeight }));
-  const band = (geo.h - 844) / 4;
-  const seen = [];
-  for (let i = 0; i < 4; i++) {
-    await page.evaluate((y) => window.scrollTo(0, y), geo.top + (i + 0.5) * band);
-    await page.waitForTimeout(1300);
-    seen.push(await page.evaluate(() => document.querySelector('.scene-step__station')?.textContent));
-  }
-  ok('phone scene steps through all four stations', new Set(seen).size === 4, seen.join(' > '));
+  // How I work on phones: the plan as a vertical rule, the line in its phone proportions, knots tappable
+  ok('phones: the plan stacks into one column', await page.evaluate(() => { const b = [...document.querySelectorAll('.hiw-step')].map((e) => e.getBoundingClientRect()); return b.every((r, i) => i === 0 || r.top > b[i - 1].bottom); }));
+  ok('phones: the phone drawing shows, the wide one does not', (await page.isVisible('.hiw-line__svg--narrow')) && !(await page.isVisible('.hiw-line__svg--wide')));
+  await page.evaluate(() => window.scrollTo({ top: document.querySelector('.hiw-real').getBoundingClientRect().top + scrollY - 60, behavior: 'instant' }));
+  await page.waitForTimeout(3600);
+  const pins = await page.evaluate(() => [...document.querySelectorAll('.hiw-pin')].map((e) => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }));
+  const apart = pins.every((p, i) => i === 0 || Math.hypot(p[0] - pins[i - 1][0], p[1] - pins[i - 1][1]) >= 44);
+  ok('phones: knots are at least 44px apart', apart, pins.map((p) => p.map(Math.round).join(':')).join(' '));
+  await page.touchscreen.tap(pins[3][0], pins[3][1]);
+  await page.waitForTimeout(400);
+  ok('phones: tapping knot 4 shows its note', (await page.getAttribute('.hiw-pin >> nth=3', 'aria-pressed')) === 'true' && (await page.textContent('.hiw-note__live')).includes('Every two weeks'));
   ok('no sideways overflow on phones', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   const small = await page.evaluate(() =>
     [...document.querySelectorAll('a, button')]
       .filter((el) => {
         const r = el.getBoundingClientRect();
         const inline = getComputedStyle(el).display === 'inline';
-        return r.width > 0 && r.height > 0 && r.height < 32 && !inline && !el.classList.contains('skip-link');
+        // a pin's target reaches past its drawn circle (its ::after); measure that instead
+        const after = getComputedStyle(el, '::after');
+        const reach = after.content !== 'none' && after.position === 'absolute' ? -2 * parseFloat(after.top) : 0;
+        return r.width > 0 && r.height > 0 && r.height + reach < 32 && !inline && !el.classList.contains('skip-link');
       })
       .map((el) => (el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 24) + ':' + Math.round(el.getBoundingClientRect().height))
   );
@@ -202,8 +230,6 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
   await submit();
   await page.waitForTimeout(200);
   ok('email bar: Send says the email app should open and names the fallback', (await page.textContent('#compose-hint')).includes('Gmail'));
-  await page.goto(BASE + '/bg/', { waitUntil: 'networkidle' });
-  ok('email bar in Bulgarian', (await page.textContent('label[for="compose-msg"]')) === 'Вашето съобщение' && (await page.textContent('.compose button[type=submit]')).includes('Изпратете имейл'));
   await ctx.close();
 }
 
@@ -273,39 +299,20 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
   await ctx.close();
 }
 
-// ---------- Bulgarian ----------
+// ---------- English only: old Bulgarian links land on the English pages ----------
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
-  const errors = [];
-  page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
   ok('EN home: skills listed', (await page.textContent('#about')).includes('A/B testing, heatmaps, SEO'));
-  ok('EN home: switch links to the Bulgarian home', (await page.getAttribute('.lang-btn', 'href')) === '/bg/' && (await page.getAttribute('.lang-btn', 'hreflang')) === 'bg' && (await page.locator('.lang-btn').count()) === 1);
-  await page.click('.hero__email');
-  await page.waitForTimeout(2200);
-  ok('EN home: switch keeps no section anchor', (await page.getAttribute('.lang-btn', 'href')) === '/bg/');
-  await page.click('.lang-btn');
-  await page.waitForLoadState('networkidle');
-  await page.waitForTimeout(600);
-  ok('BG switch opens the page at the top, not scrolled down', (await page.evaluate(() => Math.round(window.scrollY))) < 5, String(await page.evaluate(() => Math.round(window.scrollY))));
-  ok('BG switch opens /bg/ in Bulgarian', page.url().endsWith('/bg/') && (await page.getAttribute('html', 'lang')) === 'bg' && (await page.getAttribute('.lang-btn', 'hreflang')) === 'en');
-  ok('BG home: navigation and headings in Bulgarian', (await page.textContent('.nav__link[data-nav="work"]')).trim() === 'Проекти' && /[А-Яа-я]/.test(await page.textContent('#pillars-h')) && /[А-Яа-я]/.test(await page.textContent('.hero__lede')));
-  ok('BG home: skills listed in his words', (await page.textContent('#about')).includes('SEO оптимизация') && (await page.textContent('#about')).includes('Цялостен дизайн'));
-  const fonts = await page.evaluate(() => [getComputedStyle(document.querySelector('.hero__lede')).fontFamily, getComputedStyle(document.querySelector('.nb__scene')).fontFamily]);
-  ok('BG home: Cyrillic set in Onest, the 3D name stays in Mona Sans', fonts[0].includes('Onest') && fonts[1].startsWith('"Mona Sans'), fonts.join(' | '));
-  ok('BG home: case study links stay in Bulgarian', (await page.getAttribute('#work-vault .wk-link', 'href')) === '/bg/work/vault/' && (await page.getAttribute('#work-plater .wk-name a', 'href')) === '/bg/work/plater/');
-  for (const slug of ['plater', 'vault', 'aura']) {
-    await page.goto(`${BASE}/bg/work/${slug}/`, { waitUntil: 'networkidle' });
-    const toc = (await page.textContent('.cs-toc__head')).trim();
-    const back = await page.getAttribute('.cs-back', 'href');
-    const en = await page.getAttribute('.lang-btn', 'href');
-    const sections = await page.locator('.cs-section').count();
-    ok(`BG ${slug}: Bulgarian page with every section, switch back to English`, toc === 'Съдържание' && back === '/bg/#work' && en === `/work/${slug}/` && sections >= 8, `${sections} sections`);
+  for (const [from, to] of [['/bg/', '/'], ['/bg/work/plater/', '/work/plater/'], ['/bg/work/vault/', '/work/vault/'], ['/bg/work/aura/', '/work/aura/']]) {
+    await page.goto(BASE + from, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(300);
+    ok(`old link ${from} opens the English page`, new URL(page.url()).pathname === to && (await page.getAttribute('html', 'lang')) === 'en');
   }
-  ok('no page errors (bulgarian)', errors.length === 0, errors.join(' | '));
+  await page.goto(BASE + '/bg/#contact', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(300);
+  ok('old link keeps its section', page.url().endsWith('/#contact'));
   await ctx.close();
 }
 
@@ -316,7 +323,9 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
-  ok('reduced motion: scene renders as stacked steps', (await page.locator('.scene__list .scene-step').count()) === 4);
+  await page.evaluate(() => window.scrollTo({ top: document.querySelector('.hiw-real').getBoundingClientRect().top + scrollY - 100, behavior: 'instant' }));
+  await page.waitForTimeout(900);
+  ok('reduced motion: the real line is drawn at once and the first knot is lit', (await page.getAttribute('.hiw-real', 'data-anim')) === 'done' && (await page.getAttribute('.hiw-pin >> nth=0', 'aria-pressed')) === 'true');
   ok('reduced motion: pillar scenes hold still', (await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.target?.closest?.('.ik')).length)) === 0);
   ok('reduced motion: 3D name holds still', (await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.target?.closest?.('.nb')).length)) === 0);
   ok('reduced motion: no scroll smoothing on the page', (await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)) === 'auto');

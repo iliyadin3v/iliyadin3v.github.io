@@ -419,8 +419,7 @@ button {
   --frame-line: oklch(95% 0.006 85 / 0.24);
 }
 /* The 3D art panels are pictures too: same corners and hairline on the night ground */
-.pillar__art,
-.scene-step__art {
+.pillar__art {
   border-radius: var(--frame-r);
   box-shadow: 0 0 0 1px var(--frame-line), var(--frame-shadow);
 }
@@ -428,18 +427,16 @@ button {
 /* The 3D art panels are skipped entirely while they are off screen: the browser stops laying out,
    painting and compositing their layers until they come near the viewport. Each panel has a fixed
    height, so nothing shifts when it renders again. */
-.pillar__art,
-.scene-step__art {
+.pillar__art {
   content-visibility: auto;
   contain-intrinsic-size: auto 300px;
 }
 
-/* Bulgarian: Mona Sans has no Cyrillic, so the Bulgarian pages set everything in Onest, a close
-   grotesque drawn for Cyrillic. The browser downloads it only where Bulgarian text appears. */
+/* Quoted Bulgarian (an owner's words in the Plater case study): Mona Sans has no Cyrillic, so these
+   lines are set in Onest, a close grotesque drawn for Cyrillic. The browser downloads it only where
+   Bulgarian text appears. */
 [lang='bg'] {
   --font-sans: 'Onest Variable', 'Mona Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-}
-body [lang='bg']:not(.lang-btn) {
   font-family: var(--font-sans);
 }
 

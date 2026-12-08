@@ -48,23 +48,3 @@ export function useMounted() {
   useEffect(() => setM(true), []);
   return m;
 }
-
-// Live Sofia time. Renders a placeholder until hydration so prerendered HTML matches.
-export function useSofiaTime(withSeconds = false) {
-  const mounted = useMounted();
-  const [now, setNow] = useState(null);
-  useEffect(() => {
-    if (!mounted) return;
-    const fmt = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Europe/Sofia',
-      hour: '2-digit',
-      minute: '2-digit',
-      ...(withSeconds ? { second: '2-digit' } : {}),
-    });
-    const tick = () => setNow(fmt.format(new Date()));
-    tick();
-    const id = setInterval(tick, withSeconds ? 1000 : 15000);
-    return () => clearInterval(id);
-  }, [mounted, withSeconds]);
-  return now ?? (withSeconds ? '--:--:--' : '--:--');
-}

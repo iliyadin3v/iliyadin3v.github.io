@@ -1,6 +1,6 @@
 import { Picture, ratio } from './Picture.jsx';
 import { Icon } from './Icon.jsx';
-import { OrderScene } from './OrderScene.jsx';
+import { HowIWork } from './HowIWork.jsx';
 import { useSite } from '../i18n/index.jsx';
 import './Work.css';
 
@@ -40,8 +40,8 @@ function ProjectLink({ p }) {
   );
 }
 
-// Plater: the feature. Shipped screen large, before beside it, then the order scene.
-function Feature({ p, scene }) {
+// Plater: the feature. Shipped screen large, before beside it, then how the work on it really goes.
+function Feature({ p, process }) {
   const { t } = useSite();
   return (
     <article className="wk-feature" id={`work-${p.id}`} aria-labelledby={`t-${p.id}`}>
@@ -76,7 +76,7 @@ function Feature({ p, scene }) {
         </p>
         <ProjectLink p={p} />
       </div>
-      <OrderScene scene={scene} />
+      <HowIWork data={process} />
     </article>
   );
 }
@@ -116,7 +116,7 @@ function Project({ p }) {
   );
 }
 
-export function Work({ projects, archive, scene }) {
+export function Work({ projects, archive, process }) {
   const { t } = useSite();
   const [feature, ...rest] = projects;
   return (
@@ -128,7 +128,7 @@ export function Work({ projects, archive, scene }) {
           </h2>
           <p className="work__sub">{t.selectedSub}</p>
         </header>
-        <Feature p={feature} scene={scene} />
+        <Feature p={feature} process={process} />
         <div className="work__pair">
           {rest.map((p) => (
             <Project key={p.id} p={p} />

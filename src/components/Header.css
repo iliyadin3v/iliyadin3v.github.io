@@ -58,21 +58,6 @@
   color: var(--h-accent);
 }
 
-.nav-clock {
-  margin-right: auto;
-  margin-left: var(--s-6);
-  font-size: var(--text-label);
-  color: var(--h-fg-3);
-}
-.nav-clock time {
-  color: var(--h-fg-2);
-}
-@media (max-width: 760px) {
-  .nav-clock {
-    display: none;
-  }
-}
-
 .nav {
   position: relative;
   display: flex;
@@ -119,18 +104,9 @@
   opacity: 0;
 }
 
-/* Language: one button in the CV button's style, right after it. Mona Sans, so EN and BG match. */
-.lang-btn {
-  font-family: 'Mona Sans Variable', var(--font-sans);
-  letter-spacing: 0.02em;
-}
-
 @media (max-width: 640px) {
   .nav__cv {
     margin-left: 2px;
-  }
-  .lang-btn {
-    margin-left: 0;
   }
 }
 @media (max-width: 420px) {
@@ -175,17 +151,16 @@
     display: none;
   }
 }
-/* Phones: the CV and language buttons keep their labels and drop the icons */
+/* Phones: bordered buttons keep their labels and drop the icons */
 @media (max-width: 560px) {
   .nav__cv svg {
     display: none;
   }
 }
 
-/* ---------- Phones: name, language and a menu ----------
-   Above 640px the menu button does not exist; at 640px and below the inline links and CV move into
-   a full-screen sheet, and the header keeps the name, the language button and Menu. Both buttons
-   are 40px tall so they are easy to tap. */
+/* ---------- Phones: the name and a menu ----------
+   Above 640px the menu button does not exist; at 640px and below the inline links move into a
+   full-screen sheet, and the header keeps the name and Menu, 40px tall so it is easy to tap. */
 .menu-btn {
   display: none;
 }
@@ -271,14 +246,12 @@ html.menu-open {
   }
 }
 @media (max-width: 640px) {
-  .site-header__row nav,
-  .site-header__row .nav-clock {
+  .site-header__row nav {
     display: none;
   }
   .wordmark {
     margin-right: auto;
   }
-  .lang-btn,
   .menu-btn {
     display: inline-flex;
     gap: 8px;
@@ -292,7 +265,7 @@ html.menu-open {
   }
 }
 
-/* Touch screens wider than a phone (tablets): the CV and language buttons are 40px tall */
+/* Touch screens wider than a phone (tablets): bordered buttons are 40px tall */
 @media (pointer: coarse) {
   .nav__cv {
     min-height: 40px;
