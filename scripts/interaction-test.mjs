@@ -263,6 +263,8 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
   await page.click('.demo-col--cooking .demo-btn');
   await page.waitForTimeout(300);
   ok('case: order demo reaches the waiter', (await page.locator('.demo-alert').count()) === 1);
+  const placeholderText = await page.evaluate(() => /placeholder:/i.test(document.querySelector('main').innerText));
+  ok('case: no placeholder content on the page', !placeholderText && (await page.locator('main .placeholder').count()) === 0);
   ok('no page errors (case)', errors.length === 0, errors.join(' | '));
   await ctx.close();
 }

@@ -3,7 +3,8 @@
 //  - the live plater.bg site, captured 2026-11-17 (shipped screens and copy)
 //  - Iliya's CV, confirmed citable on 2026-11-17 (product facts)
 // Bulgarian copy is quoted as `bg` with an English translation.
-// `placeholder: true` marks content Iliya still has to supply; it renders visibly as a placeholder.
+// `placeholder: true` marks content Iliya still has to supply; it is kept here but not shown on the
+// site (hidden at his request, 2026-12-08). Remove the flag once the real text is in.
 
 export const plater = {
   slug: 'plater',

@@ -193,8 +193,9 @@ function Outcomes({ s }) {
         <a className="link-arrow" href={s.evidence.href} rel="noopener">
           {s.evidence.label} <Icon name="external" />
         </a>
-        {s.metrics ? (
-          <p className={s.metrics.placeholder ? 'placeholder outcomes__metrics' : 'outcomes__metrics'}>
+        {/* Content still to be supplied (placeholder: true) stays off the page */}
+        {s.metrics && !s.metrics.placeholder ? (
+          <p className="outcomes__metrics">
             <span>{s.metrics.text}</span>
           </p>
         ) : null}
@@ -226,8 +227,8 @@ function Learning({ s }) {
           ))}
         </dl>
       </div>
-      {s.next ? (
-        <div className={`learning__next ${s.next.placeholder ? 'placeholder' : ''}`}>
+      {s.next && !s.next.placeholder ? (
+        <div className="learning__next">
           <h3 className="cs-h4">{s.next.heading}</h3>
           <ul className="cs-ticks">
             {s.next.items.map((n) => (

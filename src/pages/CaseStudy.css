@@ -429,9 +429,6 @@ figcaption {
   gap: var(--s-2);
   font-size: var(--text-small);
 }
-.learning__next.placeholder {
-  padding-inline: var(--s-5);
-}
 .learning__next .cs-h4 {
   margin-bottom: var(--s-1);
 }
