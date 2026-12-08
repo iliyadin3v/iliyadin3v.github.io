@@ -20,9 +20,9 @@
 }
 .demo__h {
   font-size: var(--text-h3);
-  font-stretch: 82%;
-  font-weight: 800;
-  line-height: 1;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
 }
 .demo__note {
   font-size: var(--text-small);
@@ -81,7 +81,7 @@
   font-weight: 650;
 }
 .demo-menu__note {
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   color: oklch(45% 0.01 60);
 }
 .demo-menu__price {
@@ -167,7 +167,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   color: var(--kds-ready);
 }
 .demo-live::before {
@@ -301,9 +301,4 @@
     height: 40px;
   }
 }
-@media (max-width: 640px) {
-  .demo-menu__note,
-  .demo-live {
-    font-size: var(--text-label);
-  }
-}
+

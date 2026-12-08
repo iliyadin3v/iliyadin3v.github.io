@@ -198,6 +198,9 @@ button {
   letter-spacing: -0.006em;
   color: var(--ink-2);
 }
+[data-ground='night'] .t-lede {
+  color: var(--on-night-2);
+}
 .t-small {
   font-size: var(--text-small);
   line-height: 1.5;

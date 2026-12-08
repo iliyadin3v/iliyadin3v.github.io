@@ -525,7 +525,7 @@ export function CaseStudy({ slug }) {
         </div>
         </div>
       </main>
-      <Contact />
+      <Contact elsewhere={slug !== 'plater'} />
     </>
   );
 }

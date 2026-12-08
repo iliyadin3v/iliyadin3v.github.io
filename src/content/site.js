@@ -123,6 +123,8 @@ export const playground = {
 export const contact = {
   heading: 'Write to me.',
   body: 'Hiring a product designer, building something, or curious how Plater works? Email me. I’m open to full-time roles and freelance projects.',
+  // On the Vault and Aura pages, where a question about Plater would come out of nowhere.
+  bodyElsewhere: 'Hiring a product designer, or building something? Email me. I’m open to full-time roles and freelance projects.',
 };
 
 // What I do: three practices, proof lines from the CV (confirmed citable 2026-11-17).

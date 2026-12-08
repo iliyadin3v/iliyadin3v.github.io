@@ -155,7 +155,7 @@ function ComposeEmail({ email }) {
   );
 }
 
-export function Contact() {
+export function Contact({ elsewhere = false }) {
   const { content, t } = useSite();
   const { person, contact } = content;
   return (
@@ -165,7 +165,7 @@ export function Contact() {
           <h2 className="contact__heading" id="contact-h">
             {contact.heading}
           </h2>
-          <p className="contact__body">{contact.body}</p>
+          <p className="contact__body">{elsewhere ? contact.bodyElsewhere : contact.body}</p>
         </div>
         <div className="contact__card panel">
           <p className="label contact__card-label">{t.email}</p>

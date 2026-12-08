@@ -135,7 +135,7 @@ export const plater = {
       id: 'iterations',
       nav: 'Iterations',
       type: 'compare',
-      heading: 'Before, proposal, shipped',
+      heading: 'Before, proposal,\u00a0shipped',
       intro:
         'What shipped isn’t exactly what I proposed. Each topic below shows the old site, the redesign from the audit and what is live today, with a note wherever the live version moved away from the proposal.',
       states: ['Before', 'Proposal', 'Shipped'],

@@ -134,9 +134,8 @@
   border-top: 1px solid var(--rule);
 }
 .quote__bg {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-stretch: 87.5%;
+  font-size: 0.9375rem;
+  line-height: 1.5;
   color: var(--ink);
 }
 .quote__en {
@@ -171,5 +170,21 @@
   .compare__topic::after {
     left: var(--s-2);
     right: var(--s-2);
+  }
+}
+/* Small phones: the five topics stay on one row, spread edge to edge */
+@media (max-width: 400px) {
+  .compare__topics {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0;
+    margin-inline: -4px;
+  }
+  .compare__topic {
+    padding: 0 4px;
+  }
+  .compare__topic::after {
+    left: 4px;
+    right: 4px;
   }
 }

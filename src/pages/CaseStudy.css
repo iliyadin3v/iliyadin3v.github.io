@@ -152,7 +152,7 @@
   padding-top: var(--section);
 }
 .cs-section__h {
-  max-width: 18ch;
+  max-width: 20ch;
   margin-bottom: var(--s-6);
 }
 .cs-h4 {
@@ -235,7 +235,7 @@ figcaption {
   left: 2px;
   top: 0.62em;
   width: 9px;
-  height: 1.5px;
+  height: 2px;
   background: var(--accent);
 }
 
@@ -517,12 +517,10 @@ figcaption {
   }
 }
 @media (max-width: 640px) {
+  /* Phones: one ruled row per detail, so no cell is left half empty */
   .cs-meta {
-    grid-template-columns: 1fr 1fr;
-  }
-  .cs-meta > div:first-child,
-  .cs-meta > div:nth-child(3) {
-    grid-column: 1 / -1;
+    grid-template-columns: 1fr;
+    gap: var(--s-3);
   }
   .cs-media-pair {
     grid-template-columns: 1fr;

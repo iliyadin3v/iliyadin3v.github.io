@@ -56,7 +56,8 @@ export function Header({ page = 'home' }) {
   const scrolled = useScrolled();
   const ground = useGroundUnderHeader('night');
   const sectionActive = useActiveSection(page === 'home' ? NAV : ['contact']);
-  const active = page === 'home' ? sectionActive : sectionActive === 'contact' ? 'contact' : 'work';
+  // Case studies sit under Work (or Contact once it is reached); the 404 belongs to no section.
+  const active = page === 'home' ? sectionActive : page === 'case' ? (sectionActive === 'contact' ? 'contact' : 'work') : null;
   const listRef = useRef(null);
   const [bar, setBar] = useState(null);
 
