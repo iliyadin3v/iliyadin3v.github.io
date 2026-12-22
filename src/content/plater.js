@@ -302,7 +302,7 @@ export const plater = {
         { title: 'Tell a workflow story, not a feature list', body: 'Menu, orders, kitchen and bar are easier to remember than a dozen features.' },
         { title: 'Design pricing for decisions, not completeness', body: 'Help people pick by the size and type of their venue.' },
         { title: 'Put transparency where it helps', body: 'Release notes and policies build trust when they support the main path instead of competing with it.' },
-        { title: 'Separate self-serve from high-touch', body: '“Start yourself” and “talk to us” are different needs and deserve different paths.' },
+        { title: 'Give self-serve and custom setups their own paths', body: '“Start yourself” and “talk to us” are different needs and deserve different paths.' },
       ],
       next: {
         placeholder: true,

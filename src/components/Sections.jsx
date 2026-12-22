@@ -19,14 +19,6 @@ export function About({ data }) {
               {p}
             </p>
           ))}
-          <ol className="practices">
-            {data.practices.map((p) => (
-              <li key={p.title} className="practice">
-                <h3 className="practice__title">{p.title}</h3>
-                <p className="practice__body">{p.body}</p>
-              </li>
-            ))}
-          </ol>
           <dl className="about__details">
             {data.details.map((d) => (
               <div key={d.term}>

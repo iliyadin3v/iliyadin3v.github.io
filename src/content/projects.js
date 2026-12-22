@@ -60,7 +60,7 @@ export const selected = [
     ticket: '004',
     key: '3',
     name: 'Aura',
-    summary: 'A wellbeing app that brings physical, mental and emotional tracking into one customisable home screen.',
+    summary: 'A wellbeing app that brings physical, mental and emotional tracking into one home screen.',
     role: 'UI/UX and logo design',
     status: 'Self-initiated concept',
     // Year not confirmed by Iliya; this is the Behance publication year.
@@ -146,7 +146,7 @@ export const platerProcess = {
   story:
     'Plater rarely follows the plan above. With a team of three and a release every two weeks, steps get swapped, squeezed or done twice, and that’s fine. The one thing I never skip is putting something in front of the people who will use it. I understand a problem best when I can watch someone try it.',
   stance: {
-    text: 'If you need a designer who perfects one screen for a month, I’m probably not the right fit. If you need the whole product designed, built with the developers and checked where people use it,',
+    text: 'If you need the whole product designed, built with the developers and checked where people use it,',
     link: 'let’s talk.',
   },
 };

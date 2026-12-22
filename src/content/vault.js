@@ -82,7 +82,7 @@ export const vault = {
       type: 'figure',
       heading: 'Opening an account that holds real money',
       body: [
-        'A wallet has to know who you are, and hiding that makes it feel worse. The second screen lays the whole setup out as three steps before anything is asked: create your account, secure it with email and password, verify your identity with an ID or passport.',
+        'A wallet has to check who you are, and saying so up front feels better than springing it on people halfway through. The second screen lays the whole setup out as three steps before anything is asked: create your account, secure it with email and password, verify your identity with an ID or passport.',
         'The name screen asks for the name “as it appears on official documents”, split into legal first, middle and last name, so it matches the identity check later. Returning users log in with email and password, or with Google, Facebook or Apple.',
       ],
       image: 'vault-reg',

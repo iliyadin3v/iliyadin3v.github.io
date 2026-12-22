@@ -19,7 +19,7 @@ export const person = {
 export const hero = {
   headline: 'I design the whole product, from the first sketch to the launch.',
   intro:
-    "Product designer in Sofia. As the only designer at Valora, I take Plater, a restaurant platform, from research and flows to the interface, the brand and the launch.",
+    'Product designer in Sofia and the only designer at Valora, where I do the research, flows, interface and brand for Plater, a restaurant platform.',
 };
 
 // The hero stack: five real fragments from the work. `note` is the pencil caption.
@@ -65,27 +65,9 @@ export const artifacts = [
 ];
 
 export const about = {
-  heading: 'How I work',
+  heading: 'About',
   intro: [
-    "I studied cybersecurity before I studied design, and it shows: I get specific about logins, permissions and anything that moves money. At Valora I do all of the design, from the product UI and design system to the brand, the website and the launch videos.",
-  ],
-  practices: [
-    {
-      title: 'Watch the work happen',
-      body: 'Eight usability sessions inside restaurants, with owners and waiting staff, shaped Plater more than any review. The biggest change they produced: taking an order went from four screens to two.',
-    },
-    {
-      title: 'Design the system, not the screen',
-      body: "Every Plater venue gets its own branded subdomain, so the interface runs on a theming layer I designed: 40+ components with tokens, light and dark themes, and per-venue colour and type that can't break a component.",
-    },
-    {
-      title: 'Friction only where it protects people',
-      body: 'In Vault, I added extra steps only before actions you can’t undo. Five people new to crypto tested the send flow; three finished on the first try, so I redesigned the confirmation step until all five did.',
-    },
-    {
-      title: 'Check what ships',
-      body: 'Plater releases every two weeks. I review each build against the designs before it reaches pilot venues, including a 100-table restaurant.',
-    },
+    "I studied cybersecurity before I studied design, and it shows: I get specific about logins, permissions and anything that moves money. At Valora I do all of the design: the product UI, the design system, the brand, the website and the launch videos.",
   ],
   details: [
     { term: 'Education', detail: 'UX and UI Designer diploma, SoftUni Creative (2025). Bachelor of Cybersecurity, Higher School of Security and Economics, Plovdiv (2025).' },
@@ -137,7 +119,7 @@ export const pillars = [
       'Around 60 screens across the guest, waiter, kitchen and owner sides of Plater.',
       'Eight usability sessions in restaurants; taking an order went from four screens to two.',
       'Shipped every two weeks, each build reviewed before it reached pilot venues.',
-      'I work end to end: information architecture, A/B tests and heatmaps, not only the screens.',
+      'End to end: information architecture, A/B tests and heatmaps as well as the screens.',
     ],
   },
   {

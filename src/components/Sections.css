@@ -18,29 +18,10 @@
 .about__intro + .about__intro {
   margin-top: var(--s-5);
 }
-.practices {
-  margin-top: var(--s-8);
-  border-top: 1px solid var(--ink);
-}
-.practice {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--s-5);
-  padding: var(--s-5) 0 var(--s-6);
-  border-bottom: 1px solid var(--rule);
-}
-.practice__title {
-  font-size: 1.1875rem;
-  font-stretch: 106%;
-  font-weight: 620;
-  letter-spacing: -0.012em;
-  line-height: 1.25;
-}
-.practice__body {
-  color: var(--ink-2);
-}
 .about__details {
-  margin-top: var(--s-7);
+  margin-top: var(--s-8);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--ink);
   display: grid;
   gap: var(--s-4);
   font-size: var(--text-small);
@@ -305,7 +286,6 @@
   }
 }
 @media (max-width: 640px) {
-  .practice,
   .about__details > div {
     grid-template-columns: 1fr;
     gap: var(--s-2);
