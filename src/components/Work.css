@@ -65,12 +65,14 @@
   border-color: var(--accent-on-night);
 }
 .wk-challenge,
-.wk-decision {
+.wk-decision,
+.wk-inside {
   max-width: 60ch;
   color: var(--on-night-2);
 }
 .wk-challenge strong,
-.wk-decision strong {
+.wk-decision strong,
+.wk-inside strong {
   color: var(--on-night);
   font-weight: 620;
 }
@@ -144,6 +146,7 @@ a.wk-frame:hover img {
 }
 .wk-feature__info .wk-challenge,
 .wk-feature__info .wk-decision,
+.wk-feature__info .wk-inside,
 .wk-feature__info .wk-link {
   grid-column: 8 / -1;
 }
@@ -193,7 +196,7 @@ a.wk-frame:hover img {
 }
 .more__row {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.5fr) 64px 150px;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.5fr) 64px 24px;
   align-items: center;
   gap: var(--s-4);
   min-height: 60px;
@@ -236,6 +239,7 @@ a.more__row:hover .more__type {
   .wk-feature__info .wk-meta,
   .wk-feature__info .wk-challenge,
   .wk-feature__info .wk-decision,
+  .wk-feature__info .wk-inside,
   .wk-feature__info .wk-link {
     grid-column: 1 / -1;
     grid-row: auto;
@@ -256,12 +260,21 @@ a.more__row:hover .more__type {
     margin-bottom: var(--s-5);
   }
 }
+/* Phones: one ruled row per detail, label beside value, so no value breaks around its neighbour */
 @media (max-width: 640px) {
   .wk-meta {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
+    gap: 0;
   }
-  .wk-meta > div:first-child {
-    grid-column: 1 / -1;
+  .wk-meta > div {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: baseline;
+    gap: var(--s-4);
+    padding-block: var(--s-3);
+  }
+  .wk-meta dt {
+    margin-bottom: 0;
   }
   .more__row {
     grid-template-columns: minmax(0, 1fr) auto;

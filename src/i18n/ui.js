@@ -17,6 +17,7 @@ const en = {
   selectedSub: 'One live product and two self-initiated concepts.',
   challenge: 'The challenge.',
   decision: 'Design decision.',
+  inside: 'In the case study.',
   role: 'Role',
   status: 'Status',
   year: 'Year',
@@ -26,7 +27,6 @@ const en = {
   statusTodo: 'status to confirm',
   published: 'Published ',
   onBehance: 'on Behance',
-  noWriteUp: 'No public write-up',
 
   email: 'Email',
   copied: 'Copied',

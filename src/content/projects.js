@@ -25,9 +25,11 @@ export const selected = [
       alt: 'The old plater.app hero from the UX audit: "Digitize your restaurant." with a food photo, a sample order card and four stats competing for attention.',
     },
     image: 'plater-live-hero',
-    imageLabel: 'Shipped',
+    // The shipped site is Bulgarian; the caption gives the headline the decision below refers to.
+    imageLabel: 'Shipped: plater.bg, in Bulgarian. The headline reads “Restaurant management system”.',
     alt: 'The live plater.bg homepage: the Bulgarian headline "Restaurant management system" next to a kitchen board and two phones showing an order moving from table to kitchen to waiter.',
     viewTransition: 'plater-shot',
+    inside: 'Six audit findings, five parts of the page shown before, as proposed and as shipped, and an interactive demo of the order flow.',
     link: { href: '/work/plater/', label: 'Read the case study: audit and redesign' },
   },
   {
@@ -84,15 +86,16 @@ export const selected = [
   },
 ];
 
-// The rest of the work. Links go to Behance; `year` is the Behance publication year.
+// The rest of the work, newest first. Links go to Behance; `year` is the Behance publication year.
+// Apple UX discovery (heuristic audit, self-initiated) is left out until it has a public write-up.
 // `status: null` renders a visible "Status to confirm" placeholder until Iliya confirms it.
+// Every entry needs an `href`: the list only shows work with a public write-up.
 // TripTryst, EVOLVE and Luscious confirmed as work assignments by Iliya on 2026-11-17.
 export const archive = [
-  { name: 'TripTryst', type: 'Travel booking website', status: 'Work assignment', year: '2024', href: 'https://www.behance.net/gallery/201405955/TripTryst-Booking-Trips-Website-UIUX-Design' },
   { name: 'Nike checkout redesign', type: 'UX project', status: 'Self-initiated', year: '2025', href: 'https://www.behance.net/gallery/231621155/Nike-Checkout-Redesign-Project-UX-Project' },
   { name: 'Amazon customer support access', type: 'UX project', status: 'Self-initiated', year: '2025', href: 'https://www.behance.net/gallery/229917273/Amazon-Customer-Support-Access-UX-Project' },
   { name: 'EVOLVE', type: 'E-bike company, product design', status: 'Work assignment', year: '2025', href: 'https://www.behance.net/gallery/224550275/EVOLVE-Electric-bike-company-Product-Design' },
-  { name: 'Apple UX discovery', type: 'Heuristic audit', status: 'Self-initiated', year: null, href: null },
+  { name: 'TripTryst', type: 'Travel booking website', status: 'Work assignment', year: '2024', href: 'https://www.behance.net/gallery/201405955/TripTryst-Booking-Trips-Website-UIUX-Design' },
   { name: 'Luscious', type: 'Recipe website', status: 'Work assignment', year: '2024', href: 'https://www.behance.net/gallery/196061981/Luscious-Food-and-cocktail-recipe-website-design' },
 ];
 

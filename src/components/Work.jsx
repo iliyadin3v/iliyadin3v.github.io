@@ -74,6 +74,11 @@ function Feature({ p, process }) {
         <p className="wk-decision">
           <strong>{t.decision}</strong> {p.decision}
         </p>
+        {p.inside ? (
+          <p className="wk-inside">
+            <strong>{t.inside}</strong> {p.inside}
+          </p>
+        ) : null}
         <ProjectLink p={p} />
       </div>
       <HowIWork data={process} />
@@ -168,22 +173,16 @@ export function Work({ projects, archive, process }) {
                     </span>
                   </>
                 );
+                // Every row opens its write-up; a project without one stays off the list.
                 return (
                   <li key={it.name}>
-                    {it.href ? (
-                      <a className="more__row" href={it.href} rel="noopener">
-                        {cells}
-                        <span className="more__go">
-                          <span className="visually-hidden">{t.onBehance}</span>
-                          <Icon name="external" />
-                        </span>
-                      </a>
-                    ) : (
-                      <div className="more__row more__row--static">
-                        {cells}
-                        <span className="more__go t-small">{t.noWriteUp}</span>
-                      </div>
-                    )}
+                    <a className="more__row" href={it.href} rel="noopener">
+                      {cells}
+                      <span className="more__go">
+                        <span className="visually-hidden">{t.onBehance}</span>
+                        <Icon name="external" />
+                      </span>
+                    </a>
                   </li>
                 );
               })}

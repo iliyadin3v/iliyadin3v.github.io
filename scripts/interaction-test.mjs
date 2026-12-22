@@ -109,6 +109,14 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
   await page.waitForTimeout(200);
   ok('copy button copies and says so', (await page.textContent('.copy-btn')).includes('Copied'));
 
+  // Selected work: the Bulgarian shot is captioned in English, the feature says what its case holds,
+  // and More work runs newest first with every row a link
+  ok('the Plater shot is captioned in English', (await page.textContent('.wk-shot--main figcaption')).includes('Restaurant management system'));
+  ok('the Plater feature says what is in its case study', (await page.locator('.wk-feature .wk-inside').count()) === 1);
+  const years = await page.evaluate(() => [...document.querySelectorAll('#more .more__year')].map((e) => parseInt(e.textContent.replace(/\D/g, ''), 10)));
+  ok('More work runs newest first', years.every((y, i) => i === 0 || y <= years[i - 1]), years.join(' '));
+  ok('every More work row is a link', (await page.locator('#more li').count()) === (await page.locator('#more li a.more__row').count()));
+
   // The bar: Contact is the one outlined link, and the name takes you back to the top without a reload
   const boxed = await page.evaluate(() => [...document.querySelectorAll('.site-header nav .nav__link')].map((a) => { const cs = getComputedStyle(a); return [a.dataset.nav, cs.borderTopWidth, parseFloat(cs.borderTopLeftRadius)]; }));
   ok('Contact is the one outlined link in the bar', boxed.every(([id, bw, r]) => (id === 'contact' ? bw === '1px' && r > 0 && r <= 10 : bw === '0px')), JSON.stringify(boxed));
@@ -191,6 +199,8 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
   await page.waitForTimeout(400);
   ok('phones: tapping knot 4 shows its note', (await page.getAttribute('.hiw-pin >> nth=3', 'aria-pressed')) === 'true' && (await page.textContent('.hiw-note__live')).includes('Every two weeks'));
   ok('no sideways overflow on phones', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  ok('phones: each project detail sits on one row beside its label', await page.evaluate(() => [...document.querySelectorAll('.wk-meta > div')].every((d) => { const t = d.querySelector('dt').getBoundingClientRect(); const v = d.querySelector('dd').getBoundingClientRect(); return Math.abs(t.top - v.top) < 6 && v.left > t.right; })));
+  ok('phones: no project status breaks onto two lines', await page.evaluate(() => [...document.querySelectorAll('.wk-meta .status')].every((e) => e.getBoundingClientRect().height < 30)));
   const small = await page.evaluate(() =>
     [...document.querySelectorAll('a, button')]
       .filter((el) => {
