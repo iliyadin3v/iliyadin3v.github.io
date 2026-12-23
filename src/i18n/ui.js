@@ -16,6 +16,8 @@ const en = {
   selectedWork: 'Selected work',
   selectedSub: 'One live product and two self-initiated concepts.',
   challenge: 'The challenge.',
+  previousStep: 'Previous step',
+  nextStep: 'Next step',
   decision: 'Design decision.',
   inside: 'In the case study.',
   role: 'Role',

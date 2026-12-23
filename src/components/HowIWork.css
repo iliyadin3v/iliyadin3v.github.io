@@ -1,7 +1,7 @@
-/* ===== How I work on Plater: the plan, then the real line =====
-   Night ground, inside the Plater feature. The plan is ruled and straight; the real line is drawn
-   with a pen and knots once per step. One accent: lavender for the selected step and knot, the
-   tail of the line and its end. */
+/* ===== How I work on Plater: the plan, then how it really went =====
+   Night ground, inside the Plater feature. Both halves are straight: a ruled line of four steps, then
+   a track with a stop under each step that opens what happened. One accent: lavender for the
+   selected step and for the stretch of track covered so far. */
 .hiw {
   padding-top: var(--section);
 }
@@ -134,230 +134,317 @@
   transition-delay: calc(var(--i) * 240ms + 240ms);
 }
 
-/* ---------- The real line ---------- */
+/* ---------- The track: four stops from the start of the project to today ---------- */
 .hiw-real {
   margin-top: clamp(96px, 11vw, 176px);
 }
-.hiw-line {
-  margin-top: clamp(24px, 3.4vw, 48px);
+.hiw-track {
+  margin-top: clamp(40px, 5vw, 72px);
 }
-.hiw-line__box {
-  position: relative;
-}
-.hiw-line__svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-.hiw-line__svg--narrow {
-  display: none;
-}
-.hiw-seg {
-  fill: none;
-  stroke: var(--on-night-3);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 0;
-  transition: stroke var(--dur-move) var(--ease), stroke-width var(--dur-move) var(--ease);
-}
-.hiw-seg[data-tail] {
-  stroke: var(--accent-on-night);
-}
-.hiw-seg[data-on] {
-  stroke: var(--accent-on-night);
-  stroke-width: 2.6;
-}
-.hiw-line__start {
-  fill: var(--night);
-  stroke: var(--on-night-3);
-  stroke-width: 1.6;
-}
-.hiw-line__end {
-  fill: var(--accent-on-night);
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-/* a knot: a numbered pin in the eye of its loop */
-.hiw-pin {
-  --x: var(--wx);
-  --y: var(--wy);
-  --delay: var(--wd);
-  --pin: 30px;
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  display: grid;
-  place-items: center;
-  width: var(--pin);
-  height: var(--pin);
-  margin: calc(var(--pin) / -2) 0 0 calc(var(--pin) / -2);
-  padding: 0;
-  border: 1.5px solid var(--on-night-3);
-  border-radius: 50%;
-  background: var(--night);
-  color: var(--on-night-2);
-  cursor: pointer;
-  transition: transform var(--dur-hover) var(--ease-out), border-color var(--dur-hover) var(--ease), background-color var(--dur-move) var(--ease),
-    color var(--dur-move) var(--ease);
-}
-.hiw-pin .t-mono {
-  font-size: 0.75rem;
-  font-weight: 560;
-  line-height: 1;
-}
-/* a target of at least 42px around the pin */
-.hiw-pin::after {
-  content: '';
-  position: absolute;
-  inset: calc((42px - var(--pin)) / -2);
-  border-radius: 50%;
-}
-/* the drawing scales down with the column; so do the pins, to stay inside their loops */
-@media (max-width: 1100px) {
-  .hiw-pin {
-    --pin: 26px;
-  }
-}
-.hiw-pin:hover {
-  border-color: var(--accent-on-night);
-  color: var(--on-night);
-  transform: scale(1.1);
-}
-.hiw-pin[aria-pressed='true'] {
-  border-color: var(--accent-on-night);
-  background: var(--accent-on-night);
-  color: var(--night);
-  transform: scale(1.12);
-}
-.hiw-pin:focus-visible {
-  outline-offset: 4px;
-  border-radius: 50%;
-}
-.hiw-pin:active {
-  transform: scale(0.96);
-  transition-duration: var(--dur-press);
-}
-
-/* on wide screens the two ends are labelled right under the line's start and end dots */
-.hiw-line__ends {
-  position: absolute;
-  top: calc(var(--wbase) + 16px);
-  left: 0;
-  right: 0;
+.hiw-track__ends {
   display: flex;
   justify-content: space-between;
   gap: var(--s-4);
   font-size: var(--text-label);
   color: var(--on-night-3);
-  pointer-events: none;
 }
-.hiw-line__end-label {
-  color: var(--accent-on-night);
-  text-align: right;
+.hiw-track__ends span {
+  transition: color var(--dur-move) var(--ease);
 }
-
-/* the line's entrance: drawn at one pen speed, each pin set down as the pen passes its knot, the
-   end dot and labels last */
-.hiw-real[data-anim='ready'] .hiw-seg {
-  stroke-dashoffset: 1;
-  /* hidden outright until its turn, or the round cap leaves a dot where the dash waits */
-  opacity: 0;
-}
-.hiw-real[data-anim='play'] .hiw-seg {
-  transition: stroke-dashoffset var(--t) linear var(--d), opacity 0s linear var(--d), stroke var(--dur-move) var(--ease),
-    stroke-width var(--dur-move) var(--ease);
-}
-.hiw-real[data-anim='ready'] .hiw-pin {
-  opacity: 0;
-  transform: scale(0.4);
-}
-.hiw-real[data-anim='play'] .hiw-pin {
-  transition: opacity 240ms var(--ease) var(--delay), transform 520ms var(--ease-out) var(--delay), border-color var(--dur-hover) var(--ease),
-    background-color var(--dur-move) var(--ease), color var(--dur-move) var(--ease);
-}
-.hiw-real[data-anim='ready'] .hiw-line__end {
-  opacity: 0;
-  transform: scale(0.2);
-}
-.hiw-real[data-anim='play'] .hiw-line__end {
-  transition: opacity 200ms var(--ease) var(--d), transform 600ms var(--ease-out) var(--d);
-}
-.hiw-real[data-anim='ready'] .hiw-line__ends span {
-  opacity: 0;
-}
-.hiw-real[data-anim='play'] .hiw-line__ends span {
-  transition: opacity 500ms var(--ease) 200ms;
-}
-.hiw-real[data-anim='play'] .hiw-line__ends .hiw-line__end-label {
-  transition-delay: var(--draw);
-}
-
-/* ---------- What happened: one note at a time ---------- */
-.hiw-note {
-  --x: var(--wx);
-  --card: min(100%, 27rem);
-  display: grid;
-  margin-top: clamp(24px, 3vw, 40px);
-}
-.hiw-note__sizer,
-.hiw-note__live {
-  display: grid;
-  grid-area: 1 / 1;
-}
-.hiw-note__sizer {
-  visibility: hidden;
-}
-.hiw-note__sizer > * {
-  grid-area: 1 / 1;
-}
-.hiw-note__hint {
-  align-self: start;
-  font-size: var(--text-small);
-  color: var(--on-night-3);
-}
-.hiw-note__card {
-  align-self: start;
-  width: var(--card);
-  /* under its knot, kept inside the column */
-  margin-left: clamp(0px, calc(var(--x) - 15px), calc(100% - var(--card)));
-}
-.hiw-note__sizer .hiw-note__card {
-  margin-left: 0;
-}
-.hiw-note__live .hiw-note__card {
-  animation: hiw-note-in 360ms var(--ease-out) both;
-}
-.hiw-note__step {
-  display: flex;
-  align-items: baseline;
-  gap: var(--s-2);
-  font-size: var(--text-label);
-  color: var(--on-night-3);
-}
-.hiw-note__step .t-mono {
+.hiw-track__ends [data-on] {
   color: var(--accent-on-night);
 }
-.hiw-note__title {
+/* the same four columns as the plan above, so each stop sits under its step */
+.hiw-tabs {
+  --stop: 15px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--col-gap);
   margin-top: var(--s-2);
+}
+.hiw-tabs::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--s-2) + var(--stop) / 2 - 1px);
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--night-rule);
+  transform-origin: left center;
+}
+.hiw-tab {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: calc(var(--s-2) + var(--stop) + var(--s-4)) 0 var(--s-2);
+  border: 0;
+  background: none;
+  color: var(--on-night-3);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+/* the stretch of track this stop covers, up to the next one */
+.hiw-tab__fill {
+  position: absolute;
+  top: calc(var(--s-2) + var(--stop) / 2 - 1px);
+  left: 0;
+  right: calc(-1 * var(--col-gap));
+  height: 2px;
+  background: var(--accent-on-night);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 260ms var(--ease) calc(var(--order) * 130ms);
+}
+.hiw-tab:last-child .hiw-tab__fill {
+  right: 0;
+}
+.hiw-tab[data-done] .hiw-tab__fill,
+.hiw-tab[aria-selected='true'] .hiw-tab__fill {
+  transform: none;
+}
+.hiw-tab__stop {
+  position: absolute;
+  top: var(--s-2);
+  left: 0;
+  width: var(--stop);
+  height: var(--stop);
+  border: 2px solid var(--on-night-3);
+  border-radius: 50%;
+  background: var(--night);
+  transition: background-color var(--dur-move) var(--ease), border-color var(--dur-move) var(--ease), transform var(--dur-move) var(--ease-out);
+}
+.hiw-tab[data-done] .hiw-tab__stop,
+.hiw-tab:hover .hiw-tab__stop {
+  border-color: var(--accent-on-night);
+}
+.hiw-tab[aria-selected='true'] .hiw-tab__stop {
+  border-color: var(--accent-on-night);
+  background: var(--accent-on-night);
+  transform: scale(1.2);
+}
+.hiw-tab__n {
+  transition: color var(--dur-hover) var(--ease);
+}
+.hiw-tab__title {
   font-size: var(--text-lede);
   font-weight: 560;
-  line-height: 1.3;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  transition: color var(--dur-hover) var(--ease);
+}
+.hiw-tab:hover .hiw-tab__title,
+.hiw-tab[aria-selected='true'] .hiw-tab__title {
   color: var(--on-night);
 }
-.hiw-note__body {
-  margin-top: var(--s-2);
-  line-height: 1.6;
-  color: var(--on-night-2);
+.hiw-tab[aria-selected='true'] .hiw-tab__n {
+  color: var(--accent-on-night);
 }
-@keyframes hiw-note-in {
+.hiw-tab:focus-visible {
+  outline-offset: 4px;
+  border-radius: var(--radius-small);
+}
+
+/* the track's entrance: the line is laid left to right, each stop arrives as it passes, then the
+   first stretch lights up */
+.hiw-track[data-anim='ready'] .hiw-tabs::before,
+.hiw-track[data-anim='ready'] .hiw-tab .hiw-tab__fill {
+  transform: scaleX(0);
+}
+.hiw-track[data-anim='ready'] .hiw-tab__stop {
+  opacity: 0;
+  transform: scale(0.3);
+}
+.hiw-track[data-anim='ready'] :is(.hiw-tab__n, .hiw-tab__title) {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.hiw-track[data-anim='play'] .hiw-tabs::before {
+  transition: transform 1100ms var(--ease-out);
+}
+.hiw-track[data-anim='play'] .hiw-tab__stop {
+  animation: hiw-stop-in 520ms var(--ease-out) calc(var(--i) * 200ms + 80ms) backwards;
+}
+.hiw-track[data-anim='play'] :is(.hiw-tab__n, .hiw-tab__title) {
+  animation: hiw-label-in 700ms var(--ease-out) calc(var(--i) * 200ms + 160ms) backwards;
+}
+.hiw-track[data-anim='play'] .hiw-tab:first-child .hiw-tab__fill {
+  animation: hiw-fill-in 700ms var(--ease-out) 900ms backwards;
+}
+@keyframes hiw-stop-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: scale(0.3);
   }
+}
+@keyframes hiw-label-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes hiw-fill-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ---------- What happened: the text beside a screen from the work ---------- */
+/* two shared rows: the texts in the first, so the arrows in the second sit right under the longest
+   text and stay put; the screens run down both */
+.hiw-stage {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  margin-top: clamp(28px, 3.4vw, 52px);
+}
+.hiw-panel {
+  grid-area: 1 / 1 / span 2;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: start;
+  visibility: hidden;
+  transition: visibility 0s linear 320ms;
+}
+.hiw-panel[data-on] {
+  z-index: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.hiw-panel:focus-visible {
+  outline-offset: 8px;
+}
+.hiw-panel__text {
+  grid-area: 1 / 1 / auto / span 4;
+  opacity: 0;
+  transition: opacity 90ms linear;
+}
+.hiw-panel[data-on] .hiw-panel__text {
+  opacity: 1;
+  transition: opacity 360ms var(--ease) 90ms;
+}
+/* the stop above already carries the title; phones show it here instead */
+.hiw-panel__title {
+  display: none;
+}
+.hiw-panel__body {
+  max-width: 38ch;
+  font-size: var(--text-lede);
+  line-height: 1.5;
+  color: var(--on-night-2);
+  text-wrap: pretty;
+}
+.hiw-panel__shots {
+  grid-area: 1 / 6 / span 2 / -1;
+  display: grid;
+  gap: var(--col-gap);
+  opacity: 0;
+  transition: opacity 320ms linear;
+}
+.hiw-panel[data-on] .hiw-panel__shots {
+  opacity: 1;
+  transition: none;
+  animation: hiw-wipe 620ms var(--ease-out);
+}
+.hiw-panel__shots[data-count='2'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@keyframes hiw-wipe {
+  from {
+    clip-path: inset(-2px 100% -2px -2px);
+  }
+  to {
+    clip-path: inset(-2px);
+  }
+}
+.hiw-shot {
+  margin: 0;
+}
+.hiw-shot__frame {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--frame-r);
+  background: var(--night-2);
+  box-shadow: 0 0 0 1px var(--frame-line);
+}
+.hiw-shot__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+/* a page of text: shown whole on its own white, less the half line at the foot of the capture */
+.hiw-shot__frame[data-fit='page'] {
+  display: grid;
+  align-items: center;
+  padding: 0 5%;
+  background: #fff;
+}
+.hiw-shot__frame[data-fit='page'] img {
+  height: auto;
+  clip-path: inset(0 0 4%);
+}
+/* a close crop: the same part of two pages side by side, sized to fill the stage */
+.hiw-shot__frame[data-fit='crop'] {
+  aspect-ratio: 10 / 13;
+}
+.hiw-shot__frame[data-fit='crop'] img {
+  width: var(--crop-w);
+  max-width: none;
+  height: auto;
+  transform: translate(var(--crop-x), var(--crop-y));
+}
+.hiw-shot figcaption {
+  margin-top: var(--s-2);
+  color: var(--on-night-3);
+}
+
+/* previous and next, for walking the track in order */
+.hiw-nav {
+  z-index: 2;
+  grid-area: 2 / 1;
+  display: flex;
+  gap: var(--s-2);
+  align-self: start;
+  justify-self: start;
+  margin-top: var(--s-6);
+}
+.hiw-nav__btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--on-night-3);
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--on-night);
+  cursor: pointer;
+  transition: border-color var(--dur-hover) var(--ease), color var(--dur-hover) var(--ease), background-color var(--dur-press) var(--ease);
+}
+.hiw-nav__btn:hover {
+  border-color: var(--accent-on-night);
+  color: var(--accent-on-night);
+}
+.hiw-nav__btn:active {
+  background: var(--night-3);
+}
+.hiw-nav__btn[aria-disabled='true'] {
+  border-color: var(--night-rule);
+  background: transparent;
+  color: var(--on-night-3);
+  opacity: 0.55;
+  cursor: default;
+}
+.hiw-nav__btn:focus-visible {
+  border-radius: var(--radius-small);
 }
 
 /* ---------- The two closing paragraphs ---------- */
@@ -428,9 +515,30 @@
     grid-column: 1 / -1;
     max-width: 60ch;
   }
+  .hiw-tab__title {
+    font-size: var(--text-body);
+  }
+  /* the screen moves under the text, the arrows under the screen */
+  .hiw-stage {
+    grid-template-rows: auto auto auto;
+  }
+  .hiw-panel__text {
+    grid-area: 1 / 1 / auto / -1;
+    padding-bottom: var(--s-5);
+  }
+  .hiw-panel__shots {
+    grid-area: 2 / 1 / auto / -1;
+  }
+  .hiw-panel__body {
+    max-width: 60ch;
+  }
+  .hiw-nav {
+    grid-area: 3 / 1;
+    margin-top: var(--s-4);
+  }
 }
 
-/* Phones: the plan becomes a vertical rule; the real line switches to its phone proportions */
+/* Phones: the plan becomes a vertical rule; the track keeps its numbers and the title moves into the panel */
 @media (max-width: 640px) {
   .hiw__h {
     font-size: clamp(1.75rem, 1.1rem + 3.2vw, 2.25rem);
@@ -468,27 +576,29 @@
   .hiw-step__body {
     margin-top: var(--s-2);
   }
-  .hiw-line__svg--wide {
-    display: none;
+  .hiw-tab__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
-  .hiw-line__svg--narrow {
+  .hiw-panel__title {
     display: block;
+    margin-bottom: var(--s-2);
+    font-size: var(--text-h3);
+    font-weight: 620;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--on-night);
   }
-  .hiw-pin {
-    --x: var(--nx);
-    --y: var(--ny);
-    --delay: var(--nd);
+  .hiw-panel__body {
+    font-size: var(--text-body);
+    line-height: 1.6;
   }
-  /* phones: the ends are labelled in a row under the drawing */
-  .hiw-line {
-    padding-bottom: 28px;
-  }
-  .hiw-line__ends {
-    top: calc(100% + 10px);
-  }
-  .hiw-note {
-    --x: 0%;
-    --card: 100%;
+  .hiw-panel__shots {
+    gap: var(--s-3);
   }
   .hiw-words {
     font-size: var(--text-body);
@@ -497,12 +607,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hiw-note__live .hiw-note__card {
-    animation: none;
+  .hiw-tab__fill,
+  .hiw-panel,
+  .hiw-panel__text,
+  .hiw-panel__shots,
+  .hiw-panel[data-on] .hiw-panel__text {
+    transition: none;
   }
-  .hiw-pin,
-  .hiw-pin:hover,
-  .hiw-pin[aria-pressed='true'] {
-    transform: none;
+  .hiw-panel[data-on] .hiw-panel__shots {
+    animation: none;
   }
 }

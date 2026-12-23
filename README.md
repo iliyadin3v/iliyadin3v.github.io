@@ -18,7 +18,7 @@ All text lives in `src/content/`, separate from the components:
 | File | What it holds |
 |---|---|
 | `src/content/site.js` | Name, email, links, hero copy, the three "What I do" pillars, About, Contact |
-| `src/content/projects.js` | Selected work (Plater feature, Vault and Aura, each with a working drawing and finished screens), the "More work" list, and "How I work on Plater" (the plan, the real line and its four knots) |
+| `src/content/projects.js` | Selected work (Plater feature, Vault and Aura, each with a working drawing and finished screens), the "More work" list, and "How I work on Plater" (the plan, the track with its four stops and the screens each one shows) |
 | `src/content/plater.js` | The Plater case study: every section, finding, comparison, decision-lens pin and outcome |
 
 The case-study layout is reusable: copy `plater.js`, change the content, add an HTML entry like `work/plater/index.html` and a `src/main-*.jsx` file, and register it in `vite.config.js` and `scripts/prerender.mjs`.

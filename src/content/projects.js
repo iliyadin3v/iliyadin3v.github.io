@@ -99,9 +99,9 @@ export const archive = [
   { name: 'Luscious', type: 'Recipe website', status: 'Work assignment', year: '2024', href: 'https://www.behance.net/gallery/196061981/Luscious-Food-and-cocktail-recipe-website-design' },
 ];
 
-// "One order": the pinned scroll scene. Every line is checked against the CV or plater.bg.
 // "How I work on Plater": the plan as four straight steps, then the same work as it really went,
-// drawn as a line with a knot per step. Every knot is a fact already told elsewhere on the site.
+// a stop per step with a screen from the work. Every fact is already told elsewhere on the site.
+// `crop` is the image's width in its frame and its offset, for a close view of part of a page.
 export const platerProcess = {
   ideal: { lead: 'How I work on Plater,', tail: 'in a perfect world' },
   real: { lead: 'How I work on Plater,', tail: 'in the real world' },
@@ -110,42 +110,54 @@ export const platerProcess = {
       id: 'watch',
       title: 'Watch',
       body: 'See how the restaurant runs today: who takes the order, who cooks it, who carries the plate and who counts the money. Agree on what has to get better and how we’ll know it did.',
-      knot: {
+      real: {
         title: 'Six problems, one homepage',
         body: 'Two weeks of walking plater.bg turned up six problems, starting with a first screen that made five promises at once. The redesign started from that list.',
+        shots: [
+          { image: 'frag-audit', fit: 'page', alt: 'A page from the Plater UX audit listing the first problem found: an overloaded hero with a diluted primary action.', caption: 'From the audit: the first of the six problems.' },
+        ],
       },
     },
     {
       id: 'sketch',
       title: 'Sketch and test',
       body: 'Map the journey, sketch the flow and put rough prototypes in front of owners and waiting staff. Keep changing them until nobody gets stuck.',
-      knot: {
+      real: {
         title: 'Four screens became two',
         body: 'Eight sessions inside restaurants, with owners and waiting staff, sent the order flow back to the sketch. Taking an order went from four screens to two.',
+        shots: [
+          { image: 'plater-live-staff', alt: 'Three phones from the Plater staff app: a live kitchen queue, a floor view of tables with free and occupied states, and a bill request for table 4.', caption: 'The staff app, as shown on plater.bg.' },
+        ],
       },
     },
     {
       id: 'system',
       title: 'Design the system',
       body: 'Design every screen on one system: 40+ components with tokens, light and dark themes and a theme for each venue, so the developer builds straight from Figma.',
-      knot: {
+      real: {
         title: 'Not what I proposed',
         body: 'What shipped isn’t exactly what I designed. The live homepage went further than my proposal, and the contact form shipped simpler.',
+        shots: [
+          { image: 'plater-proposal-contact', fit: 'crop', crop: ['235.6%', '-50.1%', '-6.8%'], alt: 'Proposed contact form: two tabs, Getting started and Custom build, name, restaurant and email fields, dropdowns for venue type, locations and delivery, and a message.', caption: 'The contact form I proposed.' },
+          { image: 'plater-live-contact', fit: 'crop', crop: ['230.4%', '-43.6%', '-1.5%'], alt: 'Shipped contact form: name, email, an optional venue name, a message and one send button.', caption: 'The one that shipped.' },
+        ],
       },
     },
     {
       id: 'check',
       title: 'Check, then repeat',
       body: 'Review each build against the designs before it reaches a pilot venue. Watch how it’s used, fix what we got wrong, then start the next round.',
-      knot: {
+      real: {
         title: 'Every two weeks, again',
         body: 'Plater releases every two weeks, so the checking never really ends. I review each build before it reaches pilot venues, including a 100-table restaurant.',
+        shots: [
+          { image: 'plater-live-guest', alt: 'Two phones showing the Plater guest menu: dishes with photos, a pizza detail screen with sizes and add-ons, and the shared table bill.', caption: 'The guest menu, as shown on plater.bg.' },
+        ],
       },
     },
   ],
   start: 'June 2024',
   end: 'Live at pilot venues',
-  hint: 'Select a knot in the line, or a step above, to see what really happened.',
   story:
     'Plater rarely follows the plan above. With a team of three and a release every two weeks, steps get swapped, squeezed or done twice, and that’s fine. The one thing I never skip is putting something in front of the people who will use it. I understand a problem best when I can watch someone try it.',
   stance: {

@@ -1,15 +1,19 @@
 // Drives the interactive parts with keyboard, mouse and touch, and reports what changed.
-// Usage: node scripts/interaction-test.mjs [baseUrl]
+// Usage: node scripts/interaction-test.mjs [baseUrl] [parts]
+// Parts, comma separated, so a run can be split: home, phone, menu, email, case, others, english, still.
+// Without them, everything runs.
 import { chromium } from 'playwright-core';
 
 const BASE = process.argv[2] || 'http://localhost:5173';
 const OUT = '.impeccable/review';
+const PARTS = process.argv[3]?.split(',');
+const part = (name) => !PARTS || PARTS.includes(name);
 const browser = await chromium.launch({ channel: 'msedge' });
 const results = [];
 const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'}  ${name}${detail ? '  (' + detail + ')' : ''}`);
 
 // ---------- Home, desktop ----------
-{
+if (part('home')) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   const errors = [];
@@ -60,7 +64,7 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
   const titles = await page.evaluate(() => [...document.querySelectorAll('.pillar__title')].map((t) => Math.round(t.getBoundingClientRect().top)));
   ok('pillar titles line up', new Set(titles).size === 1, titles.join(','));
 
-  // How I work on Plater: the plan, then the real line. A step and its knot are one selection.
+  // How I work on Plater: the plan, then the track. A step and its stop are one selection.
   // A fresh load, because the hero's glide above has already passed the section and played it.
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(400);
@@ -70,30 +74,49 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
   await toY('.hiw-ideal', 0.2);
   await page.waitForTimeout(300);
   ok('plan: the rule is being drawn on arrival', (await page.getAttribute('.hiw-ideal', 'data-anim')) === 'play');
-  await toY('.hiw-real');
+  await toY('.hiw-track', 0.3);
+  await page.waitForTimeout(150);
+  ok('track: the line is being laid on arrival', (await page.getAttribute('.hiw-track', 'data-anim')) === 'play' && (await page.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('.hiw-tabs'), '::before').transform).a)) < 1);
+  await page.waitForTimeout(1900);
+  // The selected tab, the open panel, the lit plan step and how far the track is filled, read together
+  const place = () => page.evaluate(() => ({
+    tab: [...document.querySelectorAll('.hiw-tab')].findIndex((e) => e.getAttribute('aria-selected') === 'true'),
+    panels: [...document.querySelectorAll('.hiw-panel')].flatMap((e, i) => (getComputedStyle(e).visibility === 'visible' ? [i] : [])).join(),
+    step: [...document.querySelectorAll('.hiw-step')].flatMap((e, i) => (e.hasAttribute('data-on') ? [i] : [])).join(),
+    filled: [...document.querySelectorAll('.hiw-tab__fill')].filter((e) => new DOMMatrix(getComputedStyle(e).transform).a > 0.99).length,
+    focus: document.activeElement.id,
+    below: document.querySelector('.hiw-words').getBoundingClientRect().top + scrollY,
+    arrows: document.querySelector('.hiw-nav').getBoundingClientRect().top + scrollY,
+  }));
+  const at = (p, i) => p.tab === i && p.panels === String(i) && p.step === String(i) && p.filled === i + 1;
+  const p0 = await place();
+  ok('track: starts on stop 1 with its panel open and its stretch filled', at(p0, 0), JSON.stringify(p0));
+  ok('track: straight, every stop on one line and under its plan step', await page.evaluate(() => { const mid = (e) => { const r = e.getBoundingClientRect(); return [r.left, r.top + r.height / 2]; }; const s = [...document.querySelectorAll('.hiw-tab')].map(mid); const p = [...document.querySelectorAll('.hiw-step')].map(mid); return s.length === 4 && s.every((x, i) => Math.abs(x[1] - s[0][1]) < 1 && Math.abs(x[0] - p[i][0]) < 1); }));
+  const stop3 = await page.locator('.hiw-tab >> nth=2').boundingBox();
+  await page.mouse.click(stop3.x + 60, stop3.y + 12);
   await page.waitForTimeout(900);
-  const drawing = await page.evaluate(() => {
-    const segs = [...document.querySelectorAll('.hiw-line__svg--wide .hiw-seg')];
-    return segs.filter((p) => parseFloat(getComputedStyle(p).strokeDashoffset) > 0.01).length;
-  });
-  ok('real line: the pen is still drawing a second in', drawing > 0, `${drawing} parts left`);
-  await page.waitForTimeout(3200);
-  ok('real line: drawn in full, the first knot lit and its note shown', (await page.evaluate(() => [...document.querySelectorAll('.hiw-line__svg--wide .hiw-seg')].every((p) => parseFloat(getComputedStyle(p).strokeDashoffset) < 0.01))) && (await page.getAttribute('.hiw-pin >> nth=0', 'aria-pressed')) === 'true' && (await page.textContent('.hiw-note__live')).includes('Six problems'));
-  const pin3 = await page.locator('.hiw-pin >> nth=2').boundingBox();
-  await page.mouse.click(pin3.x + pin3.width / 2, pin3.y + pin3.height / 2);
-  await page.waitForTimeout(400);
-  ok('knot 3: its loop lights up, step 03 lights up, its note shows', (await page.locator('.hiw-line__svg--wide .hiw-seg[data-on]').count()) === 1 && (await page.locator('.hiw-step[data-on]').count()) === 1 && (await page.textContent('.hiw-step[data-on] .hiw-step__title')) === 'Design the system' && (await page.textContent('.hiw-note__live')).includes('Not what I proposed') && (await page.getAttribute('.hiw-note__live', 'aria-live')) === 'polite');
-  const below = await page.evaluate(() => document.querySelector('.hiw-words').getBoundingClientRect().top);
-  await page.evaluate(() => document.querySelectorAll('.hiw-step__btn')[0].click());
-  await page.waitForTimeout(400);
-  ok('step 01 selects knot 1, and nothing below the note moves', (await page.getAttribute('.hiw-pin >> nth=0', 'aria-pressed')) === 'true' && Math.abs((await page.evaluate(() => document.querySelector('.hiw-words').getBoundingClientRect().top)) - below) < 1);
-  await page.evaluate(() => document.querySelectorAll('.hiw-step__btn')[0].click());
-  await page.waitForTimeout(300);
-  ok('pressing the selected step again clears it', (await page.locator('.hiw-pin[aria-pressed="true"]').count()) === 0 && (await page.textContent('.hiw-note__live')).includes('Select a knot'));
-  await page.locator('.hiw-pin >> nth=1').focus();
-  await page.keyboard.press('Enter');
-  await page.waitForTimeout(300);
-  ok('knots work from the keyboard', (await page.getAttribute('.hiw-pin >> nth=1', 'aria-pressed')) === 'true');
+  const p2 = await place();
+  ok('stop 3, clicked on the line itself: panel, plan step and track all follow', at(p2, 2) && (await page.textContent('.hiw-panel[data-on]')).includes('What shipped'), JSON.stringify(p2));
+  ok('stop 3 shows the proposed and the shipped form, both loaded', await page.evaluate(() => { const i = [...document.querySelectorAll('.hiw-panel[data-on] img')]; return i.length === 2 && i.every((e) => e.complete && e.naturalWidth > 0 && e.alt); }));
+  await page.evaluate(() => document.querySelectorAll('.hiw-step__btn')[1].click());
+  await page.waitForTimeout(900);
+  const p1 = await place();
+  ok('plan step 02 opens stop 2, and the arrows and the text below stay put', at(p1, 1) && Math.abs(p1.below - p2.below) < 1 && Math.abs(p1.arrows - p2.arrows) < 1, JSON.stringify(p1));
+  await page.locator('.hiw-tab >> nth=1').focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(900);
+  const p3 = await place();
+  ok('arrow keys walk the track and stop at the end, focus with them', at(p3, 3) && p3.focus === 'hiw-tab-check', JSON.stringify(p3));
+  await page.keyboard.press('Home');
+  await page.waitForTimeout(900);
+  ok('Home goes back to stop 1 and the track empties behind it', at(await place(), 0));
+  const [prev, next] = [page.locator('.hiw-nav__btn >> nth=0'), page.locator('.hiw-nav__btn >> nth=1')];
+  const atStart = await prev.getAttribute('aria-disabled');
+  for (let i = 0; i < 3; i++) await next.click();
+  await page.waitForTimeout(900);
+  ok('next walks to the last stop, and each arrow is off at its end', atStart === 'true' && at(await place(), 3) && (await next.getAttribute('aria-disabled')) === 'true' && (await prev.getAttribute('aria-disabled')) === 'false');
   ok("closing line links to contact", (await page.getAttribute('.hiw-words__link', 'href')) === '#contact');
 
 
@@ -137,7 +160,7 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
 }
 
 // ---------- Home, mobile touch ----------
-{
+if (part('phone')) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const page = await ctx.newPage();
   const errors = [];
@@ -187,17 +210,15 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
   await page.waitForTimeout(2200);
   ok('menu link from mid-page glides to its section', (await page.locator('#site-menu').count()) === 0 && Math.abs(await page.evaluate(() => document.querySelector('#about').getBoundingClientRect().top)) < 140);
 
-  // How I work on phones: the plan as a vertical rule, the line in its phone proportions, knots tappable
+  // How I work on phones: the plan as a vertical rule, the track with numbers only, its title in the panel
   ok('phones: the plan stacks into one column', await page.evaluate(() => { const b = [...document.querySelectorAll('.hiw-step')].map((e) => e.getBoundingClientRect()); return b.every((r, i) => i === 0 || r.top > b[i - 1].bottom); }));
-  ok('phones: the phone drawing shows, the wide one does not', (await page.isVisible('.hiw-line__svg--narrow')) && !(await page.isVisible('.hiw-line__svg--wide')));
   await page.evaluate(() => window.scrollTo({ top: document.querySelector('.hiw-real').getBoundingClientRect().top + scrollY - 60, behavior: 'instant' }));
-  await page.waitForTimeout(3600);
-  const pins = await page.evaluate(() => [...document.querySelectorAll('.hiw-pin')].map((e) => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }));
-  const apart = pins.every((p, i) => i === 0 || Math.hypot(p[0] - pins[i - 1][0], p[1] - pins[i - 1][1]) >= 44);
-  ok('phones: knots are at least 44px apart', apart, pins.map((p) => p.map(Math.round).join(':')).join(' '));
-  await page.touchscreen.tap(pins[3][0], pins[3][1]);
-  await page.waitForTimeout(400);
-  ok('phones: tapping knot 4 shows its note', (await page.getAttribute('.hiw-pin >> nth=3', 'aria-pressed')) === 'true' && (await page.textContent('.hiw-note__live')).includes('Every two weeks'));
+  await page.waitForTimeout(1900);
+  const stops = await page.evaluate(() => [...document.querySelectorAll('.hiw-tab')].map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round); }));
+  ok('phones: four stops in a row, each at least 44px to tap', stops.length === 4 && stops.every((r) => r[1] === stops[0][1] && r[2] >= 44 && r[3] >= 44), stops.join(' '));
+  await page.touchscreen.tap(stops[3][0] + 24, stops[3][1] + 20);
+  await page.waitForTimeout(700);
+  ok('phones: tapping stop 4 opens it, with its title in the panel', (await page.getAttribute('.hiw-tab >> nth=3', 'aria-selected')) === 'true' && (await page.isVisible('.hiw-panel[data-on] .hiw-panel__title')) && (await page.textContent('.hiw-panel[data-on]')).includes('Every two weeks'));
   ok('no sideways overflow on phones', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   ok('phones: each project detail sits on one row beside its label', await page.evaluate(() => [...document.querySelectorAll('.wk-meta > div')].every((d) => { const t = d.querySelector('dt').getBoundingClientRect(); const v = d.querySelector('dd').getBoundingClientRect(); return Math.abs(t.top - v.top) < 6 && v.left > t.right; })));
   ok('phones: no project status breaks onto two lines', await page.evaluate(() => [...document.querySelectorAll('.wk-meta .status')].every((e) => e.getBoundingClientRect().height < 30)));
@@ -219,7 +240,7 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
 }
 
 // ---------- Phone menu in a narrow desktop window (mouse wheel, smooth scrolling on) ----------
-{
+if (part('menu')) {
   const ctx = await browser.newContext({ viewport: { width: 600, height: 800 } });
   const page = await ctx.newPage();
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
@@ -244,7 +265,7 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
 }
 
 // ---------- Contact: the email bar ----------
-{
+if (part('email')) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
@@ -264,7 +285,7 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
 }
 
 // ---------- Case study ----------
-{
+if (part('case')) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   const errors = [];
@@ -300,7 +321,7 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
 }
 
 // ---------- Vault and Aura case studies ----------
-{
+if (part('others')) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   const errors = [];
@@ -332,7 +353,7 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
 }
 
 // ---------- English only: old Bulgarian links land on the English pages ----------
-{
+if (part('english')) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
@@ -349,7 +370,7 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
 }
 
 // ---------- Reduced motion ----------
-{
+if (part('still')) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   const errors = [];
@@ -357,7 +378,9 @@ const ok = (name, pass, detail = '') => results.push(`${pass ? 'PASS' : 'FAIL'} 
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
   await page.evaluate(() => window.scrollTo({ top: document.querySelector('.hiw-real').getBoundingClientRect().top + scrollY - 100, behavior: 'instant' }));
   await page.waitForTimeout(900);
-  ok('reduced motion: the real line is drawn at once and the first knot is lit', (await page.getAttribute('.hiw-real', 'data-anim')) === 'done' && (await page.getAttribute('.hiw-pin >> nth=0', 'aria-pressed')) === 'true');
+  await page.evaluate(() => document.querySelectorAll('.hiw-tab')[2].click());
+  await page.waitForTimeout(60);
+  ok('reduced motion: the track is laid from the start, and a stop opens at once', (await page.getAttribute('.hiw-track', 'data-anim')) === 'done' && (await page.evaluate(() => { const p = document.querySelector('.hiw-panel[data-on]'); return p.id === 'hiw-panel-system' && p.querySelector('.hiw-panel__shots').getAnimations().length === 0 && getComputedStyle(p.querySelector('.hiw-panel__text')).opacity === '1' && [...document.querySelectorAll('.hiw-tab__fill')].filter((e) => new DOMMatrix(getComputedStyle(e).transform).a === 1).length === 3; })));
   ok('reduced motion: pillar scenes hold still', (await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.target?.closest?.('.ik')).length)) === 0);
   ok('reduced motion: 3D name holds still', (await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.target?.closest?.('.nb')).length)) === 0);
   ok('reduced motion: no scroll smoothing on the page', (await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)) === 'auto');

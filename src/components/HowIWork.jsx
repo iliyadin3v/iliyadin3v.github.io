@@ -1,50 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import './HowIWork.css';
-import { buildLine } from './hiwLine.js';
+import { useSite } from '../i18n/index.jsx';
+import { Icon } from './Icon.jsx';
+import { Picture } from './Picture.jsx';
 
-/* "How I work on Plater": the plan as four straight steps on a ruled line, then the same work as it
-   really went, drawn as one line that loops once per step. A step and its loop are one selection:
-   pick either and both light up, and the note under the line says what actually happened.
-
-   The line is one continuous curve (see hiwLine.js), so it bends without a corner anywhere. Each
-   knot is set by where it sits (c), how much of the line it takes (half), how far the pen swings
-   back (back: about 0.6 of half on wide screens, rounder still on phones), how high it climbs (h),
-   which side of the line it falls on (up) and how far it leans. Wide screens and phones get their
-   own proportions: phones need bigger loops on a shorter line, so each pin has room inside its loop
-   down to a 320px screen. */
-
-const WIDE = {
-  w: 1280,
-  y: 150,
-  from: 6,
-  to: 1274,
-  drift: 5,
-  waves: [{ c: 750, half: 80, h: 30 }],
-  knots: [
-    { c: 290, half: 100, back: 62, h: 118, up: true, lean: 0.1 },
-    { c: 560, half: 95, back: 59, h: 104, up: false, lean: -0.12 },
-    { c: 930, half: 92, back: 57, h: 128, up: true, lean: -0.14 },
-    { c: 1115, half: 88, back: 55, h: 100, up: true, lean: 0.12 },
-  ],
-};
-
-const NARROW = {
-  w: 400,
-  y: 120,
-  from: 4,
-  to: 396,
-  drift: 2,
-  waves: [],
-  knots: [
-    { c: 60, half: 46, back: 38, h: 70, up: true, lean: 0.08 },
-    { c: 153, half: 46, back: 38, h: 64, up: false, lean: -0.08 },
-    { c: 246, half: 46, back: 38, h: 76, up: true, lean: -0.1 },
-    { c: 339, half: 45, back: 37, h: 66, up: true, lean: 0.08 },
-  ],
-};
-
-const LINES = { wide: buildLine(WIDE), narrow: buildLine(NARROW) };
-const DRAW_MS = 2600;
+/* "How I work on Plater": the plan as four steps on a ruled line, then the same four steps as they
+   really went, on a straight track from the start of the project to today. The track is a set of
+   tabs: each stop opens what happened, next to a screen from the work. Its columns match the plan's,
+   so every stop sits under the step it answers, and picking a step picks its stop. */
 
 // Plays the entrance once, when the block is well on screen. Server markup and reduced motion show
 // the finished state; the entrance is armed only after hydration, for a block still below the fold.
@@ -71,70 +34,26 @@ function useEntrance(threshold) {
   return [ref, state];
 }
 
-function Line({ line, which, active }) {
-  return (
-    <svg className={`hiw-line__svg hiw-line__svg--${which}`} viewBox={`0 ${line.top} ${line.w} ${line.h}`} aria-hidden="true" focusable="false">
-      {line.parts.map((p, i) => (
-        <path
-          key={i}
-          className="hiw-seg"
-          d={p.d}
-          pathLength="1"
-          data-tail={p.tag === 'tail' || undefined}
-          data-on={typeof p.tag === 'number' && p.tag === active ? true : undefined}
-          style={{ '--d': `${Math.round(p.start * DRAW_MS)}ms`, '--t': `${Math.max(1, Math.round(p.share * DRAW_MS))}ms` }}
-        />
-      ))}
-      <circle className="hiw-line__start" cx={line.start[0]} cy={line.start[1]} r={line.w > 600 ? 5 : 4.5} />
-      <circle
-        className="hiw-line__end"
-        cx={line.end[0]}
-        cy={line.end[1]}
-        r={line.w > 600 ? 6 : 5.5}
-        style={{ '--d': `${DRAW_MS}ms` }}
-      />
-    </svg>
-  );
-}
+const two = (i) => String(i + 1).padStart(2, '0');
 
 export function HowIWork({ data }) {
-  const [active, setActive] = useState(null);
-  const [touched, setTouched] = useState(false);
+  const { t } = useSite();
+  const { steps } = data;
+  const last = steps.length - 1;
+  // `from` is the stop we came from, so the track fills or empties one stretch after another
+  const [{ active, from }, setPlace] = useState({ active: 0, from: 0 });
   const [idealRef, idealState] = useEntrance(0.35);
-  const [realRef, realState] = useEntrance(0.45);
-  const pick = (i) => {
-    setTouched(true);
-    setActive((a) => (a === i ? null : i));
-  };
+  const [trackRef, trackState] = useEntrance(0.6);
+  const tabs = useRef([]);
+  const pick = (i) => setPlace((p) => (p.active === i ? p : { active: i, from: p.active }));
 
-  // Once the pen has finished, the first knot lights up and its note appears, so the line shows
-  // what a knot does before anyone has to guess. Only until the visitor picks one themselves; the
-  // note is announced to screen readers only for their own choices.
-  const armed = useRef(realState);
-  armed.current = realState;
-  const touchedRef = useRef(false);
-  touchedRef.current = touched;
-  useEffect(() => {
-    const el = realRef.current;
-    if (!el || !('IntersectionObserver' in window)) return;
-    let timer;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        const wait = armed.current === 'done' ? 400 : DRAW_MS + 350;
-        timer = setTimeout(() => !touchedRef.current && setActive((a) => (a === null ? 0 : a)), wait);
-      },
-      { threshold: 0.45 }
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      clearTimeout(timer);
-    };
-  }, [realRef]);
-  const steps = data.steps;
-  const note = active === null ? null : steps[active];
+  const onKeyDown = (e) => {
+    const to = { ArrowRight: Math.min(active + 1, last), ArrowLeft: Math.max(active - 1, 0), Home: 0, End: last }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    pick(to);
+    tabs.current[to].focus();
+  };
 
   return (
     <section className="hiw" aria-labelledby="hiw-ideal-h">
@@ -146,8 +65,8 @@ export function HowIWork({ data }) {
           {steps.map((s, i) => (
             <li key={s.id} className="hiw-step" data-on={active === i || undefined} style={{ '--i': i }}>
               <span className="hiw-step__node" aria-hidden="true" />
-              <button type="button" className="hiw-step__btn" aria-pressed={active === i} aria-controls="hiw-note" onClick={() => pick(i)}>
-                <span className="hiw-step__n t-mono">{String(i + 1).padStart(2, '0')}</span>
+              <button type="button" className="hiw-step__btn" aria-pressed={active === i} aria-controls={`hiw-panel-${s.id}`} onClick={() => pick(i)}>
+                <span className="hiw-step__n t-mono">{two(i)}</span>
                 <span className="hiw-step__title">{s.title}</span>
               </button>
               <p className="hiw-step__body">{s.body}</p>
@@ -156,86 +75,78 @@ export function HowIWork({ data }) {
         </ol>
       </div>
 
-      <div className="hiw-real" ref={realRef} data-anim={realState} aria-labelledby="hiw-real-h" role="group">
+      <div className="hiw-real" role="group" aria-labelledby="hiw-real-h">
         <h4 className="hiw__h" id="hiw-real-h">
           {data.real.lead} <span className="hiw__h-tail">{data.real.tail}</span>
         </h4>
-        <div
-          className="hiw-line"
-          style={{
-            '--draw': `${DRAW_MS}ms`,
-            '--wbase': `${((LINES.wide.y - LINES.wide.top) / LINES.wide.h) * 100}%`,
-          }}
-        >
-          <div className="hiw-line__box">
-            <Line line={LINES.wide} which="wide" active={active} />
-            <Line line={LINES.narrow} which="narrow" active={active} />
-            {steps.map((s, i) => {
-              const w = LINES.wide;
-              const n = LINES.narrow;
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  className="hiw-pin"
-                  aria-pressed={active === i}
-                  aria-controls="hiw-note"
-                  aria-label={`${s.title}: ${s.knot.title}`}
-                  onClick={() => pick(i)}
-                  style={{
-                    '--wx': `${(w.centers[i][0] / w.w) * 100}%`,
-                    '--wy': `${((w.centers[i][1] - w.top) / w.h) * 100}%`,
-                    '--nx': `${(n.centers[i][0] / n.w) * 100}%`,
-                    '--ny': `${((n.centers[i][1] - n.top) / n.h) * 100}%`,
-                    '--wd': `${Math.round(w.knotAt[i] * DRAW_MS)}ms`,
-                    '--nd': `${Math.round(n.knotAt[i] * DRAW_MS)}ms`,
-                  }}
-                >
-                  <span className="t-mono" aria-hidden="true">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                </button>
-              );
-            })}
-            <p className="hiw-line__ends" aria-hidden="true">
-              <span>{data.start}</span>
-              <span className="hiw-line__end-label">{data.end}</span>
-            </p>
+
+        <div className="hiw-track" ref={trackRef} data-anim={trackState}>
+          <p className="hiw-track__ends">
+            <span>{data.start}</span>
+            <span data-on={active === last || undefined}>{data.end}</span>
+          </p>
+          <div className="hiw-tabs" role="tablist" aria-labelledby="hiw-real-h" onKeyDown={onKeyDown}>
+            {steps.map((s, i) => (
+              <button
+                key={s.id}
+                ref={(el) => {
+                  tabs.current[i] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`hiw-tab-${s.id}`}
+                className="hiw-tab"
+                aria-selected={active === i}
+                aria-controls={`hiw-panel-${s.id}`}
+                tabIndex={active === i ? 0 : -1}
+                data-done={i < active || undefined}
+                style={{ '--i': i, '--order': i > from ? i - from - 1 : Math.max(0, from - i) }}
+                onClick={() => pick(i)}
+              >
+                <span className="hiw-tab__fill" aria-hidden="true" />
+                <span className="hiw-tab__stop" aria-hidden="true" />
+                <span className="hiw-tab__n t-mono">{two(i)}</span>
+                <span className="hiw-tab__title">{s.real.title}</span>
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* the note sits under its knot on wide screens */}
-        <div
-          className="hiw-note"
-          id="hiw-note"
-          style={{ '--wx': active === null ? '0%' : `${(LINES.wide.centers[active][0] / LINES.wide.w) * 100}%` }}
-        >
-          {/* every note sits in the same cell, invisibly, so the box is as tall as the longest one and
-              nothing below it moves when the selection changes */}
-          <div className="hiw-note__sizer" aria-hidden="true">
-            <p className="hiw-note__hint">{data.hint}</p>
-            {steps.map((s, i) => (
-              <div key={s.id} className="hiw-note__card">
-                <p className="hiw-note__step">
-                  <span className="t-mono">{String(i + 1).padStart(2, '0')}</span> {s.title}
+        {/* every panel sits in the same cell, so the stage is as tall as the tallest one and nothing
+            below it moves when the selection changes */}
+        <div className="hiw-stage">
+          {steps.map((s, i) => (
+            <div key={s.id} className="hiw-panel" role="tabpanel" id={`hiw-panel-${s.id}`} aria-labelledby={`hiw-tab-${s.id}`} tabIndex={0} data-on={active === i || undefined}>
+              <div className="hiw-panel__text">
+                <p className="hiw-panel__title" aria-hidden="true">
+                  {s.real.title}
                 </p>
-                <p className="hiw-note__title">{s.knot.title}</p>
-                <p className="hiw-note__body">{s.knot.body}</p>
+                <p className="hiw-panel__body">{s.real.body}</p>
               </div>
-            ))}
-          </div>
-          <div className="hiw-note__live" aria-live={touched ? 'polite' : 'off'}>
-            {note ? (
-              <div className="hiw-note__card" key={note.id}>
-                <p className="hiw-note__step">
-                  <span className="t-mono">{String(active + 1).padStart(2, '0')}</span> {note.title}
-                </p>
-                <p className="hiw-note__title">{note.knot.title}</p>
-                <p className="hiw-note__body">{note.knot.body}</p>
+              <div className="hiw-panel__shots" data-count={s.real.shots.length}>
+                {s.real.shots.map((shot) => (
+                  <figure key={shot.image} className="hiw-shot">
+                    <div className="hiw-shot__frame" data-fit={shot.fit}>
+                      <Picture
+                        name={shot.image}
+                        alt={shot.alt}
+                        sizes={shot.crop ? '(min-width: 960px) 62vw, 110vw' : '(min-width: 960px) 54vw, 94vw'}
+                        style={shot.crop && { '--crop-w': shot.crop[0], '--crop-x': shot.crop[1], '--crop-y': shot.crop[2] }}
+                      />
+                    </div>
+                    <figcaption className="label">{shot.caption}</figcaption>
+                  </figure>
+                ))}
               </div>
-            ) : (
-              <p className="hiw-note__hint">{data.hint}</p>
-            )}
+            </div>
+          ))}
+          <div className="hiw-nav">
+            <button type="button" className="hiw-nav__btn" aria-label={t.previousStep} aria-disabled={active === 0} onClick={() => active > 0 && pick(active - 1)}>
+              <Icon name="arrow-left" />
+            </button>
+            <button type="button" className="hiw-nav__btn" aria-label={t.nextStep} aria-disabled={active === last} onClick={() => active < last && pick(active + 1)}>
+              <Icon name="arrow-right" />
+            </button>
           </div>
         </div>
 

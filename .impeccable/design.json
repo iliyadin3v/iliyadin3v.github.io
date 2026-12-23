@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T14:57:42Z",
+  "generatedAt": "2026-12-23T07:11:21Z",
   "title": "Design System: Iliya Dinev, Product Designer",
   "extensions": {
     "rootTokens": [
@@ -360,9 +360,9 @@
         "purpose": "How I work plan entrance: the ruled line draws left to right and each step arrives as it passes."
       },
       {
-        "name": "hiw-pen",
-        "value": "2600ms linear, each segment timed by its length",
-        "purpose": "How I work real line drawn like a pen; each pin set down as the pen passes its knot."
+        "name": "hiw-track",
+        "value": "line 1100ms ease-out, stops 200ms apart; selection fills 260ms per stretch, 130ms apart; screen wipes in over 620ms",
+        "purpose": "How I work track: laid left to right on arrival, filled as far as the selected stop, its screen wiping in from the left."
       }
     ],
     "breakpoints": [
@@ -445,11 +445,11 @@
       "css": ".ds-proof { list-style: none; margin: 0; padding: 16px; display: grid; gap: 8px; background: oklch(15% 0.01 270); color: oklch(78% 0.008 270); font-family: var(--font-sans); font-size: 0.9375rem; } .ds-proof li { position: relative; padding-left: 18px; } .ds-proof li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 8px; height: 2px; background: oklch(81% 0.1 295); }"
     },
     {
-      "name": "Knot Pin",
+      "name": "Track Stop",
       "kind": "custom",
-      "description": "How I work on Plater: a numbered round pin in each knot of the hand-drawn line. Hairline ring on night; hover lights the ring; pressed fills lavender with graphite numerals and shows that knot's note.",
-      "html": "<button class=\"ds-pin\" type=\"button\" aria-pressed=\"false\"><span>1</span></button> <button class=\"ds-pin\" type=\"button\" aria-pressed=\"true\"><span>2</span></button>",
-      "css": ".ds-pin { position: relative; display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 1.5px solid oklch(66% 0.01 270); border-radius: 50%; background: oklch(15% 0.01 270); color: oklch(78% 0.008 270); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 560; font-stretch: 87.5%; line-height: 1; cursor: pointer; transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms cubic-bezier(0.2, 0.7, 0.2, 1), background-color 320ms cubic-bezier(0.2, 0.7, 0.2, 1), color 320ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-pin::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; } .ds-pin:hover { border-color: oklch(81% 0.1 295); color: oklch(95% 0.006 85); transform: scale(1.1); } .ds-pin[aria-pressed='true'] { border-color: oklch(81% 0.1 295); background: oklch(81% 0.1 295); color: oklch(15% 0.01 270); transform: scale(1.12); } .ds-pin:active { transform: scale(0.96); transition-duration: 140ms; } .ds-pin:focus-visible { outline: 2px solid oklch(81% 0.1 295); outline-offset: 4px; }"
+      "description": "How I work on Plater: one stop on the track, a tab with a ring on the line, a number and a short title. Hover lights the ring; the selected stop fills lavender and the track fills as far as it reaches.",
+      "html": "<div class=\"ds-track\" role=\"tablist\"><button class=\"ds-stop\" type=\"button\" role=\"tab\" aria-selected=\"true\"><span>01</span>Six problems, one homepage</button><button class=\"ds-stop\" type=\"button\" role=\"tab\" aria-selected=\"false\"><span>02</span>Four screens became two</button></div>",
+      "css": ".ds-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px; background: oklch(15% 0.01 270); } .ds-stop { position: relative; display: grid; justify-items: start; gap: 8px; padding: 39px 16px 8px 0; border: 0; background: linear-gradient(oklch(30% 0.012 270), oklch(30% 0.012 270)) 0 14.5px / 100% 2px no-repeat; color: oklch(66% 0.01 270); font-family: var(--font-sans); font-size: 1.0625rem; font-weight: 560; text-align: left; cursor: pointer; } .ds-stop::before { content: ''; position: absolute; top: 8px; left: 0; box-sizing: border-box; width: 15px; height: 15px; border: 2px solid oklch(66% 0.01 270); border-radius: 50%; background: oklch(15% 0.01 270); transition: background-color 320ms cubic-bezier(0.2, 0.7, 0.2, 1), border-color 320ms cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-stop span { font-family: var(--font-mono); font-size: 0.75rem; } .ds-stop:hover::before { border-color: oklch(81% 0.1 295); } .ds-stop:hover, .ds-stop[aria-selected='true'] { color: oklch(95% 0.006 85); } .ds-stop[aria-selected='true'] { background-image: linear-gradient(oklch(81% 0.1 295), oklch(81% 0.1 295)); } .ds-stop[aria-selected='true']::before { border-color: oklch(81% 0.1 295); background: oklch(81% 0.1 295); transform: scale(1.2); } .ds-stop[aria-selected='true'] span { color: oklch(81% 0.1 295); } .ds-stop:focus-visible { outline: 2px solid oklch(81% 0.1 295); outline-offset: 4px; border-radius: 6px; }"
     },
     {
       "name": "Findings Ledger Row",
