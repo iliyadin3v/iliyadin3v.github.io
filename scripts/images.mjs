@@ -27,6 +27,13 @@ const jobs = [
   { key: 'plater-live-faq', src: LIVE + 'd-08-faq-0.png', crop: [0, 144, 2880, 1776], source: 'plater.bg live capture, FAQ' },
   { key: 'plater-live-contact', src: LIVE + 'd-09-contact-0.png', crop: [0, 144, 2880, 1776], source: 'plater.bg live capture, contact' },
 
+  { key: 'plater-live-contact-en', src: LIVE + 'd-en-contact.png', crop: [0, 144, 2880, 1776], source: 'plater.bg/en live capture, contact (2026-12-23)' },
+
+  // Plater screens in photographed devices, for "How I work on Plater" (composed 2026-12-23)
+  { key: 'plater-photo-audit', src: 'assets-src/plater-photos/old-homepage-laptop.png', source: 'Composed: Behance audit slide 9 (before) in MacBook Pro 1, mockups-design.com template from D:/Work/Mockups (free for portfolio use)' },
+  { key: 'plater-photo-staff', src: 'assets-src/plater-photos/waiter-app-phones.png', source: 'Composed: plater.bg/en waiter screens (tables, bill request) in iPhone 15 no. 2, mockups-design.com template from D:/Work/Mockups (free for portfolio use); empty rows shortened to fit the phone' },
+  { key: 'plater-photo-guest', src: 'assets-src/plater-photos/guest-order-phone.png', source: 'Composed: plater.bg/en guest menu, dish screen, in iPhone 15 no. 3, mockups-design.com template from D:/Work/Mockups (free for portfolio use); options list shortened to fit the phone' },
+
   // Iliya's Plater UX audit slides (Behance, published 2026-06-26), crops of before / proposal panels
   { key: 'plater-before-hero', src: SLIDES + 'slide-09.png', crop: [40, 580, 1920, 1560], trim: true, source: 'Behance audit slide 9, before' },
   { key: 'plater-proposal-hero', src: SLIDES + 'slide-09.png', crop: [2230, 580, 2300, 1560], trim: true, source: 'Behance audit slide 9, proposal' },

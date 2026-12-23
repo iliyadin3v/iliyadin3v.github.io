@@ -1638,5 +1638,97 @@
       }
     ],
     "edge": "light"
+  },
+  "plater-live-contact-en": {
+    "width": 2880,
+    "height": 1776,
+    "files": [
+      {
+        "w": 640,
+        "file": "plater-live-contact-en-640.webp"
+      },
+      {
+        "w": 1080,
+        "file": "plater-live-contact-en-1080.webp"
+      },
+      {
+        "w": 1600,
+        "file": "plater-live-contact-en-1600.webp"
+      },
+      {
+        "w": 2400,
+        "file": "plater-live-contact-en-2400.webp"
+      }
+    ],
+    "edge": "light"
+  },
+  "plater-photo-audit": {
+    "width": 2560,
+    "height": 1600,
+    "files": [
+      {
+        "w": 640,
+        "file": "plater-photo-audit-640.webp"
+      },
+      {
+        "w": 1080,
+        "file": "plater-photo-audit-1080.webp"
+      },
+      {
+        "w": 1600,
+        "file": "plater-photo-audit-1600.webp"
+      },
+      {
+        "w": 2400,
+        "file": "plater-photo-audit-2400.webp"
+      }
+    ],
+    "edge": "dark"
+  },
+  "plater-photo-staff": {
+    "width": 2560,
+    "height": 1600,
+    "files": [
+      {
+        "w": 640,
+        "file": "plater-photo-staff-640.webp"
+      },
+      {
+        "w": 1080,
+        "file": "plater-photo-staff-1080.webp"
+      },
+      {
+        "w": 1600,
+        "file": "plater-photo-staff-1600.webp"
+      },
+      {
+        "w": 2400,
+        "file": "plater-photo-staff-2400.webp"
+      }
+    ],
+    "edge": "dark"
+  },
+  "plater-photo-guest": {
+    "width": 3360,
+    "height": 2100,
+    "files": [
+      {
+        "w": 640,
+        "file": "plater-photo-guest-640.webp"
+      },
+      {
+        "w": 1080,
+        "file": "plater-photo-guest-1080.webp"
+      },
+      {
+        "w": 1600,
+        "file": "plater-photo-guest-1600.webp"
+      },
+      {
+        "w": 2400,
+        "file": "plater-photo-guest-2400.webp"
+      }
+    ],
+    "edge": "dark"
   }
 }

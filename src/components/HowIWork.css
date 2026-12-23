@@ -380,17 +380,6 @@
   object-fit: cover;
   object-position: top;
 }
-/* a page of text: shown whole on its own white, less the half line at the foot of the capture */
-.hiw-shot__frame[data-fit='page'] {
-  display: grid;
-  align-items: center;
-  padding: 0 5%;
-  background: #fff;
-}
-.hiw-shot__frame[data-fit='page'] img {
-  height: auto;
-  clip-path: inset(0 0 4%);
-}
 /* a close crop: the same part of two pages side by side, sized to fill the stage */
 .hiw-shot__frame[data-fit='crop'] {
   aspect-ratio: 10 / 13;

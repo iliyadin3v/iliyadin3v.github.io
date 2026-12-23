@@ -114,7 +114,7 @@ export const platerProcess = {
         title: 'Six problems, one homepage',
         body: 'Two weeks of walking plater.bg turned up six problems, starting with a first screen that made five promises at once. The redesign started from that list.',
         shots: [
-          { image: 'frag-audit', fit: 'page', alt: 'A page from the Plater UX audit listing the first problem found: an overloaded hero with a diluted primary action.', caption: 'From the audit: the first of the six problems.' },
+          { image: 'plater-photo-audit', alt: 'The old Plater homepage on a laptop: the headline “Digitize your restaurant”, a badge promising a 15-minute start and a free plan, two buttons, a sample order, a QR code and four statistics, all on one screen.', caption: 'The homepage I audited.' },
         ],
       },
     },
@@ -126,7 +126,7 @@ export const platerProcess = {
         title: 'Four screens became two',
         body: 'Eight sessions inside restaurants, with owners and waiting staff, sent the order flow back to the sketch. Taking an order went from four screens to two.',
         shots: [
-          { image: 'plater-live-staff', alt: 'Three phones from the Plater staff app: a live kitchen queue, a floor view of tables with free and occupied states, and a bill request for table 4.', caption: 'The staff app, as shown on plater.bg.' },
+          { image: 'plater-photo-staff', alt: 'The Plater waiter app on two phones: six tables with a “Take order” button on each free one, and a bill request for table 4 with its items, the total and a “Mark Paid” button.', caption: 'The waiter app: tables, and a table asking for the bill.' },
         ],
       },
     },
@@ -139,7 +139,7 @@ export const platerProcess = {
         body: 'What shipped isn’t exactly what I designed. The live homepage went further than my proposal, and the contact form shipped simpler.',
         shots: [
           { image: 'plater-proposal-contact', fit: 'crop', crop: ['235.6%', '-50.1%', '-6.8%'], alt: 'Proposed contact form: two tabs, Getting started and Custom build, name, restaurant and email fields, dropdowns for venue type, locations and delivery, and a message.', caption: 'The contact form I proposed.' },
-          { image: 'plater-live-contact', fit: 'crop', crop: ['230.4%', '-43.6%', '-1.5%'], alt: 'Shipped contact form: name, email, an optional venue name, a message and one send button.', caption: 'The one that shipped.' },
+          { image: 'plater-live-contact-en', fit: 'crop', crop: ['230.4%', '-43.6%', '-1.5%'], alt: 'Shipped contact form: name, email, an optional venue name, a message and one send button.', caption: 'The one that shipped.' },
         ],
       },
     },
@@ -151,7 +151,7 @@ export const platerProcess = {
         title: 'Every two weeks, again',
         body: 'Plater releases every two weeks, so the checking never really ends. I review each build before it reaches pilot venues, including a 100-table restaurant.',
         shots: [
-          { image: 'plater-live-guest', alt: 'Two phones showing the Plater guest menu: dishes with photos, a pizza detail screen with sizes and add-ons, and the shared table bill.', caption: 'The guest menu, as shown on plater.bg.' },
+          { image: 'plater-photo-guest', alt: 'The Plater guest menu on a phone: a Margherita pizza with its photo, price, choice of size and dough, and an “Add to Order” button.', caption: 'The guest menu, ready to order.' },
         ],
       },
     },
