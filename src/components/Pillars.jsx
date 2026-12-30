@@ -5,7 +5,7 @@ import './Pillars.css';
 
 // What I do: three practices, each backed by concrete proof from the CV, and each opened by a small
 // 3D scene about that practice (one order across three screens; tokens driving components; the
-// Valora mark and a launch post). The scenes pause when the section leaves the screen.
+// Valora mark and its posts). The scenes stop when the section leaves the screen.
 export function Pillars({ items }) {
   const { t } = useSite();
   const ref = useRef(null);
@@ -26,9 +26,7 @@ export function Pillars({ items }) {
         <div className="pillars__grid">
           {items.map((p) => (
             <article key={p.id} className={`pillar pillar--${p.id}`}>
-              <div className="pillar__art">
-                <PillarArt kind={p.id} />
-              </div>
+              <PillarArt kind={p.id} />
               <h3 className="pillar__title">{p.title}</h3>
               <p className="pillar__lede">{p.lede}</p>
               <ul className="pillar__proof">

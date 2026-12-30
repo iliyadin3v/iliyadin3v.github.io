@@ -269,20 +269,19 @@ Breakpoints observed: 1200 (case-study table of contents), 1100 (pillars and fea
 
 ## Elevation & Depth
 
-Mostly flat, with tonal layering doing the work. On night, a raised panel is one lightness step up (`graphite-raised`) with a hairline border and a single deep, soft drop shadow plus a 4% inset top light. On paper, sheets and screenshots carry a lower, warmer sheet shadow. Real depth exists only in the opening's built name and the three pillar scenes: the same axonometric plane with no perspective, drawn on a canvas for the name and in CSS 3D for the scenes. The name's grid takes a contact shadow and a long soft cast; the pillar objects sit on the same grid with a tight contact shade under each (black at 0.85, blurred 0.05em, offset down and right), and the standing Valora sign casts its own letter-shaped shadow across the grid (the outline laid flat from its base, flipped and skewed with the light).
+Mostly flat, with tonal layering doing the work. On night, a raised panel is one lightness step up (`graphite-raised`) with a hairline border and a single deep, soft drop shadow plus a 4% inset top light. On paper, sheets and screenshots carry a lower, warmer sheet shadow. Real depth exists only in the opening's built name and the three pillar scenes: the same axonometric plane with no perspective, drawn on canvases. The name's grid takes a contact shadow and a long soft cast; the pillar objects sit on the same grid under the same light, each throwing a soft shadow as long as it is tall, and the standing Valora sign throws one shaped like its letters.
 
 ### Shadow Vocabulary
 - **Panel** (`box-shadow: 0 1px 0 oklch(100% 0 0 / 0.04) inset, 0 24px 48px -28px oklch(0% 0 0 / 0.8)`): raised panels and image frames on night.
 - **Sheet** (`box-shadow: 0 1px 1px oklch(19% 0.01 270 / 0.05), 0 12px 28px -16px oklch(19% 0.01 270 / 0.3)`): screenshots, the comparison and lens figures, and callouts on paper.
 - **Sheet lift** (`box-shadow: 0 2px 2px oklch(19% 0.01 270 / 0.06), 0 26px 44px -22px oklch(19% 0.01 270 / 0.4)`): a sheet raised by interaction.
 - **Cast** (`text-shadow: 0.012em 0.04em 0.025em oklch(0% 0 0 / 0.6), 0.03em 0.15em 0.07em oklch(0% 0 0 / 0.55)`): the built name's shadow on its grid, light from the upper left. Opening only.
-- **Scene shade** (`background: oklch(0% 0 0 / 0.85); filter: blur(0.05em); transform: translate3d(0.07em, 0.22em, 0.5px)`): the tight contact shade under each object in the pillar scenes, on the grid plane.
-- **Sign cast** (the AV outline laid flat on the grid from the sign's base line, flipped and skewed 14° with the light, fill `oklch(0% 0 0 / 0.85)`, blur 0.025em): the standing Valora sign's own shadow, shaped like the letters.
+- **Scene shadow** (black at 0.62, blurred 0.07em, thrown 0.18em right and 0.6em forward per em of height, drawn on the canvas): under every object in the pillar scenes.
 
 ### Named Rules
 **The One Step Rule.** A surface is either on the ground or one step above it. No stacks of cards, no glow, no gradient panels.
 
-**The Glass Belongs to the Parts Rule.** Translucency describes only small 3D parts: the opening's toggle track, and in the pillar scenes the token selector and small component keys. Device screens and boards in those scenes are opaque night, and panels, cards, the header and every sheet stay opaque.
+**The Glass Belongs to the Parts Rule.** Translucency describes only small 3D parts: the opening's toggle track. Device screens and boards in the pillar scenes are opaque night, and panels, cards, the header and every sheet stay opaque.
 
 ## Shapes
 
@@ -318,10 +317,13 @@ A sticky 60px bar: wordmark, then Work, About, Contact in the control style. Con
 Most groupings are not boxed at all: pillars, work cards, metadata rows and case-study blocks are separated by a single top rule instead.
 
 ### Pillars and their Scenes
-Three practices, each opened by a small axonometric scene (`src/components/PillarArt.jsx`) in the opening's plane and materials, above a 620 title, a lede and a proof list marked with short lavender dashes (8 by 2px). Each scene is sized to its art box with container units (`container-type: size`; font-size from the box over the scene's projected extent), sits on a drafting grid of graphite raised that runs past the box on every side, pauses when the section leaves the screen and rests under reduced motion. The shared art height keeps the three titles on one line.
-- **Product design:** guest phone, kitchen board and waiter phone lie on the grid with opaque night screens and hairline interface marks. One solid order is sent from the guest phone, arcs to the board, slides New → Cooking → Ready (the header of the column it is in lights), arcs to the waiter phone and lights its ready card, with a small squash on each landing (7.2s).
-- **Design systems:** four solid token blocks coloured from `--accent-wash`, `--accent-on-night`, `--accent`, `--accent-deep` (sides shade down in lightness at the token's own hue). A glass selector moves along them and the button, toggle knob, card bar and tab on an opaque board crossfade to the selected token (8.8s, four phases).
-- **Brand and launch:** the Valora AV mark from its own vector outlines, standing upright on a plinth as a sign; its thickness is drawn as offset copies of the outline in its own plane. A phone publishes a solid post that arcs onto a small feed stack (6s).
+Three practices, each opened by a scene in the opening's plane and materials, above a 620 title, a lede and a proof list marked with short lavender dashes (8 by 2px). Each scene is one canvas (`src/components/pillarScenes.js`, drawn with `src/components/sceneKit.js`), fitted to its art box, on a drafting grid that runs past the box on every side. Screens are opaque night faces on banded violet walls; raised parts are white, a token colour or dim graphite, all with the name's three wall bands. The shared art height (280 to 340px) keeps the three titles on one line.
+- **Build:** the first time a scene comes into view it sketches itself, fills and rises in about 1.4s, then plays its story once and rests. Side by side they take turns: the sign stands, the order travels, then the colour changes. Nothing loops.
+- **Answers:** parts with an action sink under the pointer like the letters of the name, the board turns up to 2.6 degrees, and one bordered button at the lower right plays the story again. What happened is announced to screen readers.
+- **Product design ("Send an order"):** the order leaves the guest's phone, goes New, Cooking, Ready on the kitchen board (the column's header lights) and lands on a table on the waiter's phone, which lights with the ready card (about 3.9s).
+- **Design systems ("Change the colour"):** the site's four accent steps are keys; the pressed one stays down and the button, switch, card, slider and tab take on its colour, nearest first. The switch, slider and tabs work.
+- **Brand and launch ("Publish a post"):** the Valora mark is drawn flat, gains its thickness and tips up to stand as a sign; its letters rock when pressed. The phone publishes posts onto a pile that stays three high.
+- **Limits:** each scene stops when it leaves the screen itself; under reduced motion they stand finished and a press jumps to the next state; without scripts a still shows (`public/scenes/`, taken by `scripts/scene-stills.mjs`).
 
 ### The Name, Built (signature)
 The opening's object, decorative (`aria-hidden`); a visually hidden h1 carries the name.

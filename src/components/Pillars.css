@@ -16,14 +16,12 @@
   border-top: 1px solid var(--on-night-3);
 }
 /* One shared art height so the three titles start on the same line; the columns stay uneven */
-/* Each art box holds a small 3D scene sized to the box with container units */
 .pillar__art {
   position: relative;
   overflow: hidden;
   border-radius: var(--frame-r);
   background: var(--night);
-  height: clamp(220px, 21vw, 300px);
-  container-type: size;
+  height: clamp(280px, 23vw, 340px);
 }
 .pillar__title {
   margin-top: var(--s-5);

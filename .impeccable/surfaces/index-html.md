@@ -48,3 +48,5 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 User ask (2026-12-30): remove EVOLVE and give every other project its own page like Vault and Aura. Answers: Nike figures shown as targets; both Amazon test rounds were run; More work stays a list, now with a small picture per row, each opening its own page.
 
 User ask (2026-12-30): make the opening more engaging with more animation; "Build all five". The name is now drawn on a canvas and replaces the motion and the glass card described above: built from its sketch once per visit, letters that sink like keys, a working switch between sketch and built, a board that follows the cursor, and letters that sink into the grid on scroll. The block's landing square on the I and l moved off the top, where it read as the dot of an i.
+
+User ask (2026-12-30): redesign the three "What I do" scenes with animations the same way as the name. They are now canvas scenes in the name's materials, built from a sketch on first view, played once instead of looping, with one button each. This replaces the pillar scene descriptions above.

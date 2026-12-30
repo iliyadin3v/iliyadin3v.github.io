@@ -196,7 +196,7 @@ Elevation:
 - Sheet: 0 1px 1px oklch(19% 0.01 270 / 0.05), 0 12px 28px -16px oklch(19% 0.01 270 / 0.3)
 - Sheet lift: 0 2px 2px oklch(19% 0.01 270 / 0.06), 0 26px 44px -22px oklch(19% 0.01 270 / 0.4)
 - Cast: text-shadow: 0.012em 0.04em 0.025em oklch(0% 0 0 / 0.6), 0.03em 0.15em 0.07em oklch(0% 0 0 / 0.55)
-- Scene shade: background: oklch(0% 0 0 / 0.85); filter: blur(0.05em); transform: translate3d(0.07em, 0.22em, 0.5px)
+- Scene shadow (canvas): black at 0.62, blur 0.07em, thrown 0.18em right and 0.6em forward per em of height
 - (+1 more)
 Don't:
 - Don't use pill buttons; controls cap at 10px corners.

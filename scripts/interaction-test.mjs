@@ -115,17 +115,90 @@ if (part('home')) {
     await fresh.close();
   }
 
-  // What I do: three decorative 3D scenes, animating while on screen and paused off it
-  ok('pillar scenes: three, all decorative', (await page.locator('.pillar__art .ik[aria-hidden="true"]').count()) === 3);
-  const ikRunning = () => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.target?.closest?.('.ik')).length);
-  await page.evaluate(() => document.getElementById('practice').scrollIntoView({ behavior: 'instant' }));
-  // the scenes hold still while the page is scrolling and resume once it settles
-  await page.waitForFunction(() => !document.documentElement.classList.contains('lenis-scrolling'), null, { timeout: 4000 }).catch(() => {});
-  await page.waitForTimeout(400);
-  ok('pillar scenes animate on screen', (await ikRunning()) >= 6, String(await ikRunning()));
-  await page.evaluate(() => window.scrollTo(0, 0));
+  // On phones the section is several screens tall: a scene that has scrolled away stops on its own
+  {
+    const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const p = await phone.newPage();
+    await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+    const to = (sel) => p.evaluate((q) => window.scrollTo({ top: document.querySelector(q).getBoundingClientRect().top + scrollY - 80, behavior: 'instant' }), sel);
+    const pic = () => p.evaluate(() => document.querySelector('.pillar--product .ps__canvas').toDataURL());
+    await to('.pillar--product');
+    await p.waitForTimeout(2600);
+    await to('.pillar--brand');
+    await p.waitForTimeout(300);
+    const left = await pic();
+    await p.waitForTimeout(900);
+    const stopped = left === (await pic());
+    await to('.pillar--product');
+    await p.waitForTimeout(900);
+    ok('scenes: on phones each one stops when it leaves the screen, and goes on when it returns', stopped && left !== (await pic()));
+    await phone.close();
+  }
+
+  // What I do: three decorative scenes, each built when it comes into view, played once, then still
+  ok('scenes: three, all decorative', (await page.locator('.pillar__art .ps[aria-hidden="true"]').count()) === 3);
+  const art = (k) => page.evaluate((id) => document.querySelector(`.pillar--${id} .ps__canvas`).toDataURL(), k);
+  const allArt = async () => [await art('product'), await art('systems'), await art('brand')];
+  await page.evaluate(() => window.scrollTo({ top: document.querySelector('.pillars__grid').getBoundingClientRect().top + scrollY - 100, behavior: 'instant' }));
+  await page.waitForTimeout(700);
+  const sketched = await allArt();
+  await page.waitForTimeout(8300);
+  const builtArt = await allArt();
+  ok('scenes: each is built from its sketch', sketched.every((v, i) => v !== builtArt[i]));
+  await page.waitForTimeout(900);
+  const rested = await allArt();
+  ok('scenes: they rest once the story is told', rested.every((v, i) => v === builtArt[i]));
+  const said = (k) => page.textContent(`.pillar--${k} [role="status"]`);
+  ok('scenes: the first run is not announced', (await said('product')) === '' && (await said('brand')) === '');
+  await page.focus('.pillar--product .ps-play');
+  await page.keyboard.press('Enter');
+  await page.click('.pillar--systems .ps-play');
+  await page.click('.pillar--brand .ps-play');
+  await page.mouse.move(720, 890);
+  await page.waitForTimeout(1300);
+  ok('scenes: the button changes the colour of the components', (await art('systems')) !== rested[1] && (await said('systems')).length > 0);
+  const midway = await art('product');
+  ok('scenes: the order is on its way', midway !== rested[0] && (await said('product')) === '');
+  await page.waitForTimeout(3600);
+  ok('scenes: the order arrives and is announced', (await said('product')).includes('waiter') && (await art('product')) !== midway);
+  ok('scenes: the post is published and announced', (await said('brand')).includes('post') && (await art('brand')) !== rested[2]);
+  // A colour key on the canvas takes a press as well
+  const sys = await page.locator('.pillar--systems .ps').boundingBox();
+  const before = await art('systems');
+  await page.mouse.move(sys.x + sys.width * 0.12, sys.y + sys.height * 0.33);
+  await page.waitForTimeout(300);
+  ok('scenes: a key shows it can be pressed', (await page.evaluate(() => document.querySelector('.pillar--systems .pillar__art').style.cursor)) === 'pointer');
+  await page.mouse.down();
+  await page.mouse.up();
+  await page.mouse.move(720, 890);
+  await page.waitForTimeout(1500);
+  ok('scenes: pressing a key recolours the board', (await art('systems')) !== before);
+  // The sign's letters rock when pressed, their openings included
+  const sign = await page.locator('.pillar--brand .ps').boundingBox();
+  await page.mouse.move(sign.x + sign.width * 0.24, sign.y + sign.height * 0.45);
+  await page.waitForTimeout(100);
+  ok('scenes: a letter of the sign can be pressed', (await page.evaluate(() => document.querySelector('.pillar--brand .pillar__art').style.cursor)) === 'pointer');
+  await page.mouse.move(720, 890);
+  // Quick, repeated and late presses must not jam a story
+  await page.evaluate(async () => { const b = document.querySelector('.pillar--brand .ps-play'); for (let i = 0; i < 60; i++) { b.click(); await new Promise((r) => setTimeout(r, 40)); } });
+  await page.waitForTimeout(1600);
+  await page.click('.pillar--brand .ps-play');
+  const cleared = await said('brand');
+  await page.waitForTimeout(1300);
+  ok('scenes: publishing still works after sixty quick presses', cleared === '' && (await said('brand')).includes('post'));
+  await page.click('.pillar--product .ps-play');
+  await page.waitForTimeout(3720);
+  await page.click('.pillar--product .ps-play');
+  await page.waitForTimeout(500);
+  const restarted = await said('product');
+  await page.waitForTimeout(4000);
+  ok('scenes: an order restarted at the last moment starts over', restarted === '' && (await said('product')).includes('waiter'), restarted);
+  await page.click('.pillar--product .ps-play');
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(600);
-  ok('pillar scenes pause off screen', (await page.getAttribute('.pillars', 'data-still')) !== null && (await ikRunning()) === 0);
+  const away = await art('product');
+  await page.waitForTimeout(700);
+  ok('scenes: they stop off screen', (await page.getAttribute('.pillars', 'data-still')) !== null && (await art('product')) === away);
   const titles = await page.evaluate(() => [...document.querySelectorAll('.pillar__title')].map((t) => Math.round(t.getBoundingClientRect().top)));
   ok('pillar titles line up', new Set(titles).size === 1, titles.join(','));
 
@@ -505,7 +578,19 @@ if (part('still')) {
   await page.waitForTimeout(60);
   ok('reduced motion: the track is laid from the start, and a stop opens at once', (await page.getAttribute('.hiw-track', 'data-anim')) === 'done' && (await page.evaluate(() => { const p = document.querySelector('.hiw-panel[data-on]'); return p.id === 'hiw-panel-system' && p.querySelector('.hiw-panel__shots').getAnimations().length === 0 && getComputedStyle(p.querySelector('.hiw-panel__text')).opacity === '1' && [...document.querySelectorAll('.hiw-tab__fill')].filter((e) => new DOMMatrix(getComputedStyle(e).transform).a === 1).length === 3; })));
   ok('reduced motion: the menu line appears without moving', (await page.evaluate(() => getComputedStyle(document.querySelector('.nav__bar')).transitionDuration)) === '0s');
-  ok('reduced motion: pillar scenes hold still', (await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.target?.closest?.('.ik')).length)) === 0);
+  {
+    await page.evaluate(() => window.scrollTo({ top: document.querySelector('.pillars__grid').getBoundingClientRect().top + scrollY - 100, behavior: 'instant' }));
+    await page.waitForTimeout(400);
+    const pic = () => page.evaluate(() => [...document.querySelectorAll('.ps__canvas')].map((c) => c.toDataURL()));
+    const s1 = await pic();
+    await page.mouse.move(300, 300);
+    await page.waitForTimeout(900);
+    const s2 = await pic();
+    ok('reduced motion: the scenes stand finished and hold still', s1.every((v, i) => v === s2[i]));
+    await page.click('.pillar--product .ps-play');
+    await page.waitForTimeout(60);
+    ok('reduced motion: a press takes the order one step, at once', (await pic())[0] !== s2[0] && (await page.textContent('.pillar--product [role="status"]')) === 'The order is ready.');
+  }
   const canvasNow = () => page.evaluate(() => { const c = document.querySelector('.nb__canvas'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let [print, wall] = [0, 0]; for (let i = 0; i < d.length; i += 4) { print = (print * 31 + d[i] + d[i + 1] * 3 + d[i + 3]) | 0; if (d[i + 2] > 180 && d[i] > 110 && d[i] < 150 && d[i + 1] < 115) wall++; } return { print, wall }; });
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(200);

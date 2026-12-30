@@ -14,6 +14,12 @@ const en = {
   nameBuild: 'Build it again',
   emailMe: 'Email me',
   whatIDo: 'What I do',
+  // The buttons on the three scenes, and what a screen reader hears when the story ends
+  scenes: {
+    product: { play: 'Send an order', steps: ['The order is new on the kitchen board.', 'The order is cooking.', 'The order is ready.', 'The order is on the waiter’s table.'], done: 'The order went from the guest’s phone, through the kitchen board, to the waiter’s table.' },
+    systems: { play: 'Change the colour', done: 'The button, switch, slider, tab and card took on the new colour.' },
+    brand: { play: 'Publish a post', done: 'The phone published a post onto the pile.' },
+  },
 
   selectedWork: 'Selected work',
   selectedSub: 'One live product and two self-initiated concepts.',

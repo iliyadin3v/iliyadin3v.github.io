@@ -283,14 +283,9 @@
         "purpose": "The built name's contact and long cast shadow on its grid. Opening only."
       },
       {
-        "name": "scene-shade",
-        "value": "background: oklch(0% 0 0 / 0.85); filter: blur(0.05em); transform: translate3d(0.07em, 0.22em, 0.5px)",
-        "purpose": "Contact shade under each object in the pillar scenes, on the grid plane."
-      },
-      {
-        "name": "sign-cast",
-        "value": "AV outline on the grid plane from the sign's base line: scaleY(-1), skewX(14deg), fill oklch(0% 0 0 / 0.85), blur 0.025em",
-        "purpose": "The standing Valora sign's letter-shaped shadow in the Brand and launch scene."
+        "name": "scene-shadow",
+        "value": "drawn on the canvas: black at 0.62, blur 0.07em, thrown 0.18em right and 0.6em forward per em of height",
+        "purpose": "Under every object in the pillar scenes, the standing sign included."
       }
     ],
     "motion": [
@@ -507,7 +502,7 @@
       },
       {
         "name": "The Glass Belongs to the Parts Rule",
-        "body": "Translucency describes only small 3D parts: the opening's toggle track, and in the pillar scenes the token selector and small component keys. Device screens and boards in those scenes are opaque night, and panels, cards, the header and every sheet stay opaque.",
+        "body": "Translucency describes only small 3D parts: the opening's toggle track. Device screens and boards in the pillar scenes are opaque night, and panels, cards, the header and every sheet stay opaque.",
         "section": "elevation"
       },
       {
