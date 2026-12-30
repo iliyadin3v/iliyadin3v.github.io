@@ -25,6 +25,8 @@ User ask (2026-12-08): "Remove the time in the top bar of the portfolio", "Remov
 User ask (2026-12-23): "let's redesign this section to be more suitable for professional portfolio, make it linear and interactable" (the pen-drawn line with loops). Done: the loops are gone. "In the real world" is a straight track from "June 2024" to "Live at pilot venues" with four stops under the four plan steps; each opens a short text beside a real Plater screen, by click, tap, arrow keys or the previous and next arrows.
 
 User ask (2026-12-23): "can you create or add more professional photos" (pointing at the audit page on white in the first stop). Done: the first, second and fourth stops show real Plater screens in the user's own licensed device mockups; the shipped contact form is the English one. No generated scenes or people.
+
+User ask (2026-12-30): "can you create more professional images for these sections?" Chosen by the user: a dark studio, all three replaced, one shared generated scene. The backdrop is AI-generated and empty; screens are real. Still no generated people or restaurants.
 Reference principles taken from Marco Madonna (not his layout, copy or assets): calm dark ground with one vivid accent, isometric objects with hairline edges and solid blocks, concrete proof under each skill (the live local clock was taken out on 2026-12-08).
 Stack: React + Vite + Motion, multi-page, prerendered, GitHub Pages root.
 Build path: code-led. No produced rasters: the opening and the "What I do" art are CSS 3D, every raster image is real work.

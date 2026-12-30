@@ -29,10 +29,10 @@ const jobs = [
 
   { key: 'plater-live-contact-en', src: LIVE + 'd-en-contact.png', crop: [0, 144, 2880, 1776], source: 'plater.bg/en live capture, contact (2026-12-23)' },
 
-  // Plater screens in photographed devices, for "How I work on Plater" (composed 2026-12-23)
-  { key: 'plater-photo-audit', src: 'assets-src/plater-photos/old-homepage-laptop.png', source: 'Composed: Behance audit slide 9 (before) in MacBook Pro 1, mockups-design.com template from D:/Work/Mockups (free for portfolio use)' },
-  { key: 'plater-photo-staff', src: 'assets-src/plater-photos/waiter-app-phones.png', source: 'Composed: plater.bg/en waiter screens (tables, bill request) in iPhone 15 no. 2, mockups-design.com template from D:/Work/Mockups (free for portfolio use); empty rows shortened to fit the phone' },
-  { key: 'plater-photo-guest', src: 'assets-src/plater-photos/guest-order-phone.png', source: 'Composed: plater.bg/en guest menu, dish screen, in iPhone 15 no. 3, mockups-design.com template from D:/Work/Mockups (free for portfolio use); options list shortened to fit the phone' },
+  // Plater screens in photographed devices, for "How I work on Plater" (composed 2026-12-30)
+  { key: 'plater-photo-audit', src: 'assets-src/plater-photos/studio-laptop.png', source: 'Composed: Behance audit slide 9 (before) in MacBook Pro 1; mockups-design.com template from D:/Work/Mockups (free for portfolio use), on an AI-generated empty studio backdrop (Higgsfield, 2026-12-30)' },
+  { key: 'plater-photo-staff', src: 'assets-src/plater-photos/studio-waiter.png', source: 'Composed: plater.bg/en waiter screens (tables, bill request) in iPhone 16 no. 5, empty rows shortened to fit the phone; mockups-design.com template from D:/Work/Mockups (free for portfolio use), on an AI-generated empty studio backdrop (Higgsfield, 2026-12-30)' },
+  { key: 'plater-photo-guest', src: 'assets-src/plater-photos/studio-guest.png', source: 'Composed: plater.bg/en guest menu and dish screens in iPhone 16 no. 3, options list shortened to fit the phone; mockups-design.com template from D:/Work/Mockups (free for portfolio use), on an AI-generated empty studio backdrop (Higgsfield, 2026-12-30)' },
 
   // Iliya's Plater UX audit slides (Behance, published 2026-06-26), crops of before / proposal panels
   { key: 'plater-before-hero', src: SLIDES + 'slide-09.png', crop: [40, 580, 1920, 1560], trim: true, source: 'Behance audit slide 9, before' },

@@ -151,7 +151,7 @@ export const platerProcess = {
         title: 'Every two weeks, again',
         body: 'Plater releases every two weeks, so the checking never really ends. I review each build before it reaches pilot venues, including a 100-table restaurant.',
         shots: [
-          { image: 'plater-photo-guest', alt: 'The Plater guest menu on a phone: a Margherita pizza with its photo, price, choice of size and dough, and an “Add to Order” button.', caption: 'The guest menu, ready to order.' },
+          { image: 'plater-photo-guest', alt: 'The Plater guest menu on two phones: a list of three pizzas with photos and prices, then the Margherita opened, with its size and dough options and an “Add to Order” button.', caption: 'The guest menu, and a dish ready to order.' },
         ],
       },
     },
