@@ -44,10 +44,12 @@
   transform: scaleX(1);
 }
 
-/* Version switch: three square segments, joined like a ruler */
+/* Version switch: three joined segments in one outline, with the corners of every other button */
 .compare__states {
+  --inner: calc(var(--radius-ui) - 2px); /* a touch under the outline, so no light seam shows */
   display: inline-flex;
   border: 1px solid var(--ink);
+  border-radius: var(--radius-ui);
 }
 .compare__state {
   display: inline-flex;
@@ -60,8 +62,13 @@
   border-left: 1px solid var(--ink);
   transition: background-color var(--dur-hover) var(--ease), color var(--dur-hover) var(--ease);
 }
+/* The end segments follow the inside of the outline, so the fill and the focus ring fit it */
 .compare__state:first-child {
   border-left: 0;
+  border-radius: var(--inner) 0 0 var(--inner);
+}
+.compare__state:last-child {
+  border-radius: 0 var(--inner) var(--inner) 0;
 }
 .compare__state:hover {
   background: var(--paper-sunk);
