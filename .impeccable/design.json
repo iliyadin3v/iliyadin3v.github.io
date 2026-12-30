@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T07:34:34Z",
+  "generatedAt": "2026-12-30T07:40:29Z",
   "title": "Design System: Iliya Dinev, Product Designer",
   "extensions": {
     "rootTokens": [
@@ -343,6 +343,11 @@
         "name": "nav-bar-line",
         "value": "clip-path edges: 560ms in cubic-bezier(0.45, 0, 0.1, 1), 460ms slide var(--ease), 300ms out",
         "purpose": "The line under the current header link drawing in, sliding between links and drawing out."
+      },
+      {
+        "name": "reading-track",
+        "value": "scaleX tied to a view timeline per section, line at 30% of the viewport",
+        "purpose": "The rule under the current row of a case study's section list fills as the section is read."
       },
       {
         "name": "smooth-scroll",

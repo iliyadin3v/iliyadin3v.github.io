@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { Header } from '../components/Header.jsx';
 import { Contact } from '../components/Sections.jsx';
 import { Picture, ratio } from '../components/Picture.jsx';
@@ -432,6 +433,19 @@ export function CaseStudy({ slug }) {
   const ids = study.sections.map((s) => s.id);
   const active = useActiveSection(ids, { rootMargin: '-30% 0px -60% 0px' });
   const activeIndex = active ? ids.indexOf(active) : -1;
+  // Below the last section nothing is current, but everything has been read: keep the marks. An
+  // empty marker after it is watched in an area reaching from far above the page to the 30% line, so a jump
+  // straight to the bottom counts too.
+  const endRef = useRef(null);
+  const [finished, setFinished] = useState(false);
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return undefined;
+    const io = new IntersectionObserver(([e]) => setFinished(e.isIntersecting), { rootMargin: '100000px 0px -70% 0px' });
+    io.observe(endRef.current);
+    return () => io.disconnect();
+  }, []);
+  // Each section drives the line under its own row in the list (CaseStudy.css, "reading track").
+  const track = (i) => `--read-${i}`;
 
   return (
     <>
@@ -481,15 +495,15 @@ export function CaseStudy({ slug }) {
         </header>
 
         <div data-ground="paper">
-        <div className="page cs-body">
+        <div className="page cs-body" style={{ '--tracks': ids.map((_, i) => track(i)).join(', ') }}>
           <nav className="cs-toc" aria-label={t.onThisPage}>
             <div className="cs-toc__box">
               <p className="label cs-toc__head">{t.onThisPage}</p>
               <ol>
                 {study.sections.map((s, i) => {
-                  const served = activeIndex > i;
+                  const served = finished || activeIndex > i;
                   return (
-                    <li key={s.id} data-served={served || undefined}>
+                    <li key={s.id} data-served={served || undefined} style={{ '--track': track(i) }}>
                       <a href={`#${s.id}`} aria-current={active === s.id ? 'location' : undefined}>
                         <span className="cs-toc__n t-mono" aria-hidden="true">
                           {String(i + 1).padStart(2, '0')}
@@ -505,10 +519,10 @@ export function CaseStudy({ slug }) {
           </nav>
 
           <div className="cs-sections">
-            {study.sections.map((s) => {
+            {study.sections.map((s, i) => {
               const R = RENDER[s.type];
               return (
-                <section key={s.id} id={s.id} className={`cs-section cs-section--${s.type}`} aria-labelledby={`${s.id}-h`}>
+                <section key={s.id} id={s.id} className={`cs-section cs-section--${s.type}`} style={{ '--track': track(i) }} aria-labelledby={`${s.id}-h`}>
                   <h2 className="t-h2 cs-section__h" id={`${s.id}-h`}>
                     {s.heading}
                   </h2>
@@ -517,6 +531,7 @@ export function CaseStudy({ slug }) {
               );
             })}
 
+            <div ref={endRef} aria-hidden="true" />
             <a className="cs-next" href={study.next.href} {...(study.next.external ? { rel: 'noopener' } : {})}>
               <span className="cs-next__label">{study.next.label}</span>
               <span className="cs-next__detail">{study.next.detail}</span>

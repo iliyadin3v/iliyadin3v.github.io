@@ -117,9 +117,11 @@
   color: var(--ink-3);
   text-decoration: none;
   border-bottom: 1px solid var(--rule);
+  transition: color var(--dur-move) var(--ease), font-weight var(--dur-move) var(--ease);
 }
 .cs-toc__n {
   color: var(--ink-3);
+  transition: color var(--dur-move) var(--ease);
 }
 .cs-toc a:hover {
   color: var(--ink);
@@ -132,8 +134,58 @@
 .cs-toc li[data-served] .cs-toc__n {
   color: var(--accent);
 }
-/* Sections already read keep a small accent mark: reading progress at a glance. */
-.cs-toc li[data-served] a::after {
+/* The reading track: the rule under the current row fills in step with the scroll, then thins and
+   stays once the section has been read. Browsers without scroll-driven animation draw it in one go. */
+.cs-toc a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 100%;
+  transition: transform 560ms var(--ease), scale var(--dur-move) var(--ease), opacity var(--dur-move) var(--ease);
+}
+.cs-toc a[aria-current]::before,
+.cs-toc li[data-served] a::before {
+  transform: scaleX(1);
+}
+.cs-toc li[data-served] a::before {
+  scale: 1 0.5;
+  opacity: 0.55;
+}
+@supports (animation-timeline: view()) and (timeline-scope: --x) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cs-body {
+      timeline-scope: var(--tracks);
+    }
+    /* The track runs while the section crosses a line 30% down the screen, the same line that
+       decides which row is current (useActiveSection in CaseStudy.jsx). */
+    .cs-section {
+      view-timeline-name: var(--track);
+      view-timeline-inset: 30% 70%;
+    }
+    .cs-toc a::before {
+      animation-name: cs-read;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: var(--track);
+    }
+  }
+}
+@keyframes cs-read {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+/* Sections already read keep a small accent mark, which pops in as the line completes. */
+.cs-toc a::after {
   content: '';
   position: absolute;
   right: 0;
@@ -143,6 +195,19 @@
   margin-top: -3px;
   border-radius: 2px;
   background: var(--accent);
+  transform: scale(0);
+  transition: transform var(--dur-move) var(--ease-out);
+}
+.cs-toc li[data-served] a::after {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-toc a,
+  .cs-toc a::before,
+  .cs-toc a::after,
+  .cs-toc__n {
+    transition: none;
+  }
 }
 .cs-sections {
   grid-column: 3 / -1;

@@ -325,6 +325,19 @@ if (part('case')) {
   const served = await page.locator('.cs-toc li[data-served]').count();
   ok('order-ticket TOC strikes off read sections', served >= 5, `${served} struck`);
   await page.locator('.cs-toc').screenshot({ path: `${OUT}/i-toc.png` });
+
+  // The reading track: the line under the current row fills with the scroll, and the marks survive the end
+  const readTo = async (n, part) => {
+    await page.evaluate(([n, part]) => { const r = document.querySelectorAll('.cs-section')[n].getBoundingClientRect(); window.scrollTo({ top: r.top + scrollY - innerHeight * 0.3 + r.height * part, behavior: 'instant' }); }, [n, part]);
+    await page.waitForTimeout(700);
+    return page.evaluate(() => [...document.querySelectorAll('.cs-toc li')].map((li) => ({ fill: new DOMMatrix(getComputedStyle(li.querySelector('a'), '::before').transform).a, read: li.hasAttribute('data-served') })));
+  };
+  const mid = await readTo(3, 0.5);
+  ok('reading track: half a section fills half its line', Math.abs(mid[3].fill - 0.5) < 0.03 && mid[2].fill === 1 && mid[2].read && mid[4].fill === 0, mid.map((r) => r.fill.toFixed(2)).join(' '));
+  const end = await readTo(mid.length - 1, 1.15);
+  ok('reading track: every section stays marked past the end', end.every((r) => r.read && r.fill === 1));
+  const back = await readTo(1, 0.25);
+  ok('reading track: scrolling back undoes it', back[0].read && !back[1].read && Math.abs(back[1].fill - 0.25) < 0.03 && back[2].fill === 0, back.map((r) => r.fill.toFixed(2)).join(' '));
   await page.locator('.demo').scrollIntoViewIfNeeded();
   await page.click('.demo-btn--primary');
   await page.waitForTimeout(300);
