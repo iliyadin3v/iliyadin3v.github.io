@@ -85,7 +85,7 @@ const jobs = [
   { key: 'vault-brain', src: WORK + 'Vault/Pages/Settings.png', crop: [5730, 762, 1535, 3368], source: 'D:/Work/Vault/Pages/Settings.png (Brain screen, inside the phone outline)' },
   { key: 'vault-notify', src: WORK + 'Vault/Pages/Notifications.png', crop: [5640, 1218, 1690, 3102], source: 'D:/Work/Vault/Pages/Notifications.png (Notifications screen, inside the bezel)' },
   { key: 'vault-cardpick', src: WORK + 'Vault/Pages/Card.png', crop: [2170, 700, 5510, 3500], source: 'D:/Work/Vault/Pages/Card.png (colour picker phone and card finishes)' },
-  { key: 'vault-type', src: WORK + 'Vault/Pages/Typography & Colors.png', crop: [500, 600, 6900, 1500], source: 'D:/Work/Vault/Pages/Typography & Colors.png (Lufga specimen, title and swatches cropped)' },
+  { key: 'vault-type', src: WORK + 'Vault/Pages/Typography & Colors.png', crop: [340, 423, 7340, 1937], cover: [280, 0, 2350, 215, '#121212'], source: 'D:/Work/Vault/Pages/Typography & Colors.png (Lufga specimen, title and swatches cropped)' },
   { key: 'vault-track', src: WORK + 'Vault/Figma Pages/Track Spending.png', source: 'D:/Work/Vault/Figma Pages/Track Spending.png' },
   { key: 'vault-hero', src: WORK + 'Vault/Mockups/Free_iPhone_Mockup_2@2x.png', crop: [0, 820, 8000, 4500], source: 'D:/Work/Vault/Mockups/Free_iPhone_Mockup_2@2x.png (Track Spending on concrete, no slide copy; 16:9 crop)' },
   { key: 'vault-welcome', src: WORK + 'Vault/Mockups/Phone Mockup.png', source: 'D:/Work/Vault/Mockups/Phone Mockup.png' },

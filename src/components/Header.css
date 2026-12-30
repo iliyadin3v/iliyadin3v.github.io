@@ -376,7 +376,7 @@ html.menu-open {
   .menu-btn {
     display: inline-flex;
     gap: 8px;
-    min-height: 40px;
+    min-height: 44px;
     padding: 0 12px;
     margin-left: 0;
     font-size: var(--text-small);
@@ -386,9 +386,9 @@ html.menu-open {
   }
 }
 
-/* Touch screens wider than a phone (tablets): bordered buttons are 40px tall */
+/* Touch screens wider than a phone (tablets): bordered buttons are 44px tall */
 @media (pointer: coarse) {
   .nav__boxed {
-    min-height: 40px;
+    min-height: 44px;
   }
 }

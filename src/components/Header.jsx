@@ -85,10 +85,10 @@ function useGroundUnderHeader(initial) {
   return ground;
 }
 
-// Lock the page under the phone menu. Only the root element is locked: locking body as well makes
+// Lock the page under the phone menu and under an enlarged picture. Only the root element is locked: locking body as well makes
 // body the sticky header's scroll container and sends the header (and its Close button) back to the
 // top of the page. Smooth scrolling pauses too, so the wheel cannot move the page behind the menu.
-function lockScroll(on) {
+export function lockScroll(on) {
   document.documentElement.classList.toggle('menu-open', on);
   window.dispatchEvent(new CustomEvent('site:scroll-lock', { detail: on }));
 }

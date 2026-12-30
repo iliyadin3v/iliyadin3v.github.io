@@ -9,6 +9,7 @@
   --kds-line: oklch(33% 0.014 270);
   margin-top: var(--s-8);
   padding: clamp(20px, 3vw, 40px);
+  border-radius: var(--radius-panel);
   background: var(--night);
   color: var(--on-night);
 }
@@ -294,11 +295,14 @@
   }
 }
 
-/* Touch screens: quantity buttons are 40px so a thumb hits the one it means */
+/* Touch screens: every button is 44px so a thumb hits the one it means */
 @media (pointer: coarse) {
   .demo-qty button {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
+  }
+  .demo-btn {
+    min-height: 44px;
   }
 }
 

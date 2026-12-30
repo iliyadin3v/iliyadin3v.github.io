@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { m } from 'motion/react';
 import { Picture, ratio } from './Picture.jsx';
+import { Enlarge } from './Enlarge.jsx';
 import { useMounted } from '../lib/hooks.js';
 import { useSite } from '../i18n/index.jsx';
 import './DecisionLens.css';
@@ -84,6 +85,7 @@ export function DecisionLens({ section }) {
             </button>
           ))}
         </div>
+        {section.enlarge != null ? <Enlarge name={section.image} alt={section.alt} label={section.heading} at={section.enlarge} /> : null}
         <figcaption className="t-small t-muted lens__caption">{section.caption || t.lensCaption}</figcaption>
       </figure>
 

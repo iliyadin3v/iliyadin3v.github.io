@@ -89,9 +89,9 @@ export const triptryst = {
       type: 'lens',
       heading: 'Decision lens: choosing a flight',
       intro: 'Select a pin to read the decision behind that part of the screen.',
-      image: 'trip-flights',
+      image: 'trip-flights', enlarge: 0.8,
       alt: 'The flight results page with four numbered pins: on the filters, on the list of flights, on the price grid and on the price rating.',
-      caption: 'Flight results. Pins mark the four decisions listed beside it.',
+      caption: 'Flight results. Pins mark the four decisions in the list.',
       hotspots: [
         { n: 1, x: 80, y: 11.7, title: 'Filters stay in one row', body: 'Price, stops, times, airlines and seat class sit under the search bar. They’re always in sight and take up a single line.' },
         { n: 2, x: 54.5, y: 26.8, title: 'One line per flight', body: 'Every flight shows the same four things in the same order: how long, when, how many stops and how much. You can compare by reading down a column.' },
@@ -107,8 +107,8 @@ export const triptryst = {
       heading: 'From passenger details to “Bon voyage”',
       intro: 'The flight and its price stay on screen while you fill in the form. After you pay, everything about the trip is on one page.',
       items: [
-        { image: 'trip-passenger', alt: 'Passenger information: name, date of birth and contact fields, an emergency contact and checked bags, with the two flights and the total beside the form.', title: 'Passenger details', body: 'One form in three parts: the passenger, an emergency contact and bags. A drawing shows the size limits for cabin luggage.' },
-        { image: 'trip-booked', alt: 'The confirmation page: “Bon voyage, Anna!”, a flight summary, a price breakdown that adds up to the amount paid, the payment card, and hotels on the right.', title: 'Confirmation', body: 'The price is broken down line by line, including the seat upgrade and taxes. Hotels at the destination come next to it, now that the flight is settled.' },
+        { image: 'trip-passenger', enlarge: 0, alt: 'Passenger information: name, date of birth and contact fields, an emergency contact and checked bags, with the two flights and the total beside the form.', title: 'Passenger details', body: 'One form in three parts: the passenger, an emergency contact and bags. A drawing shows the size limits for cabin luggage.' },
+        { image: 'trip-booked', enlarge: 0, alt: 'The confirmation page: “Bon voyage, Anna!”, a flight summary, a price breakdown that adds up to the amount paid, the payment card, and hotels on the right.', title: 'Confirmation', body: 'The price is broken down line by line, including the seat upgrade and taxes. Hotels at the destination come next to it, now that the flight is settled.' },
       ],
     },
 

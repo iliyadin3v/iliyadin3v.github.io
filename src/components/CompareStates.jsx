@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { m, AnimatePresence } from 'motion/react';
 import { Picture } from './Picture.jsx';
 import { Icon } from './Icon.jsx';
+import { Enlarge } from './Enlarge.jsx';
 import { useSite } from '../i18n/index.jsx';
 import './CompareStates.css';
 
@@ -93,6 +94,7 @@ export function CompareStates({ section }) {
             {states[s]}
           </span>
         </div>
+        <Enlarge className="compare__enlarge" name={frame.image} alt={`${states[s]}: ${frame.alt}`} label={`${topic.label}, ${states[s].toLowerCase()}`} />
         <div className="compare__note">
           <p>{topic.note}</p>
           {topic.quote ? (

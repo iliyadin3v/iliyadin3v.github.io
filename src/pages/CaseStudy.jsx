@@ -9,6 +9,7 @@ import { Icon } from '../components/Icon.jsx';
 import { CompareStates } from '../components/CompareStates.jsx';
 import { DecisionLens } from '../components/DecisionLens.jsx';
 import { OrderDemo } from '../components/OrderDemo.jsx';
+import { Enlarge } from '../components/Enlarge.jsx';
 import { ProjectScene } from '../components/ProjectScene.jsx';
 import { useActiveSection } from '../lib/hooks.js';
 import { useSite } from '../i18n/index.jsx';
@@ -68,6 +69,7 @@ function TextMedia({ s }) {
               <div className="cs-shot" style={{ aspectRatio: ratio(md.image) }}>
                 <Picture name={md.image} alt={md.alt} sizes="(min-width: 1200px) 34vw, 94vw" />
               </div>
+              {md.enlarge != null ? <Enlarge name={md.image} alt={md.alt} label={md.caption} at={md.enlarge} /> : null}
               <figcaption>{md.caption}</figcaption>
             </figure>
           )
@@ -158,6 +160,7 @@ function Gallery({ s }) {
             <div className="cs-shot" style={{ aspectRatio: ratio(it.image) }}>
               <Picture name={it.image} alt={it.alt} sizes="(min-width: 1200px) 58vw, 94vw" />
             </div>
+            {it.enlarge != null ? <Enlarge name={it.image} alt={it.alt} label={it.title} at={it.enlarge} /> : null}
             <figcaption>
               <h3 className="cs-h4">{it.title}</h3>
               <p>{it.body}</p>
@@ -377,6 +380,7 @@ function System({ s }) {
           <div className="cs-shot" style={{ aspectRatio: ratio(s.specimen.image) }}>
             <Picture name={s.specimen.image} alt={s.specimen.alt} sizes="(min-width: 1200px) 50vw, 94vw" />
           </div>
+          {s.specimen.enlarge != null ? <Enlarge name={s.specimen.image} alt={s.specimen.alt} label={s.typeface.name} at={s.specimen.enlarge} /> : null}
           <figcaption>
             <span className="cs-screens__title">{s.typeface.name}.</span> {s.typeface.note}
           </figcaption>
@@ -510,6 +514,7 @@ export function CaseStudy({ slug }) {
             <div className="cs-hero__shot" style={{ aspectRatio: ratio(study.hero.image), viewTransitionName: study.hero.viewTransition }}>
               <Picture name={study.hero.image} alt={study.hero.alt} sizes="(min-width: 1520px) 1408px, 94vw" priority />
             </div>
+            {study.hero.enlarge != null ? <Enlarge name={study.hero.image} alt={study.hero.alt} label={study.hero.caption} at={study.hero.enlarge} /> : null}
             <figcaption className="t-small t-muted">{study.hero.caption}</figcaption>
           </figure>
         </header>

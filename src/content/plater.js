@@ -12,7 +12,7 @@ export const plater = {
   title: 'Plater',
   lede: 'A UX audit of the plater.bg website, and the redesign that shipped from it. How a restaurant platform learned to explain itself to owners who have never bought software.',
   hero: {
-    image: 'plater-live-hero',
+    image: 'plater-live-hero', enlarge: 0.3,
     alt: 'The live plater.bg homepage. Headline: "Restaurant management software". Beside it, a kitchen board and two phones show one order moving from the table (1) to the kitchen (2) to the waiter (3).',
     caption: 'Shipped: the English version of plater.bg, captured December 2026.',
     viewTransition: 'plater-shot',
@@ -37,8 +37,8 @@ export const plater = {
         'I joined Valora in June 2024 as the first and only designer, working with the CTO and one full-stack developer. Since then I have designed around 60 screens across the guest, waiter, kitchen and owner sides, and the design system they run on: 40+ components with tokens, light and dark themes, and per-venue theming. Eight usability sessions in real restaurants changed the product most: the order-taking flow went from four screens to two.',
       ],
       media: [
-        { image: 'plater-live-guest', alt: 'Two phones showing the Plater guest menu: dishes with photos, a pizza detail screen with sizes and add-ons, and the shared table bill.', caption: 'Guests order from the table: photos, add-ons, sizes and allergens, one shared bill per table.' },
-        { image: 'plater-live-staff', alt: 'Three phones from the Plater staff app: a live kitchen queue, a floor view of tables with free and occupied states, and a bill request for table 4.', caption: 'Staff on their phones: live kitchen, tables and floor, bill requests.' },
+        { image: 'plater-live-guest', enlarge: 0, alt: 'Two phones showing the Plater guest menu: dishes with photos, a pizza detail screen with sizes and add-ons, and the shared table bill.', caption: 'Guests order from the table: photos, add-ons, sizes and allergens, one shared bill per table.' },
+        { image: 'plater-live-staff', enlarge: 0.35, alt: 'Three phones from the Plater staff app: a live kitchen queue, a floor view of tables with free and occupied states, and a bill request for table 4.', caption: 'Staff on their phones: live kitchen, tables and floor, bill requests.' },
       ],
     },
 
@@ -207,7 +207,7 @@ export const plater = {
       type: 'lens',
       heading: 'Decision lens: the shipped hero',
       intro: 'Select a pin to read the decision behind that part of the screen.',
-      image: 'plater-live-hero',
+      image: 'plater-live-hero', enlarge: 0.3,
       alt: 'The shipped plater.bg hero with four numbered pins: on the headline, on the order shown at the kitchen stage, on the call-to-action buttons, and on the three reassurance checks.',
       hotspots: [
         {
@@ -254,13 +254,13 @@ export const plater = {
       intro: 'The live site explains product flows I designed in the app. Two of them, as they appear on plater.bg:',
       items: [
         {
-          image: 'plater-live-zones',
+          image: 'plater-live-zones', enlarge: 0.3,
           alt: 'Delivery zones on a map of Sofia: coloured circles for districts, each with its own fee, and a panel showing the delivery fee and arrival time for an order.',
           title: 'Delivery zones with automatic fees',
           body: 'An owner draws zones on a map and picks how each is charged: a free radius, a per-kilometre fee, or a fixed fee. The guest sees the delivery price before confirming the order.',
         },
         {
-          image: 'plater-live-pricing',
+          image: 'plater-live-pricing', enlarge: 0.3,
           alt: 'The shipped pricing table: Free at 0 euro, Basic at 19.99 euro marked recommended, and Pro at 39.99 euro, with ticks for menu, online orders, delivery, table ordering and kitchen and bar screens.',
           title: 'Plans compared by what changes',
           body: 'Nine rows, not four columns of bullets. Each plan is named by its job, and the recommended plan is the only filled button.',

@@ -176,6 +176,10 @@
     height: 26px;
     margin: -13px 0 0 -13px;
   }
+  /* measured from inside the border: 44px to tap around a 26px pin */
+  .lens__pin::after {
+    inset: -11px;
+  }
 }
 
 /* A tall phone screen: narrow figure, wide notes */
@@ -214,11 +218,11 @@
   }
 }
 
-/* Touch screens: the link back to the audit finding gets a 40px tap area; the layout does not move */
+/* Touch screens: the link back to the audit finding gets a 44px tap area; the layout does not move */
 @media (pointer: coarse) {
   .lens__ref {
-    padding-block: 9px;
-    margin-top: calc(var(--s-2) - 9px);
-    margin-bottom: -9px;
+    padding-block: 11px;
+    margin-top: calc(var(--s-2) - 11px);
+    margin-bottom: -11px;
   }
 }

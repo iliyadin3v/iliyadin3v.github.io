@@ -55,7 +55,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 42px;
+  min-height: 44px;
   padding: 0 var(--s-4);
   font-size: var(--text-small);
   font-weight: 560;
@@ -197,4 +197,9 @@
     left: 4px;
     right: 4px;
   }
+}
+
+/* Phones: the enlarge line sits between the picture and its note */
+.compare__enlarge {
+  grid-column: 1 / -1;
 }

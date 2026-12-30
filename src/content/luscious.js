@@ -59,9 +59,9 @@ export const luscious = {
       type: 'lens',
       heading: 'Decision lens: the recipe page',
       intro: 'Select a pin to read the decision behind that part of the screen.',
-      image: 'lus-recipe',
+      image: 'lus-recipe', enlarge: 0.5,
       alt: 'The seafood paella page with four numbered pins: on the heart button, on the difficulty level, on the portion menu and on the plus button beside an ingredient.',
-      caption: 'The recipe page on desktop. Pins mark the four decisions listed beside it.',
+      caption: 'The recipe page on desktop. Pins mark the four decisions in the list.',
       hotspots: [
         { n: 1, x: 78, y: 47.9, title: 'Save it from the title', body: 'The heart sits right beside the name of the dish. You can keep a recipe before you’ve read a word of it.' },
         { n: 2, x: 29, y: 64.4, title: 'Can I make this tonight?', body: 'Difficulty and cooking time come before the ingredients. They’re what decides whether you keep reading.' },
@@ -77,7 +77,7 @@ export const luscious = {
       heading: 'The page doesn’t end with the recipe',
       body: ['People who have cooked a dish know things the recipe doesn’t. Comments sit under the ingredients, with replies kept together. Below them are dishes that go with it, for anyone planning a whole meal.'],
       media: [
-        { image: 'lus-comments', alt: 'Comments on the paella recipe, with votes, replies in a thread and a box for adding your own.', caption: 'Comments, with replies grouped under the one they answer.' },
+        { image: 'lus-comments', enlarge: 0, alt: 'Comments on the paella recipe, with votes, replies in a thread and a box for adding your own.', caption: 'Comments, with replies grouped under the one they answer.' },
         { image: 'lus-pairings', alt: 'Pairings for the paella: tapas, gazpacho, green salad, grilled vegetables, breadsticks and flan, each with a difficulty level and a time.', caption: 'Pairings, with the same difficulty and time as every recipe.' },
       ],
     },

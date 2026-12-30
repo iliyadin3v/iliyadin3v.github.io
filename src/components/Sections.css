@@ -137,7 +137,7 @@
 }
 .contact__address {
   display: inline-block;
-  padding-block: 6px;
+  padding-block: 7px;
   font-size: clamp(1.25rem, 0.9rem + 1.1vw, 1.75rem);
   font-weight: 520;
   font-stretch: var(--width-text);

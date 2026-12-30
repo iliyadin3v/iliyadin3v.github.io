@@ -1,0 +1,95 @@
+/* A line under a picture, in the voice of "Scroll sideways to see all of it". Phones only. */
+.enlarge {
+  display: none;
+}
+@media (max-width: 640px) {
+  .enlarge {
+    display: block;
+    justify-self: start;
+  }
+}
+/* above the caption, which its lower edge reaches into */
+.enlarge__open {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  /* the tap area is 44px; the words sit as close to the picture as a caption does */
+  margin-block: -4px -10px;
+  padding-right: var(--s-3);
+  font-size: var(--text-label);
+  font-weight: 560;
+  color: inherit;
+}
+
+.enlarge__sheet {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--night);
+  color: var(--on-night);
+}
+.enlarge__sheet[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  animation: enlarge-in 200ms var(--ease);
+}
+.enlarge__sheet::backdrop {
+  background: var(--night);
+}
+.enlarge__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-height: var(--header-h);
+  padding: var(--s-2) var(--gutter);
+  border-bottom: 1px solid var(--night-rule);
+}
+.enlarge__label {
+  font-size: var(--text-label);
+  line-height: 1.35;
+  color: var(--on-night-2);
+}
+.enlarge__close {
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--on-night-3);
+  border-radius: var(--radius-small);
+  font-size: var(--text-small);
+  font-weight: 520;
+  color: var(--on-night);
+}
+/* Scrolls both ways; a short picture sits in the middle of the screen */
+.enlarge__view {
+  display: grid;
+  align-items: safe center;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.enlarge__view:focus-visible {
+  outline: 2px solid var(--accent-on-night);
+  outline-offset: -2px;
+}
+.enlarge__pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@keyframes enlarge-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .enlarge__sheet[open] {
+    animation: none;
+  }
+}

@@ -46,7 +46,7 @@ export const vault = {
       type: 'pairs',
       heading: 'Six problems, six answers',
       intro:
-        'I framed the concept around six problems people run into when they manage money in an app, and answered each one in the product. Where an answer is not designed as screens yet, the last column says so.',
+        'I framed the concept around six problems people run into when they manage money in an app, and answered each one in the product. Where an answer is not designed as screens yet, the table says so.',
       caption: 'The six problems Vault answers, and where each answer lives in the app',
       columns: ['Problem', 'Answer', 'In the app'],
       rows: [
@@ -139,7 +139,7 @@ export const vault = {
       type: 'system',
       heading: 'Brand and system',
       intro: 'The identity aims for simplicity and trust: a split-stem V, one typeface, and a purple palette that stays calm on a near-black ground.',
-      specimen: { image: 'vault-type', alt: 'Type specimen: the word VAULT and the Lufga alphabet in upper and lower case with numerals.' },
+      specimen: { image: 'vault-type', enlarge: 0, alt: 'Type specimen: the word VAULT and the Lufga alphabet in upper and lower case with numerals.' },
       typeface: { name: 'Lufga', note: 'One typeface for the wordmark and the interface.' },
       colors: [{ hex: '#613DC1' }, { hex: '#7D80DA' }, { hex: '#A786DB' }, { hex: '#FFE4FA' }, { hex: '#121212' }],
       values: { heading: 'Brand values', items: ['Security', 'Innovation', 'User-centric', 'Trust'] },

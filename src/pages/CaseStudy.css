@@ -595,6 +595,16 @@ figcaption {
   .cs-media-pair figure:nth-child(2) {
     margin-top: 0;
   }
+  /* one column: the gap only has to part one picture and its words from the next */
+  .gallery {
+    gap: var(--s-7);
+  }
+  .gallery__item > .enlarge {
+    grid-column: 1 / -1;
+  }
+  .gallery__item > .enlarge + figcaption {
+    margin-top: var(--s-3);
+  }
   .finding {
     grid-template-columns: 1fr;
     gap: var(--s-3);
@@ -969,20 +979,20 @@ figcaption {
   }
 }
 
-/* Touch screens: the finding number in the outcomes table is a 40px target, not just its digits */
+/* Touch screens: the finding number in the outcomes table is a 44px target, not just its digits */
 @media (pointer: coarse) {
   .outcomes__table td:first-child a {
     display: inline-flex;
     align-items: center;
-    min-width: 40px;
-    min-height: 40px;
-    margin-block: -12px;
+    min-width: 44px;
+    min-height: 44px;
+    margin-block: -14px;
   }
 }
 
 /* Touch screens: links inside the project facts (plater.bg, Behance) get a taller tap area */
 @media (pointer: coarse) {
   .status a {
-    padding-block: 10px;
+    padding-block: 12px;
   }
 }

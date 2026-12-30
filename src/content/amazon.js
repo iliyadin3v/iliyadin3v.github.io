@@ -10,7 +10,7 @@ export const amazon = {
   title: 'Amazon support',
   lede: 'Customer support on Amazon was buried in a menu. I moved it to the header, next to the search bar, and tested whether people found it faster. A four-week project I set myself.',
   hero: {
-    image: 'amazon-support',
+    image: 'amazon-support', enlarge: 0.74,
     alt: 'Amazon’s customer service page under the redesigned header. A headset icon sits beside the search bar, and nine help topics fill the page below.',
     caption: 'The customer service page, with the new headset icon beside the search bar.',
   },
@@ -74,9 +74,9 @@ export const amazon = {
       heading: 'One icon, in the same place everywhere',
       intro: 'The change is small on purpose. Amazon’s header stays as people know it, with one addition. I also proposed support links on order, checkout and product pages, and a Support button in the app’s bottom bar.',
       items: [
-        { image: 'amazon-header', alt: 'The Amazon home page on desktop. A headset icon sits between the search bar and the language menu.', title: 'On desktop', body: 'A headset beside the search bar, on every page. It’s the same symbol call centres use, so it needs no explaining.' },
+        { image: 'amazon-header', enlarge: 0.74, alt: 'The Amazon home page on desktop. A headset icon sits between the search bar and the language menu.', title: 'On desktop', body: 'A headset beside the search bar, on every page. It’s the same symbol call centres use, so it needs no explaining.' },
         { image: 'amazon-phone', alt: 'The Amazon home page on a phone. The headset icon sits in the top bar beside the account name and the cart.', title: 'On a phone', body: 'The same headset, in the top bar beside the account and the cart. No menu to open first.' },
-        { image: 'amazon-topics', alt: 'Nine help topics as cards, among them a delivery, order or return; payment, charges or gift cards; and something else.', title: 'Where it leads', body: 'Straight to the customer service page: nine topics to choose from, then a search through the help library.' },
+        { image: 'amazon-topics', enlarge: 0, alt: 'Nine help topics as cards, among them a delivery, order or return; payment, charges or gift cards; and something else.', title: 'Where it leads', body: 'Straight to the customer service page: nine topics to choose from, then a search through the help library.' },
       ],
     },
 

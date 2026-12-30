@@ -35,7 +35,7 @@ export const aura = {
         'When I compared trackers such as Fitbit and Google Fit, they centred on physical fitness, with mental and emotional wellbeing underplayed or kept apart. Aura starts from how you feel and lets the numbers follow.',
       ],
       media: [
-        { image: 'aura-pair', alt: 'Two Aura screens: My Mood, a list of daily moods each with its heart rate; and the logging hub, with tiles to scan a meal, log a workout, a mood or sleep.', caption: 'The mood log, with heart rate beside each day, and the logging hub.' },
+        { image: 'aura-pair', start: 0.094, alt: 'Two Aura screens: My Mood, a list of daily moods each with its heart rate; and the logging hub, with tiles to scan a meal, log a workout, a mood or sleep.', caption: 'The mood log, with heart rate beside each day, and the logging hub.' },
       ],
     },
 
@@ -109,7 +109,7 @@ export const aura = {
       image: 'aura-s-home',
       portrait: true,
       alt: 'The Aura home screen with four numbered pins: on the mood question, on the steps tile, on the calorie card with its week of bars, and on the Log in tab.',
-      caption: 'Aura home screen. Pins mark the four decisions listed beside it.',
+      caption: 'Aura home screen. Pins mark the four decisions in the list.',
       hotspots: [
         { n: 1, x: 66, y: 18.4, title: 'One question before any numbers', body: 'Home opens by asking “How are you feeling today?” with five faces to tap. Mental wellbeing was the gap I set out to close, so mood comes first, and it takes one tap.' },
         { n: 2, x: 88, y: 48.5, title: 'One number per tile', body: 'Steps and weather sit side by side, each with one figure. Steps also shows progress to a goal (“50% of your goal”), not a log of raw data.' },

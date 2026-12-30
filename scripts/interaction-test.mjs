@@ -1,7 +1,7 @@
 // Drives the interactive parts with keyboard, mouse and touch, and reports what changed.
 // Usage: node scripts/interaction-test.mjs [baseUrl] [parts]
 // Parts, comma separated, so a run can be split: home, phone, menu, email, case, scenes-1, scenes-2,
-// others, english, still.
+// others, english, still, touch.
 // Without them, everything runs.
 import { chromium } from 'playwright-core';
 
@@ -415,6 +415,58 @@ if (part('phone')) {
   ok('block-level touch targets at least 32px', small.length === 0, small.slice(0, 6).join(', '));
   ok('no page errors (mobile)', errors.length === 0, errors.join(' | '));
   await ctx.close();
+}
+
+// ---------- Case pages on a phone: enlarged pictures and tap areas ----------
+if (part('touch')) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await Promise.all(
+    ['plater', 'vault', 'aura', 'nike', 'amazon', 'triptryst', 'luscious'].map(async (kind) => {
+      const page = await ctx.newPage();
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      await page.goto(`${BASE}/work/${kind}/`, { waitUntil: 'networkidle' });
+      // Grow a cross from the middle of each control for as long as a touch there still reaches it
+      const small = await page.evaluate(() => {
+        const out = [];
+        for (const el of document.querySelectorAll('main a, main button, .menu-btn, .contact__address')) {
+          if (!el.getClientRects().length || el.closest('dialog')) continue;
+          el.scrollIntoView({ block: 'center', behavior: 'instant' });
+          const r = el.getBoundingClientRect();
+          const x = r.x + r.width / 2;
+          const y = r.y + r.height / 2;
+          const reach = (dy) => { let n = 0; for (let h; n < 30 && (h = document.elementFromPoint(x, y + dy * (n + 1))) && (h === el || el.contains(h)); ) n++; return n; };
+          const tall = reach(-1) + reach(1) + 1;
+          // two pins may stand closer together than two fingers; the list beside them is the full-size way in
+          if (tall < 43 && !el.matches('.lens__pin')) out.push(`${(el.textContent || el.getAttribute('aria-label')).trim().slice(0, 24)}:${tall}`);
+        }
+        return out;
+      });
+      ok(`${kind} on a phone: every control has a 44px tap area`, small.length === 0, small.slice(0, 6).join(', '));
+      const lines = page.locator('.enlarge__open');
+      if (kind === 'aura') ok('aura: its phone screens are readable as they are, so nothing asks to be enlarged', (await lines.count()) === 0);
+      else {
+        const line = lines.first();
+        await line.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        const y0 = await page.evaluate(() => scrollY);
+        await line.tap();
+        await page.waitForFunction(() => document.querySelector('dialog[open] img')?.naturalWidth > 0);
+        const seen = await page.evaluate(() => { const v = document.querySelector('dialog[open] .enlarge__view'); return { pic: v.querySelector('img').getBoundingClientRect().width, scrolls: v.scrollWidth > v.clientWidth, locked: ['hidden', 'clip'].includes(getComputedStyle(document.documentElement).overflowY) }; });
+        ok(`${kind} on a phone: a picture enlarges to a readable width, over a still page`, seen.pic >= 900 && seen.scrolls && seen.locked, JSON.stringify(seen));
+        if (kind === 'plater') await page.keyboard.press('Escape');
+        else await page.locator('dialog[open] .enlarge__close').tap();
+        await page.waitForFunction(() => !document.querySelector('dialog[open]') && !document.documentElement.classList.contains('menu-open'));
+        ok(`${kind} on a phone: closing returns to the same place and the same line`, Math.abs((await page.evaluate(() => scrollY)) - y0) < 2 && (await line.evaluate((el) => el === document.activeElement)));
+      }
+      ok(`${kind} on a phone: no sideways overflow, no page errors`, (await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)) && errors.length === 0, errors.join(' | '));
+      await page.close();
+    })
+  );
+  await ctx.close();
+  const wide = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  await wide.goto(BASE + '/work/plater/', { waitUntil: 'networkidle' });
+  ok('wide screens show the pictures large already, without the enlarge line', await wide.evaluate(() => [...document.querySelectorAll('.enlarge')].every((e) => e.getClientRects().length === 0)));
+  await wide.close();
 }
 
 // ---------- Phone menu in a narrow desktop window (mouse wheel, smooth scrolling on) ----------
