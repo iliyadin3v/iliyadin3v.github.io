@@ -93,6 +93,64 @@ function lockScroll(on) {
   window.dispatchEvent(new CustomEvent('site:scroll-lock', { detail: on }));
 }
 
+const NAME = [...'Iliya Dinev'];
+
+// The name in the bar, in the opening's materials. Header.css raises the letters under a pointer and
+// sinks the one beneath it; this adds where the movement starts, and the wave a press sends out.
+function Wordmark({ label, onClick }) {
+  const letters = useRef([]);
+  const nearest = (x) => {
+    const mid = (el) => {
+      const r = el.getBoundingClientRect();
+      return Math.abs(r.left + r.width / 2 - x);
+    };
+    return letters.current.reduce((best, el, i, all) => (mid(el) < mid(all[best]) ? i : best), 0);
+  };
+  const spreadFrom = (i) => letters.current.forEach((el, k) => el.style.setProperty('--d', Math.abs(k - i)));
+  const wave = (i) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    letters.current.forEach((el, k) => {
+      const face = el.firstChild;
+      // a second press starts from wherever the letter is
+      const from = getComputedStyle(face).getPropertyValue('--up') || '0px';
+      face.getAnimations().forEach((a) => a.id === 'wave' && a.cancel());
+      face.animate([{ '--up': from, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)' }, { '--up': '7px', offset: 0.36, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' }, {}], {
+        id: 'wave',
+        duration: 440,
+        delay: Math.abs(k - i) * 26,
+        fill: 'backwards',
+      });
+    });
+  };
+  return (
+    <a
+      className="wordmark"
+      href="/"
+      aria-label={label}
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'touch') return;
+        spreadFrom(nearest(e.clientX));
+        // raised only once each letter knows its delay (:hover would start them all at once)
+        e.currentTarget.dataset.on = '';
+      }}
+      onPointerLeave={(e) => delete e.currentTarget.dataset.on}
+      onClick={(e) => {
+        // from the keyboard there is no pointer position: the wave starts at the first letter
+        wave(e.detail ? nearest(e.clientX) : 0);
+        onClick?.();
+      }}
+    >
+      <span className="wordmark__name" aria-hidden="true">
+        {NAME.map((c, i) => (
+          <span key={i} className="wordmark__key" ref={(el) => el && (letters.current[i] = el)}>
+            <span className="wordmark__face">{c}</span>
+          </span>
+        ))}
+      </span>
+    </a>
+  );
+}
+
 export function Header({ page = 'home' }) {
   const { content, t } = useSite();
   const { person } = content;
@@ -145,9 +203,7 @@ export function Header({ page = 'home' }) {
       </a>
       <div className="page site-header__row">
         {/* On the home page the name glides back to the top instead of reloading (smooth-scroll.js). */}
-        <a className="wordmark" href="/" aria-label={t.home} onClick={open ? closeMenu : undefined}>
-          <span className="wordmark__name">Iliya Dinev</span>
-        </a>
+        <Wordmark label={t.home} onClick={open ? closeMenu : undefined} />
         <nav aria-label={t.navLabel}>
           <ul className="nav" ref={listRef}>
             {NAV.map((id) => (

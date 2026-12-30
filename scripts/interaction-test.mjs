@@ -301,6 +301,25 @@ if (part('home')) {
   ok('the menu line slides to About', await line('about', 'slide'));
   ok('the menu line leaves when Contact takes over', await line('contact', 'out'));
   ok('the menu line draws in again on the way back', await line('about', 'in'));
+  // The name in the bar: letters rise from the cursor outwards, the one under it sinks, a press sends a wave
+  {
+    const ups = () => page.evaluate(() => [...document.querySelectorAll('.wordmark__face')].map((e) => parseFloat(getComputedStyle(e).getPropertyValue('--up'))));
+    const box = await page.locator('.wordmark').boundingBox();
+    await page.mouse.move(box.x + 6, box.y + box.height / 2);
+    await page.waitForTimeout(600);
+    const over = await ups();
+    ok('header name: the letters rise and the one under the cursor sinks', over.filter((v) => v === 1).length === 1 && over.filter((v) => v === 3).length === over.length - 1, over.join());
+    await page.mouse.down();
+    await page.waitForTimeout(200);
+    ok('header name: a press lays the letters flat', (await ups()).every((v) => v === 0));
+    await page.mouse.up();
+    const waved = await page.waitForFunction(() => [...document.querySelectorAll('.wordmark__face')].some((e) => parseFloat(getComputedStyle(e).getPropertyValue('--up')) > 4), null, { timeout: 1500 }).then(() => true, () => false);
+    ok('header name: the press sends a wave through them', waved);
+    await page.mouse.move(700, 600);
+    await page.waitForTimeout(900);
+    ok('header name: it lies flat again when the cursor leaves', (await ups()).every((v) => v === 0));
+    ok('header name: it is still one link with one name', (await page.locator('.wordmark').getAttribute('aria-label')).length > 0 && (await page.locator('.wordmark__name[aria-hidden="true"]').count()) === 1);
+  }
   await page.evaluate(() => { window.__samePage = true; window.scrollTo({ top: document.getElementById('about').offsetTop, behavior: 'instant' }); });
   await page.waitForTimeout(400);
   await page.click('.wordmark');
@@ -590,6 +609,9 @@ if (part('still')) {
     await page.click('.pillar--product .ps-play');
     await page.waitForTimeout(60);
     ok('reduced motion: a press takes the order one step, at once', (await pic())[0] !== s2[0] && (await page.textContent('.pillar--product [role="status"]')) === 'The order is ready.');
+    await page.hover('.wordmark');
+    await page.waitForTimeout(400);
+    ok('reduced motion: the header name changes colour and stays still', await page.evaluate(() => getComputedStyle(document.querySelector('.wordmark__face')).getPropertyValue('--up').trim() === '0px' && getComputedStyle(document.querySelector('.wordmark__name')).color !== getComputedStyle(document.querySelector('.site-header')).color));
   }
   const canvasNow = () => page.evaluate(() => { const c = document.querySelector('.nb__canvas'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let [print, wall] = [0, 0]; for (let i = 0; i < d.length; i += 4) { print = (print * 31 + d[i] + d[i + 1] * 3 + d[i + 3]) | 0; if (d[i + 2] > 180 && d[i] > 110 && d[i] < 150 && d[i + 1] < 115) wall++; } return { print, wall }; });
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));

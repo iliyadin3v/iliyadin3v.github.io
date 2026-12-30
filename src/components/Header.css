@@ -11,6 +11,8 @@
   --h-rule: var(--rule);
   --h-line: var(--rule-strong);
   --h-accent: var(--accent);
+  --h-wall: oklch(62% 0.17 var(--t-hue));
+  --h-foot: oklch(48% 0.17 var(--t-hue));
   background: var(--h-bg);
   color: var(--h-fg);
   border-bottom: 1px solid transparent;
@@ -24,6 +26,8 @@
   --h-rule: var(--night-rule);
   --h-line: oklch(95% 0.006 85 / 0.35);
   --h-accent: var(--accent-on-night);
+  --h-wall: oklch(66% 0.16 var(--t-hue));
+  --h-foot: oklch(46% 0.15 var(--t-hue));
 }
 .site-header[data-scrolled] {
   border-bottom-color: var(--h-rule);
@@ -54,8 +58,59 @@
   font-stretch: 118%;
   letter-spacing: -0.02em;
 }
-.wordmark:hover .wordmark__name {
-  color: var(--h-accent);
+/* The letters stand on the bar like the letters of the opening. --up is how far a face is raised;
+   its walls are the same height, so the foot never leaves the line. The outer box stays still and
+   takes the pointer. */
+@property --up {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+.wordmark__key {
+  display: inline-block;
+  padding-block: 10px;
+  white-space: pre;
+}
+.wordmark__face {
+  --up: 0px;
+  display: inline-block;
+  transform: translateY(calc(var(--up) * -1));
+  text-shadow:
+    0 calc(var(--up) * 0.34) var(--h-wall),
+    0 calc(var(--up) * 0.67) var(--h-wall),
+    0 var(--up) var(--h-foot);
+  transition: --up 200ms var(--ease);
+}
+.wordmark:focus-visible .wordmark__face {
+  --up: 3px;
+}
+@media (hover: hover) {
+  .wordmark[data-on] .wordmark__face {
+    --up: 3px;
+    transition-delay: calc(var(--d, 0) * 16ms);
+  }
+  .wordmark[data-on] .wordmark__key:hover .wordmark__face {
+    --up: 1px;
+    transition-duration: 110ms;
+    transition-delay: 0ms;
+  }
+}
+.wordmark:active .wordmark__face,
+.wordmark[data-on]:active .wordmark__face,
+.wordmark[data-on]:active .wordmark__key:hover .wordmark__face {
+  --up: 0px;
+  transition-duration: 90ms;
+  transition-delay: 0ms;
+}
+/* Nothing moves; the name takes the accent instead */
+@media (prefers-reduced-motion: reduce) {
+  .wordmark .wordmark__key .wordmark__face {
+    --up: 0px !important;
+    transition: none;
+  }
+  .wordmark:hover .wordmark__name {
+    color: var(--h-accent);
+  }
 }
 
 .nav {
