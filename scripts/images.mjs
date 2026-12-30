@@ -11,9 +11,10 @@ const WORK = 'D:/Work/';
 const SLIDES = 'assets-src/plater-audit/';
 const LIVE = 'assets-src/plater-live/';
 const LIVE_EN = 'assets-src/plater-live-en/';
+const BEHANCE = 'assets-src/behance/'; // slides from Iliya's own Behance pages
 const OUT = 'public/img';
 
-// crop: [left, top, width, height] in source pixels. trim: remove flat white margins after cropping.
+// crop: [left, top, width, height] in source pixels. pad: [width, height, colour] to centre it on; add 'bottom' to sit it on the lower edge. trim: remove flat white margins after cropping.
 const jobs = [
   // Live plater.bg redesign (English version, captured 2026-12-30, 1440px @2x; labels the site still
   // shows in Bulgarian inside its phone screens and map are set in English by scripts/english-screens.mjs)
@@ -117,6 +118,45 @@ const jobs = [
   { key: 'trip-cover', src: WORK + 'TripTryst/TripTryst.png', source: 'D:/Work/TripTryst/TripTryst.png' },
   { key: 'trip-phone', src: WORK + 'TripTryst/iPhone_16_Mockup@0.75x.png', source: 'D:/Work/TripTryst/iPhone_16_Mockup@0.75x.png' },
   { key: 'trip-page', src: WORK + 'TripTryst/TripTryst-2.png', source: 'D:/Work/TripTryst/TripTryst-2.png' },
+  // The four pages behind "More work": Nike, Amazon, TripTryst, Luscious
+  { key: 'nike-bag', src: BEHANCE + 'nike-bag.webp', crop: [964, 72, 2804, 1700], source: 'Iliya Dinev, Nike Checkout Redesign on Behance (nike-bag slide)' },
+  { key: 'nike-choice', src: BEHANCE + 'nike-bag.webp', crop: [2640, 290, 1000, 680], source: 'Iliya Dinev, Nike Checkout Redesign on Behance (nike-bag slide)' },
+  { key: 'nike-summary', src: BEHANCE + 'nike-guest.webp', crop: [2540, 360, 900, 1440], source: 'Iliya Dinev, Nike Checkout Redesign on Behance (nike-guest slide)' },
+  { key: 'nike-guest', src: BEHANCE + 'nike-guest.webp', crop: [1400, 200, 2060, 3550], source: 'Iliya Dinev, Nike Checkout Redesign on Behance (nike-guest slide)' },
+  { key: 'nike-map', src: BEHANCE + 'nike-map.webp', crop: [1400, 310, 1720, 1530], pad: [2700, 1700, '#111111'], source: 'Iliya Dinev, Nike Checkout Redesign on Behance (nike-map slide)' },
+  { key: 'more-nike', src: BEHANCE + 'nike-bag.webp', crop: [1065, 1175, 300, 200], source: 'Iliya Dinev, Nike Checkout Redesign on Behance (nike-bag slide)' },
+  { key: 'amazon-support', src: BEHANCE + 'amazon-support.webp', crop: [480, 420, 2880, 1740], source: 'Iliya Dinev, Amazon Customer Support Access on Behance (amazon-support slide)' },
+  { key: 'amazon-header', src: BEHANCE + 'amazon-header.webp', crop: [0, 1180, 2828, 980], source: 'Iliya Dinev, Amazon Customer Support Access on Behance (amazon-header slide)' },
+  { key: 'amazon-phone', src: BEHANCE + 'amazon-header.webp', crop: [2926, 1180, 804, 980], pad: [1600, 1070, '#111111', 'bottom'], source: 'Iliya Dinev, Amazon Customer Support Access on Behance (amazon-header slide)' },
+  { key: 'amazon-topics', src: BEHANCE + 'amazon-support.webp', crop: [860, 760, 2120, 800], source: 'Iliya Dinev, Amazon Customer Support Access on Behance (amazon-support slide)' },
+  { key: 'amazon-map', src: BEHANCE + 'amazon-map.webp', crop: [2130, 150, 1450, 1860], cover: [0, 700, 70, 700, '#111111'], pad: [2800, 2050, '#111111'], source: 'Iliya Dinev, Amazon Customer Support Access on Behance (amazon-map slide)' },
+  { key: 'more-amazon', src: BEHANCE + 'amazon-header.webp', crop: [2926, 1410, 804, 536], source: 'Iliya Dinev, Amazon Customer Support Access on Behance (amazon-header slide)' },
+  { key: 'trip-home', src: WORK + 'TripTryst/Homepage.png', source: 'D:/Work/TripTryst/Homepage.png' },
+  { key: 'trip-from', src: WORK + 'TripTryst/Home Page-6.png', crop: [340, 655, 900, 430], source: 'D:/Work/TripTryst/Home Page-6.png' },
+  { key: 'trip-dates', src: WORK + 'TripTryst/Home Page-4.png', crop: [620, 655, 900, 430], source: 'D:/Work/TripTryst/Home Page-4.png' },
+  { key: 'trip-people', src: WORK + 'TripTryst/Home Page-5.png', crop: [700, 655, 900, 300], source: 'D:/Work/TripTryst/Home Page-5.png' },
+  { key: 'trip-flights', src: WORK + 'TripTryst/TripTryst Flights.png', crop: [280, 110, 1340, 990], source: 'D:/Work/TripTryst/TripTryst Flights.png' },
+  { key: 'trip-passenger', src: WORK + 'TripTryst/TripTryst-1.png', crop: [40, 100, 1840, 1220], source: 'D:/Work/TripTryst/TripTryst-1.png' },
+  { key: 'trip-booked', src: WORK + 'TripTryst/TripTryst-2.png', crop: [180, 130, 1560, 1560], source: 'D:/Work/TripTryst/TripTryst-2.png' },
+  { key: 'trip-hotels', src: WORK + 'TripTryst/TripTryst Hotels.png', crop: [0, 0, 1920, 1720], source: 'D:/Work/TripTryst/TripTryst Hotels.png' },
+  { key: 'trip-type', src: WORK + 'TripTryst/Typography.png', crop: [470, 480, 1180, 420], source: 'D:/Work/TripTryst/Typography.png' },
+  { key: 'trip-billboard', src: WORK + 'TripTryst/Billboard_Mockup@0.33x.png', source: 'D:/Work/TripTryst/Billboard_Mockup@0.33x.png' },
+  { key: 'more-trip', src: WORK + 'TripTryst/TripTryst.png', crop: [150, 0, 1620, 1080], source: 'D:/Work/TripTryst/TripTryst.png' },
+  { key: 'lus-laptop', src: WORK + 'Luscious/Mockup/Luscious_Homepage_Macbook_Air_M2_Mockup_3.png', crop: [0, 500, 4000, 2250], source: 'D:/Work/Luscious/Mockup/Luscious_Homepage_Macbook_Air_M2_Mockup_3.png' },
+  { key: 'lus-ipad', src: WORK + 'Luscious/Sections/Luscious for Ipad.png', source: 'D:/Work/Luscious/Sections/Luscious for Ipad.png' },
+  { key: 'lus-collections', src: WORK + 'Luscious/Sections/Homepage.png', crop: [0, 860, 1920, 1800], source: 'D:/Work/Luscious/Sections/Homepage.png' },
+  { key: 'lus-s-open', src: WORK + 'Luscious/Sections/First open app.png', source: 'D:/Work/Luscious/Sections/First open app.png' },
+  { key: 'lus-s-account', src: WORK + 'Luscious/Sections/Create an acc.png', source: 'D:/Work/Luscious/Sections/Create an acc.png' },
+  { key: 'lus-s-categories', src: WORK + 'Luscious/Sections/Categories.png', source: 'D:/Work/Luscious/Sections/Categories.png' },
+  { key: 'lus-s-dish', src: WORK + 'Luscious/Sections/Recipe 2.png', source: 'D:/Work/Luscious/Sections/Recipe 2.png' },
+  { key: 'lus-s-saved', src: WORK + 'Luscious/Sections/Saved Recipes.png', source: 'D:/Work/Luscious/Sections/Saved Recipes.png' },
+  { key: 'lus-recipe', src: WORK + 'Luscious/Sections/Recipe.png', crop: [0, 0, 1920, 1700], source: 'D:/Work/Luscious/Sections/Recipe.png' },
+  { key: 'lus-comments', src: WORK + 'Luscious/Sections/Recipe.png', crop: [290, 2700, 1340, 1640], source: 'D:/Work/Luscious/Sections/Recipe.png' },
+  { key: 'lus-pairings', src: WORK + 'Luscious/Sections/Recipe.png', crop: [260, 4470, 1400, 1040], source: 'D:/Work/Luscious/Sections/Recipe.png' },
+  { key: 'lus-type', src: WORK + 'Luscious/Sections/Typography.png', crop: [2600, 200, 5080, 3700], source: 'D:/Work/Luscious/Sections/Typography.png' },
+  { key: 'lus-logo', src: WORK + 'Luscious/Luscious Logo-01.png', source: 'D:/Work/Luscious/Luscious Logo-01.png' },
+  { key: 'lus-icon', src: WORK + 'Luscious/Mockup/App_Icon_iPhone_3000px.png', source: 'D:/Work/Luscious/Mockup/App_Icon_iPhone_3000px.png' },
+  { key: 'more-luscious', src: WORK + 'Luscious/Luscious Logo-01.png', crop: [250, 700, 3667, 2445], source: 'D:/Work/Luscious/Luscious Logo-01.png' },
 
   // Valora brand
   { key: 'valora-mark', src: WORK + 'Valora/Wallpapers/Desktop/Valora-Logo-Desktop-Black-01.png', source: 'D:/Work/Valora/Wallpapers/Desktop/Valora-Logo-Desktop-Black-01.png' },
@@ -143,6 +183,19 @@ for (const job of jobs) {
     img = img.extract({ left, top, width: Math.min(width, meta.width - left), height: Math.min(height, meta.height - top) });
   }
   let buf = await img.png().toBuffer();
+  if (job.cover) {
+    // paint over a scrap of slide text beside the drawing
+    const [left, top, width, height, background] = job.cover;
+    buf = await sharp(buf).composite([{ input: { create: { width, height, channels: 3, background } }, left, top }]).png().toBuffer();
+  }
+  if (job.pad) {
+    // centre a small drawing on a wider ground of its own colour
+    const [w, h, background, align] = job.pad;
+    const m = await sharp(buf).metadata();
+    const left = Math.floor((w - m.width) / 2);
+    const top = align === 'bottom' ? h - m.height : Math.floor((h - m.height) / 2);
+    buf = await sharp(buf).extend({ left, right: w - m.width - left, top, bottom: h - m.height - top, background }).png().toBuffer();
+  }
   if (job.trim) buf = await sharp(buf).trim({ background: '#ffffff', threshold: 12 }).png().toBuffer();
   const { width, height } = await sharp(buf).metadata();
   const widths = WIDTHS.filter((w) => w < width).concat(width <= 2400 ? [width] : []);

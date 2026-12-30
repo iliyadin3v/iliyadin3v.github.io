@@ -152,40 +152,26 @@ export function Work({ projects, archive, process }) {
               <span />
             </p>
             <ul>
-              {archive.map((it) => {
-                const cells = (
-                  <>
+              {archive.map((it) => (
+                <li key={it.name}>
+                  <a className="more__row" href={it.href}>
+                    <span className="more__pic">
+                      <Picture name={it.image} alt="" sizes="120px" />
+                    </span>
                     <span className="more__name">{it.name}</span>
                     <span className="more__type">
-                      {it.type}
-                      {', '}
-                      {it.status ? <span>{it.status.toLowerCase()}</span> : <span className="more__todo">{t.statusTodo}</span>}
+                      {it.type}, {it.status.toLowerCase()}
                     </span>
                     <span className="more__year t-mono">
-                      {it.year ? (
-                        <>
-                          <span className="visually-hidden">{t.published}</span>
-                          {it.year}
-                        </>
-                      ) : (
-                        '—'
-                      )}
+                      <span className="visually-hidden">{t.published}</span>
+                      {it.year}
                     </span>
-                  </>
-                );
-                // Every row opens its write-up; a project without one stays off the list.
-                return (
-                  <li key={it.name}>
-                    <a className="more__row" href={it.href} rel="noopener">
-                      {cells}
-                      <span className="more__go">
-                        <span className="visually-hidden">{t.onBehance}</span>
-                        <Icon name="external" />
-                      </span>
-                    </a>
-                  </li>
-                );
-              })}
+                    <span className="more__go">
+                      <Icon name="arrow-right" />
+                    </span>
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </section>

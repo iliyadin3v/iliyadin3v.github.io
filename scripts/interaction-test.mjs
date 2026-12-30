@@ -138,6 +138,7 @@ if (part('home')) {
   ok('the Plater feature says what is in its case study', (await page.locator('.wk-feature .wk-inside').count()) === 1);
   const years = await page.evaluate(() => [...document.querySelectorAll('#more .more__year')].map((e) => parseInt(e.textContent.replace(/\D/g, ''), 10)));
   ok('More work runs newest first', years.every((y, i) => i === 0 || y <= years[i - 1]), years.join(' '));
+  ok('every More work row has a picture and opens its own page', (await page.evaluate(() => [...document.querySelectorAll('#more li a.more__row')].map((a) => a.getAttribute('href') + a.querySelectorAll('.more__pic img').length).join(' '))) === '/work/nike/1 /work/amazon/1 /work/triptryst/1 /work/luscious/1');
   ok('every More work row is a link', (await page.locator('#more li').count()) === (await page.locator('#more li a.more__row').count()));
 
   // The bar: Contact is the one outlined link, and the name takes you back to the top without a reload
@@ -374,13 +375,38 @@ if (part('others')) {
     ok(`${slug}: status is not marked live`, (await page.locator('.cs-meta .status[data-live]').count()) === 0);
     ok(`${slug}: Behance stays linked`, (await page.locator('.cs-meta a[href*="behance.net"]').count()) === 1);
   }
+  // The four pages behind More work: every section renders, the status is honest, the lens works
+  for (const [slug, title, lens] of [['nike', 'Nike checkout', true], ['amazon', 'Amazon support', false], ['triptryst', 'TripTryst', true], ['luscious', 'Luscious', true]]) {
+    await page.goto(`${BASE}/work/${slug}/`, { waitUntil: 'networkidle' });
+    const empty = await page.evaluate(() => [...document.querySelectorAll('.cs-section')].filter((s) => s.children.length < 2).map((s) => s.id));
+    const n = await page.locator('.cs-section').count();
+    ok(`${slug}: page renders every section`, (await page.textContent('h1')).trim() === title && n >= 6 && empty.length === 0, `${n} sections`);
+    ok(`${slug}: status is not marked live and Behance is linked`, (await page.locator('.cs-meta .status[data-live]').count()) === 0 && (await page.locator('.cs-meta a[href*="behance.net"]').count()) === 1);
+    if (lens) {
+      await page.locator('.lens').scrollIntoViewIfNeeded();
+      await page.click('.lens__btn >> nth=3');
+      await page.waitForTimeout(400);
+      ok(`${slug}: lens decision 4 opens with a leader line`, (await page.getAttribute('.lens__btn >> nth=3', 'aria-expanded')) === 'true' && (await page.locator('.lens__line path').count()) === 1);
+    }
+  }
+  await page.goto(`${BASE}/work/nike/`);
+  ok('nike: no result figures, the goal is called a goal', !/32\s?%|22\s?%|20\s?%/.test(await page.textContent('main')) && (await page.textContent('#problem')).includes('not a result'));
+  // The case studies lead into each other and end back at Plater
+  const chain = [];
+  for (let at = '/work/plater/'; !chain.includes(at) && chain.length < 9; ) {
+    chain.push(at);
+    await page.goto(BASE + at);
+    at = await page.getAttribute('.cs-next', 'href');
+  }
+  ok('the case studies link through all seven and back', chain.length === 7, chain.join(' '));
+  await page.goto(`${BASE}/work/aura/`, { waitUntil: 'networkidle' });
   // Aura's decision lens on a portrait screen
   await page.locator('.lens').scrollIntoViewIfNeeded();
   await page.click('.lens__btn >> nth=3');
   await page.waitForTimeout(400);
   ok('aura: lens decision 4 opens with a leader line', (await page.getAttribute('.lens__btn >> nth=3', 'aria-expanded')) === 'true' && (await page.locator('.lens__line path').count()) === 1);
   ok('aura: lens has no audit-finding links', (await page.locator('.lens__ref').count()) === 0);
-  ok('no page errors (vault, aura)', errors.length === 0, errors.join(' | '));
+  ok('no page errors (case studies)', errors.length === 0, errors.join(' | '));
   await ctx.close();
 }
 

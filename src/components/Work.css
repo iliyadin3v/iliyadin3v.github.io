@@ -196,18 +196,42 @@ a.wk-frame:hover img {
 }
 .more__row {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.5fr) 64px 24px;
+  grid-template-columns: 120px minmax(0, 1.1fr) minmax(0, 1.5fr) 64px 24px;
   align-items: center;
-  gap: var(--s-4);
+  gap: var(--s-4) var(--s-5);
   min-height: 60px;
   padding: var(--s-3) 0;
   border-bottom: 1px solid var(--night-rule);
   text-decoration: none;
-  transition: color var(--dur-hover) var(--ease), padding var(--dur-hover) var(--ease);
+  transition: color var(--dur-hover) var(--ease);
 }
 a.more__row:hover {
   color: var(--accent-on-night);
-  padding-left: var(--s-2);
+}
+.more__pic {
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-small);
+  background: var(--night-2);
+  box-shadow: 0 0 0 1px var(--frame-line);
+}
+.more__pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease-out);
+}
+a.more__row:hover .more__pic img {
+  transform: scale(1.05);
+}
+.more__go svg {
+  transition: transform var(--dur-hover) var(--ease);
+}
+a.more__row:hover .more__go {
+  color: inherit;
+}
+a.more__row:hover .more__go svg {
+  transform: translateX(4px);
 }
 .more__name {
   font-weight: 600;
@@ -277,9 +301,19 @@ a.more__row:hover .more__type {
     margin-bottom: 0;
   }
   .more__row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: 'name go' 'type year';
-    row-gap: 2px;
+    grid-template-columns: 88px minmax(0, 1fr) auto;
+    grid-template-areas: 'pic name go' 'pic type year';
+    gap: 2px var(--s-4);
+  }
+  .more__pic {
+    grid-area: pic;
+  }
+  .more__name {
+    align-self: end;
+  }
+  .more__type,
+  .more__year {
+    align-self: start;
   }
   .more__name {
     grid-area: name;
@@ -303,9 +337,8 @@ a.more__row:hover .more__type {
   color: var(--on-night-3);
   border-bottom-color: var(--on-night-3);
 }
-.more__todo {
-  color: var(--accent-on-night);
-  font-weight: 560;
+.more__row--head span:first-child {
+  grid-column: 1 / span 2;
 }
 @media (max-width: 640px) {
   .more__row--head {

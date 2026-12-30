@@ -30,6 +30,10 @@
   letter-spacing: -0.045em;
   line-height: 0.95;
 }
+/* Two-word names stay on one line, clear of the introduction beside them */
+.cs-title--long {
+  font-size: min(calc(var(--text-name) * 0.8), 5.25rem);
+}
 .cs-lede {
   grid-column: 7 / -1;
   font-size: var(--text-lede);
@@ -636,6 +640,12 @@ figcaption {
 .pairs__n {
   color: var(--accent);
 }
+.pairs__table--plain thead th:first-child {
+  width: 30%;
+}
+.pairs__table--plain thead th:nth-child(2) {
+  width: 35%;
+}
 
 /* --- Wide figure with prose, notes and an optional callout --- */
 .cs-figure__prose {
@@ -826,6 +836,13 @@ figcaption {
   }
 }
 @media (max-width: 640px) {
+  .pairs__table--plain tr {
+    grid-template-columns: 1fr;
+  }
+  .pairs__table--plain td:first-child,
+  .pairs__table--plain td {
+    grid-row: auto;
+  }
   .pairs__table td[data-label]::before {
     content: attr(data-label);
     display: block;

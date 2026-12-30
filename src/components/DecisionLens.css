@@ -200,6 +200,20 @@
   }
 }
 
+/* A tall web page: wider than a phone, with ordinary frame corners */
+.lens--page .lens__figure {
+  grid-column: 1 / span 5;
+}
+.lens--page .lens__screen {
+  border-radius: var(--frame-r);
+}
+@media (max-width: 960px) {
+  .lens--page .lens__figure {
+    grid-column: 1 / -1;
+    max-width: 520px;
+  }
+}
+
 /* Touch screens: the link back to the audit finding gets a 40px tap area; the layout does not move */
 @media (pointer: coarse) {
   .lens__ref {

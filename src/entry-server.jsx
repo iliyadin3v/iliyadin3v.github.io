@@ -12,6 +12,10 @@ const PAGES = {
   plater: () => <CaseStudy slug="plater" />,
   vault: () => <CaseStudy slug="vault" />,
   aura: () => <CaseStudy slug="aura" />,
+  nike: () => <CaseStudy slug="nike" />,
+  amazon: () => <CaseStudy slug="amazon" />,
+  triptryst: () => <CaseStudy slug="triptryst" />,
+  luscious: () => <CaseStudy slug="luscious" />,
   404: () => <NotFound />,
 };
 

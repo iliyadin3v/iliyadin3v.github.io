@@ -24,6 +24,21 @@ function Paras({ items, className = '' }) {
   ));
 }
 
+// Wide pictures scroll sideways on phones. `start` (0 to 1) is where the first view begins, for
+// pictures whose left side is empty.
+function SideScroll({ label, start = 0, children }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (start && el.scrollWidth > el.clientWidth) el.scrollLeft = start * el.scrollWidth;
+  }, [start]);
+  return (
+    <div className="cs-scroll" ref={ref} tabIndex={0} role="region" aria-label={label}>
+      {children}
+    </div>
+  );
+}
+
 function TextMedia({ s }) {
   const { t } = useSite();
   return (
@@ -37,11 +52,11 @@ function TextMedia({ s }) {
         {s.media.map((md) =>
           s.media.length === 1 ? (
             <figure key={md.image} className="cs-figure" data-tall={ratioNum(md.image) < 1.4 || undefined}>
-              <div className="cs-scroll" tabIndex={0} role="region" aria-label={`${md.caption} ${t.scrollsSideways}`}>
+              <SideScroll label={`${md.caption} ${t.scrollsSideways}`} start={md.start}>
                 <div className="cs-shot" style={{ aspectRatio: ratio(md.image) }}>
                   <Picture name={md.image} alt={md.alt} sizes="(min-width: 1200px) 78vw, (min-width: 641px) 94vw, 960px" />
                 </div>
-              </div>
+              </SideScroll>
               <p className="cs-scroll__hint" aria-hidden="true">
                 {t.scrollHint} <Icon name="arrow-right" size={14} />
               </p>
@@ -242,20 +257,24 @@ function Learning({ s }) {
   );
 }
 
-// A problem, its answer and where the answer lives in the app, one row each.
+// Three columns, one row each: a problem, its answer and where it lives, or a measure before and after.
+// Rows with an `n` are numbered.
 function Pairs({ s }) {
   const { t } = useSite();
+  const numbered = s.rows[0].n != null;
   return (
     <>
       <p className="cs-prose cs-intro">{s.intro}</p>
       <div className="outcomes">
-        <table className="outcomes__table pairs__table">
+        <table className={`outcomes__table pairs__table${numbered ? '' : ' pairs__table--plain'}`}>
           <caption className="visually-hidden">{s.caption}</caption>
           <thead>
             <tr>
-              <th scope="col">
-                <span className="visually-hidden">{t.number}</span>
-              </th>
+              {numbered ? (
+                <th scope="col">
+                  <span className="visually-hidden">{t.number}</span>
+                </th>
+              ) : null}
               {s.columns.map((c) => (
                 <th key={c} scope="col">
                   {c}
@@ -265,8 +284,8 @@ function Pairs({ s }) {
           </thead>
           <tbody>
             {s.rows.map((r) => (
-              <tr key={r.n}>
-                <td className="t-mono pairs__n">{r.n}</td>
+              <tr key={r.problem}>
+                {numbered ? <td className="t-mono pairs__n">{r.n}</td> : null}
                 <th scope="row">{r.problem}</th>
                 <td data-label={s.columns[1]}>{r.answer}</td>
                 <td className="pairs__where" data-label={s.columns[2]}>
@@ -292,11 +311,11 @@ function FigureSection({ s }) {
         </div>
       ) : null}
       <figure className="cs-figure">
-        <div className="cs-scroll" tabIndex={0} role="region" aria-label={`${s.figCaption || s.heading} ${t.scrollsSideways}`}>
+        <SideScroll label={`${s.figCaption || s.heading} ${t.scrollsSideways}`} start={s.start}>
           <div className="cs-shot cs-shot--night" style={{ aspectRatio: ratio(s.image) }}>
             <Picture name={s.image} alt={s.alt} sizes="(min-width: 1520px) 1160px, (min-width: 1200px) 78vw, (min-width: 641px) 94vw, 960px" />
           </div>
-        </div>
+        </SideScroll>
         <p className="cs-scroll__hint" aria-hidden="true">
           {t.scrollHint} <Icon name="arrow-right" size={14} />
         </p>
@@ -457,7 +476,7 @@ export function CaseStudy({ slug }) {
               <Icon name="arrow-left" /> {t.allWork}
             </a>
             <div className="cs-hero__grid">
-              <h1 className="cs-title">{study.title}</h1>
+              <h1 className={`cs-title${study.title.includes(' ') ? ' cs-title--long' : ''}`}>{study.title}</h1>
               <p className="cs-lede">{study.lede}</p>
             </div>
             <dl className="cs-meta">

@@ -10,6 +10,10 @@ const pages = [
   ['plater', 'dist/work/plater/index.html'],
   ['vault', 'dist/work/vault/index.html'],
   ['aura', 'dist/work/aura/index.html'],
+  ['nike', 'dist/work/nike/index.html'],
+  ['amazon', 'dist/work/amazon/index.html'],
+  ['triptryst', 'dist/work/triptryst/index.html'],
+  ['luscious', 'dist/work/luscious/index.html'],
   ['404', 'dist/404.html'],
 ];
 for (const [page, file] of pages) {

@@ -62,10 +62,10 @@ export function DecisionLens({ section }) {
   };
 
   return (
-    <div className={`lens${section.portrait ? ' lens--portrait' : ''}`} ref={wrapRef} data-enhanced={mounted || undefined} data-all={showAll || undefined}>
+    <div className={`lens${section.portrait ? ' lens--portrait' : ''}${section.portrait === 'page' ? ' lens--page' : ''}`} ref={wrapRef} data-enhanced={mounted || undefined} data-all={showAll || undefined}>
       <figure className="lens__figure">
         <div className="lens__screen" ref={imgRef} style={{ aspectRatio: ratio(section.image) }}>
-          <Picture name={section.image} alt={section.alt} sizes={section.portrait ? '(min-width: 1200px) 26vw, 70vw' : '(min-width: 1200px) 60vw, 94vw'} />
+          <Picture name={section.image} alt={section.alt} sizes={section.portrait === 'page' ? '(min-width: 1200px) 34vw, 94vw' : section.portrait ? '(min-width: 1200px) 26vw, 70vw' : '(min-width: 1200px) 60vw, 94vw'} />
           {hotspots.map((h, i) => (
             <button
               key={h.n}

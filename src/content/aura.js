@@ -191,5 +191,5 @@ export const aura = {
     },
   ],
 
-  next: { label: 'Back to the live product: Plater', detail: 'A restaurant platform, its UX audit and redesign', href: '/work/plater/' },
+  next: { label: 'Next project: Nike checkout', detail: 'Buying as a guest, with every step in view', href: '/work/nike/' },
 };

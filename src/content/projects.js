@@ -85,17 +85,15 @@ export const selected = [
   },
 ];
 
-// The rest of the work, newest first. Links go to Behance; `year` is the Behance publication year.
+// The rest of the work, newest first. Each one has its own page; `year` is the Behance publication year.
 // Apple UX discovery (heuristic audit, self-initiated) is left out until it has a public write-up.
-// `status: null` renders a visible "Status to confirm" placeholder until Iliya confirms it.
-// Every entry needs an `href`: the list only shows work with a public write-up.
-// TripTryst, EVOLVE and Luscious confirmed as work assignments by Iliya on 2026-11-17.
+// TripTryst and Luscious confirmed as work assignments by Iliya on 2026-11-17. EVOLVE removed at his
+// request on 2026-12-30.
 export const archive = [
-  { name: 'Nike checkout redesign', type: 'UX project', status: 'Self-initiated', year: '2025', href: 'https://www.behance.net/gallery/231621155/Nike-Checkout-Redesign-Project-UX-Project' },
-  { name: 'Amazon customer support access', type: 'UX project', status: 'Self-initiated', year: '2025', href: 'https://www.behance.net/gallery/229917273/Amazon-Customer-Support-Access-UX-Project' },
-  { name: 'EVOLVE', type: 'E-bike company, product design', status: 'Work assignment', year: '2025', href: 'https://www.behance.net/gallery/224550275/EVOLVE-Electric-bike-company-Product-Design' },
-  { name: 'TripTryst', type: 'Travel booking website', status: 'Work assignment', year: '2024', href: 'https://www.behance.net/gallery/201405955/TripTryst-Booking-Trips-Website-UIUX-Design' },
-  { name: 'Luscious', type: 'Recipe website', status: 'Work assignment', year: '2024', href: 'https://www.behance.net/gallery/196061981/Luscious-Food-and-cocktail-recipe-website-design' },
+  { name: 'Nike checkout', type: 'Checkout redesign', status: 'Self-initiated', year: '2025', image: 'more-nike', href: '/work/nike/' },
+  { name: 'Amazon support', type: 'Tested support redesign', status: 'Self-initiated', year: '2025', image: 'more-amazon', href: '/work/amazon/' },
+  { name: 'TripTryst', type: 'Travel booking website', status: 'Work assignment', year: '2024', image: 'more-trip', href: '/work/triptryst/' },
+  { name: 'Luscious', type: 'Recipe website', status: 'Work assignment', year: '2024', image: 'more-luscious', href: '/work/luscious/' },
 ];
 
 // "How I work on Plater": the plan as four straight steps, then the same work as it really went,

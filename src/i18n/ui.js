@@ -26,9 +26,7 @@ const en = {
   opensBehance: (name) => ` (${name}, opens Behance)`,
   moreWork: 'More work',
   moreHead: ['Project', 'Type and status', 'Published'],
-  statusTodo: 'status to confirm',
   published: 'Published ',
-  onBehance: 'on Behance',
 
   email: 'Email',
   copied: 'Copied',
