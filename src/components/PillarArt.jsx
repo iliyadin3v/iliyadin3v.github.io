@@ -31,7 +31,8 @@ export function PillarArt({ kind }) {
       /* private windows may refuse storage; play it */
     }
     const io = new IntersectionObserver(
-      ([e]) => {
+      (entries) => {
+        const e = entries.at(-1); // fast scrolling can deliver several at once: the latest counts
         // each scene runs only while it is on screen itself: on phones the section is several screens tall
         s.setLive(e.isIntersecting);
         if (!e.isIntersecting || (!seen && e.intersectionRatio < 0.45)) return;

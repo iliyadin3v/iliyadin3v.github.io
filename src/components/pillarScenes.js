@@ -371,7 +371,7 @@ export function createPillarScene({ canvas, panel, kind, onEnd }) {
         o.sunk = 0;
         if (reduce.matches) o.list.shift();
         else {
-          o.sq = 0.72;
+          o.sq = 0.88;
           tween(o, 'sunk', 1, 0.3);
         }
       };
