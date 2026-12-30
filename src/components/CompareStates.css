@@ -92,6 +92,7 @@
   grid-column: 1 / span 8;
   aspect-ratio: 16 / 11;
   background: var(--paper-sunk);
+  border-radius: var(--frame-r);
   overflow: hidden;
   box-shadow: inset 0 0 0 1px var(--rule);
 }
@@ -121,6 +122,8 @@
   font-weight: 560;
   background: var(--ink);
   color: var(--paper);
+  /* the frame rounds its outer corner; this is the one facing the picture */
+  border-bottom-right-radius: var(--radius-small);
 }
 .compare__note {
   grid-column: 9 / -1;
