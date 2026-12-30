@@ -32,10 +32,55 @@ if (part('home')) {
   // centred on the stage, and paused off screen
   ok('one h1 names the page', (await page.locator('h1').count()) === 1 && (await page.textContent('h1')).trim() === 'Iliya Dinev');
   ok('the 3D name is decorative', (await page.locator('.hero .nb[aria-hidden="true"]').count()) === 1);
-  const nb = await page.locator('.nb__scene').boundingBox();
-  ok('the 3D name sits in the middle of the stage', Math.abs(nb.x + nb.width / 2 - 720) < 60, String(Math.round(nb.x + nb.width / 2)));
-  const nbRunning = () => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.target?.closest?.('.nb')).length);
-  ok('the 3D name moves', (await nbRunning()) >= 3, String(await nbRunning()));
+  // What the canvas shows: how much of it is letter face (warm white) and wall (violet), where the
+  // faces are, and a fingerprint that changes with every drawn difference
+  const nb = () =>
+    page.evaluate(() => {
+      const c = document.querySelector('.nb__canvas');
+      const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      let [face, wall, x0, x1, print] = [0, 0, c.width, 0, 0];
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] < 200) continue;
+        print = (print * 31 + d[i] + d[i + 1] + d[i + 2]) | 0;
+        const x = (i / 4) % c.width;
+        if (d[i] > 225 && d[i + 1] > 225 && d[i + 2] > 215) [face, x0, x1] = [face + 1, Math.min(x0, x), Math.max(x1, x)];
+        else if (d[i + 2] > 180 && d[i] > 110 && d[i] < 150 && d[i + 1] < 115) wall++;
+      }
+      return { face, wall, mid: ((x0 + x1) / 2) * (c.clientWidth / c.width), print };
+    });
+  const early = await nb();
+  await page.waitForTimeout(2400);
+  const up = await nb();
+  ok('the name is built from a sketch: walls stand once it settles', up.face > 20000 && up.wall > 20000 && early.print !== up.print, `wall ${early.wall} then ${up.wall}`);
+  ok('the 3D name sits in the middle of the stage', Math.abs(up.mid - 720) < 40, String(Math.round(up.mid)));
+  await page.waitForTimeout(1300);
+  ok('the block keeps walking the name', (await nb()).print !== up.print);
+  // Pressing a letter sinks it: less wall on show while the pointer is down on the D
+  await page.mouse.move(700, 430);
+  await page.mouse.down();
+  await page.waitForTimeout(450);
+  const pressed = await nb();
+  await page.mouse.up();
+  ok('a letter sinks under the pointer', pressed.wall < up.wall * 0.97, `${up.wall} to ${pressed.wall}`);
+  ok('the pointer shows a letter can be pressed', (await page.evaluate(() => getComputedStyle(document.querySelector('.hero')).cursor)) === 'pointer');
+  // The switch works from the keyboard and says what it will do
+  ok('the switch offers the sketch', (await page.textContent('.nb-switch')) === 'Show the sketch');
+  await page.focus('.nb-switch');
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(1700);
+  const drawn = await nb();
+  ok('the switch folds the name into a sketch', drawn.face < 500 && (await page.textContent('.nb-switch')) === 'Build it again', `face ${drawn.face}`);
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(1700);
+  ok('and builds it again', (await nb()).wall > 20000);
+  await page.mouse.move(720, 860);
+  // Scrolling away sinks the letters into the grid; coming back raises them
+  await page.evaluate(() => window.scrollTo({ top: 420, behavior: 'instant' }));
+  await page.waitForTimeout(500);
+  const sunk = await nb();
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(500);
+  ok('the letters sink as the page scrolls and stand again on the way back', sunk.wall < 1500 && (await nb()).wall > 20000, `wall ${sunk.wall}`);
   const lede = await page.locator('.hero__lede').boundingBox();
   const cta = await page.locator('.hero .btn--accent').boundingBox();
   ok('lede and main action are in the first screen', lede.y + lede.height <= 900 && cta.y + cta.height <= 900, `${Math.round(cta.y + cta.height)}`);
@@ -46,9 +91,29 @@ if (part('home')) {
   ok('hero "Email me" glides to the contact section', Math.abs((await page.evaluate(() => document.getElementById('contact').getBoundingClientRect().top)) - 76) < 40 || (await page.evaluate(() => Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2)));
   // checked at rest at Contact: on the way back up the name may already be on screen again
   await page.waitForFunction(() => !document.documentElement.classList.contains('lenis-scrolling'), null, { timeout: 4000 }).catch(() => {});
-  ok('the 3D name pauses off screen', (await page.getAttribute('.hero', 'data-still')) !== null && (await nbRunning()) === 0);
+  const parked = await nb();
+  await page.waitForTimeout(1200);
+  ok('the 3D name pauses off screen', (await page.getAttribute('.hero', 'data-still')) !== null && (await nb()).print === parked.print);
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(500);
+
+  // Pressing the switch while the name is still being built must not lose the block
+  {
+    const fresh = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const p = await fresh.newPage();
+    await p.goto(BASE + '/', { waitUntil: 'load' });
+    await p.waitForSelector('.nb-switch[data-live]');
+    await p.waitForTimeout(700);
+    await p.evaluate(() => document.querySelector('.nb-switch').click());
+    await p.waitForTimeout(500);
+    await p.evaluate(() => document.querySelector('.nb-switch').click());
+    await p.waitForTimeout(2200);
+    const shot = () => p.evaluate(() => document.querySelector('.nb__canvas').toDataURL());
+    const a = await shot();
+    await p.waitForTimeout(1300);
+    ok('the block arrives even if the switch is pressed during the build', a !== (await shot()));
+    await fresh.close();
+  }
 
   // What I do: three decorative 3D scenes, animating while on screen and paused off it
   ok('pillar scenes: three, all decorative', (await page.locator('.pillar__art .ik[aria-hidden="true"]').count()) === 3);
@@ -186,7 +251,7 @@ if (part('phone')) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
-  ok('3D name sits above the words on phones and the action is in the first screen', (await page.locator('.nb__scene').boundingBox()).y < (await page.locator('.hero__lede').boundingBox()).y && (await page.locator('.hero .btn--accent').boundingBox()).y < 844);
+  ok('3D name sits above the words on phones and the action is in the first screen', (await page.locator('.nb-switch').boundingBox()).y < (await page.locator('.hero__lede').boundingBox()).y && (await page.locator('.hero .btn--accent').boundingBox()).y < 844);
 
   // Phone header: the name and Menu; the inline links live in the menu sheet
   ok('inline nav hidden on phones', !(await page.isVisible('.site-header__row nav')));
@@ -441,7 +506,19 @@ if (part('still')) {
   ok('reduced motion: the track is laid from the start, and a stop opens at once', (await page.getAttribute('.hiw-track', 'data-anim')) === 'done' && (await page.evaluate(() => { const p = document.querySelector('.hiw-panel[data-on]'); return p.id === 'hiw-panel-system' && p.querySelector('.hiw-panel__shots').getAnimations().length === 0 && getComputedStyle(p.querySelector('.hiw-panel__text')).opacity === '1' && [...document.querySelectorAll('.hiw-tab__fill')].filter((e) => new DOMMatrix(getComputedStyle(e).transform).a === 1).length === 3; })));
   ok('reduced motion: the menu line appears without moving', (await page.evaluate(() => getComputedStyle(document.querySelector('.nav__bar')).transitionDuration)) === '0s');
   ok('reduced motion: pillar scenes hold still', (await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.target?.closest?.('.ik')).length)) === 0);
-  ok('reduced motion: 3D name holds still', (await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.target?.closest?.('.nb')).length)) === 0);
+  const canvasNow = () => page.evaluate(() => { const c = document.querySelector('.nb__canvas'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let [print, wall] = [0, 0]; for (let i = 0; i < d.length; i += 4) { print = (print * 31 + d[i] + d[i + 1] * 3 + d[i + 3]) | 0; if (d[i + 2] > 180 && d[i] > 110 && d[i] < 150 && d[i + 1] < 115) wall++; } return { print, wall }; });
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(200);
+  const picture = () => page.evaluate(() => document.querySelector('.nb__canvas').toDataURL());
+  const n1 = await picture();
+  await page.mouse.move(700, 430);
+  await page.waitForTimeout(1500);
+  const n2 = await picture();
+  const stands = (await canvasNow()).wall;
+  ok('reduced motion: the 3D name stands finished and holds still', stands > 20000 && n1 === n2, `wall ${stands}`);
+  await page.click('.nb-switch');
+  await page.waitForTimeout(100);
+  ok('reduced motion: the switch still shows the sketch, at once', (await canvasNow()).wall < 1500);
   ok('reduced motion: no scroll smoothing on the page', (await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)) === 'auto');
   await page.click('.wordmark');
   await page.waitForTimeout(150);

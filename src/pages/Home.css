@@ -11,7 +11,15 @@
   position: relative;
   min-height: clamp(340px, 54svh, 660px);
 }
+/* Short laptops: a little less height, so the board stays clear of the headline */
+@media (min-width: 961px) and (max-height: 720px) {
+  .hero__stage {
+    --nb-size: clamp(3.5rem, min(16vw, 22svh), 17rem);
+  }
+}
 .hero__foot {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--col-gap);

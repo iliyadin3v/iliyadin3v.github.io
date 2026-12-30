@@ -10,6 +10,8 @@ const en = {
   nav: { work: 'Work', about: 'About', contact: 'Contact' },
 
   seeWork: 'See the work',
+  nameSketch: 'Show the sketch',
+  nameBuild: 'Build it again',
   emailMe: 'Email me',
   whatIDo: 'What I do',
 

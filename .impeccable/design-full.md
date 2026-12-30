@@ -181,7 +181,7 @@ components:
 
 **Creative North Star: "The Theme Room"**
 
-A calm graphite room lit by one colour, light purple. The opening is Iliya's name made into a built object: real type laid on an axonometric plane, standing as solid letters on a drafting grid, with a few small interface parts on and beside it and one block hopping from letter to letter. Everything after it is quiet: hairline rules, one step of raised panel, real product imagery, and warm paper wherever the visitor is asked to read at length.
+A calm graphite room lit by one colour, light purple. The opening is Iliya's name made into a built object: real type laid on an axonometric plane, standing as solid letters on a drafting grid, built from its own sketch on the first visit, with a switch on the grid that folds it back and one block hopping from letter to letter. Everything after it is quiet: hairline rules, one step of raised panel, real product imagery, and warm paper wherever the visitor is asked to read at length.
 
 The whole system hangs off four root tokens that mirror Plater's per-venue token layer: accent hue (`--t-hue`, 295), corner radius (`--t-radius`, 10px), type width (`--t-width`, 100%) and density (`--t-density`, 1). Every accent shade, radius, type width and spacing step is derived from them. Nothing on the page changes them; there is no theme picker. The Design systems pillar's scene colours its token blocks straight from the accent tokens.
 
@@ -269,7 +269,7 @@ Breakpoints observed: 1200 (case-study table of contents), 1100 (pillars and fea
 
 ## Elevation & Depth
 
-Mostly flat, with tonal layering doing the work. On night, a raised panel is one lightness step up (`graphite-raised`) with a hairline border and a single deep, soft drop shadow plus a 4% inset top light. On paper, sheets and screenshots carry a lower, warmer sheet shadow. Real depth exists only in the opening's built name and the three pillar scenes: true CSS 3D with no perspective on the same plane. The name's walls are a text-shadow stack and its grid takes a contact shadow and a long soft cast; the pillar objects sit on the same grid with a tight contact shade under each (black at 0.85, blurred 0.05em, offset down and right), and the standing Valora sign casts its own letter-shaped shadow across the grid (the outline laid flat from its base, flipped and skewed with the light).
+Mostly flat, with tonal layering doing the work. On night, a raised panel is one lightness step up (`graphite-raised`) with a hairline border and a single deep, soft drop shadow plus a 4% inset top light. On paper, sheets and screenshots carry a lower, warmer sheet shadow. Real depth exists only in the opening's built name and the three pillar scenes: the same axonometric plane with no perspective, drawn on a canvas for the name and in CSS 3D for the scenes. The name's grid takes a contact shadow and a long soft cast; the pillar objects sit on the same grid with a tight contact shade under each (black at 0.85, blurred 0.05em, offset down and right), and the standing Valora sign casts its own letter-shaped shadow across the grid (the outline laid flat from its base, flipped and skewed with the light).
 
 ### Shadow Vocabulary
 - **Panel** (`box-shadow: 0 1px 0 oklch(100% 0 0 / 0.04) inset, 0 24px 48px -28px oklch(0% 0 0 / 0.8)`): raised panels and image frames on night.
@@ -282,7 +282,7 @@ Mostly flat, with tonal layering doing the work. On night, a raised panel is one
 ### Named Rules
 **The One Step Rule.** A surface is either on the ground or one step above it. No stacks of cards, no glow, no gradient panels.
 
-**The Glass Belongs to the Parts Rule.** Translucency describes only small 3D parts: the opening's glass card and toggle track, and in the pillar scenes the token selector and small component keys. Device screens and boards in those scenes are opaque night, and panels, cards, the header and every sheet stay opaque.
+**The Glass Belongs to the Parts Rule.** Translucency describes only small 3D parts: the opening's toggle track, and in the pillar scenes the token selector and small component keys. Device screens and boards in those scenes are opaque night, and panels, cards, the header and every sheet stay opaque.
 
 ## Shapes
 
@@ -325,11 +325,12 @@ Three practices, each opened by a small axonometric scene (`src/components/Pilla
 
 ### The Name, Built (signature)
 The opening's object, decorative (`aria-hidden`); a visually hidden h1 carries the name.
-- **Plane:** the name as real type, Mona Sans 620 at -0.03em, on an axonometric plane (`rotateX(56deg) rotateZ(-30deg)`, no perspective). Every position is in em of the word's font-size, so one size scales the whole build.
-- **Walls:** one 120-step text-shadow stack in the word's own plane, 0.21em deep, projecting straight down on screen, banded into a light rim (`oklch(80% 0.1 hue)`), a violet wall (`oklch(58% 0.16 hue)`) and a darker foot (`oklch(43% 0.15 hue)`) under a warm-white face.
-- **Grid:** a drafting grid larger than the word, filled graphite-raised, with lavender hairlines at 20% every 0.96em and finer ones at 8% every 0.24em (a stronger line every fourth cell). It takes the Cast shadow.
-- **Parts:** boxes drawn as top, south and west faces with lavender hairline edges. Glass parts are translucent accent (20 to 34% alpha); solid parts are lavender on top with mid and deep violet sides. A glass card rests on the a; a glass-and-solid toggle lies on the grid in front of the e; a small solid block hops on the letters.
-- **Motion:** the board tilts up from +14° over about 1s and the parts fade in at about 0.5s; then a rotateX-only nod (55.5° to 57°, 14s) so the walls stay vertical. One 13.44s cycle: the block hops letter by letter from the I to the second i and back, with a crouch, low arcs capped at 0.21em and a squash on landing; the card lifts 0.14em only while the block rests on the I. It pauses when the opening leaves the screen (`data-still`) and holds the finished pose under reduced motion.
+- **Drawing:** one canvas (`src/components/nameScene.js`) draws the name from the font's own outlines (`src/content/name-outlines.json`, traced from Mona Sans 620 at -0.03em by `scripts/name-outlines.mjs`; run it again if the name or the font changes). Axonometric, no perspective: 56° tilt, -30° turn. Every position is in em of the word's font-size. Without scripts the same name shows as a still, real type with a text-shadow stack for walls.
+- **Walls:** each letter's lower edges swept straight down, 0.21em at full height, banded into a light rim (`oklch(80% 0.1 hue)`), a violet wall (`oklch(58% 0.16 hue)`) and a darker foot (`oklch(43% 0.15 hue)`) under a warm-white face.
+- **Grid:** a drafting grid larger than the word, filled graphite-raised, with lavender hairlines at 20% every 0.96em and finer ones at 8% every 0.24em. It takes the Cast shadow, which grows with each letter's height.
+- **Parts:** a glass-and-solid toggle on the grid in front of the e, and a small solid block on the letters. The toggle is a real button with a flat text label just off the board ("Show the sketch" / "Build it again").
+- **Sketch state:** lavender outlines with square anchor points on dashed cap, x-height and baseline guides, the board flatter (48°) and slightly smaller.
+- **Motion:** once per visit the grid draws, outlines run, faces fill and walls rise left to right in under two seconds, then the block drops in. After that it only answers the visitor: a letter sinks under the pointer like a key, a click sends the block there, the board turns up to 2.6° with the cursor (a slow nod on touch), the switch folds the name into the sketch and back, and scrolling sinks the letters into the grid. The block's walk is the only loop. It draws only when something changes, stops off screen, and under reduced motion shows the finished name with an instant switch.
 
 ### Case-study instruments
 On paper: a sticky table of contents with mono numbers that turn violet once read, each read section keeping a small violet mark; a findings ledger with large mono indices; a three-way version switch of joined segments in one rounded outline; screenshots with numbered circular pins (the decision lens); an outcomes table with small square status marks (filled, half, empty). An interactive order demo recreates Plater's own product UI and keeps Plater's colours scoped inside it.

@@ -320,19 +320,19 @@
         "purpose": "Settles: the opening tilt, image zoom, shared-element view transitions."
       },
       {
-        "name": "nb-tilt",
-        "value": "1000ms ease-out, rotateX +14deg to 0",
-        "purpose": "The opening board tilting up into place."
+        "name": "name-build",
+        "value": "about 1.9s once per visit: grid 650ms, outlines 500ms each with a 40ms stagger, then fill and rise on critically damped springs",
+        "purpose": "The name built from its sketch."
       },
       {
-        "name": "nb-nod",
-        "value": "14s ease-in-out, rotateX 55.5 to 57deg",
-        "purpose": "The slow nod; rotateX only so walls stay vertical."
+        "name": "name-turn",
+        "value": "up to 2.6deg with the pointer; on touch a 14s nod of 1.2deg",
+        "purpose": "The board following the visitor."
       },
       {
-        "name": "nb-cycle",
-        "value": "13440ms",
-        "purpose": "One shared cycle for the hopping block and the lifting card."
+        "name": "name-block",
+        "value": "340 to 680ms a hop by distance, 550ms rests",
+        "purpose": "The block walking the letters, and hopping to a clicked one."
       },
       {
         "name": "view-transition",
@@ -466,7 +466,7 @@
   ],
   "narrative": {
     "northStar": "The Theme Room",
-    "overview": "A calm graphite room lit by one colour, light purple. The opening is Iliya's name made into a built object: real type laid on an axonometric plane, standing as solid letters on a drafting grid, with a few small interface parts on and beside it and one block hopping from letter to letter. Everything after it is quiet: hairline rules, one step of raised panel, real product imagery, and warm paper wherever the visitor is asked to read at length.\n\nThe whole system hangs off four root tokens that mirror Plater's per-venue token layer: accent hue (`--t-hue`, 295), corner radius (`--t-radius`, 10px), type width (`--t-width`, 100%) and density (`--t-density`, 1). Every accent shade, radius, type width and spacing step is derived from them. Nothing on the page changes them; there is no theme picker. The Design systems pillar's scene colours its token blocks straight from the accent tokens.\n\nDensity is editorial rather than dashboard: generous section padding (80 to 152px), asymmetric 12-column compositions, and proof set as plain lists under each claim. Motion is transforms and opacity, short, paused off screen and still under reduced motion. There is no portrait or photograph of Iliya; the built name is the personal signature.",
+    "overview": "A calm graphite room lit by one colour, light purple. The opening is Iliya's name made into a built object: real type laid on an axonometric plane, standing as solid letters on a drafting grid, built from its own sketch on the first visit, with a switch on the grid that folds it back and one block hopping from letter to letter. Everything after it is quiet: hairline rules, one step of raised panel, real product imagery, and warm paper wherever the visitor is asked to read at length.\n\nThe whole system hangs off four root tokens that mirror Plater's per-venue token layer: accent hue (`--t-hue`, 295), corner radius (`--t-radius`, 10px), type width (`--t-width`, 100%) and density (`--t-density`, 1). Every accent shade, radius, type width and spacing step is derived from them. Nothing on the page changes them; there is no theme picker. The Design systems pillar's scene colours its token blocks straight from the accent tokens.\n\nDensity is editorial rather than dashboard: generous section padding (80 to 152px), asymmetric 12-column compositions, and proof set as plain lists under each claim. Motion is transforms and opacity, short, paused off screen and still under reduced motion. There is no portrait or photograph of Iliya; the built name is the personal signature.",
     "keyCharacteristics": [
       "Two grounds: graphite night for the opening, the work and the close; warm paper for About and the case-study body. Sections declare their ground and the header follows it.",
       "One accent, light purple, derived from a single hue token: a light lavender on night, a deeper violet on paper.",
@@ -507,7 +507,7 @@
       },
       {
         "name": "The Glass Belongs to the Parts Rule",
-        "body": "Translucency describes only small 3D parts: the opening's glass card and toggle track, and in the pillar scenes the token selector and small component keys. Device screens and boards in those scenes are opaque night, and panels, cards, the header and every sheet stay opaque.",
+        "body": "Translucency describes only small 3D parts: the opening's toggle track, and in the pillar scenes the token selector and small component keys. Device screens and boards in those scenes are opaque night, and panels, cards, the header and every sheet stay opaque.",
         "section": "elevation"
       },
       {

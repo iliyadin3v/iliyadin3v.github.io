@@ -8,9 +8,8 @@ import { Icon } from '../components/Icon.jsx';
 import { useSite } from '../i18n/index.jsx';
 import './Home.css';
 
-// The opening: the name as a built object, extruded on a drafting grid with interface parts on its
-// letters, over a foot row with the thesis, the role and the two actions. The build pauses when the
-// opening leaves the screen.
+// The opening: the name sketched and built on a drafting grid, over a foot row with the thesis, the
+// role and the two actions. The drawing pauses when the opening leaves the screen.
 function Hero() {
   const { content, t } = useSite();
   const { person, hero } = content;
@@ -29,7 +28,7 @@ function Hero() {
         {person.name}
       </h1>
       <div className="hero__stage">
-        <NameBuilt name={person.name} />
+        <NameBuilt name={person.name} still={still} />
       </div>
       <div className="page hero__foot">
         <div className="hero__words">

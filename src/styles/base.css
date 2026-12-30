@@ -445,7 +445,7 @@ button {
 
 /* While the page is being smooth-scrolled, the 3D scenes hold still and resume when it settles,
    so their animations never compete with the scroll for the main thread. */
-html.lenis-scrolling :is(.nb, .ik) * {
+html.lenis-scrolling .ik * {
   animation-play-state: paused !important;
 }
 
