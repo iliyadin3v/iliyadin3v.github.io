@@ -44,16 +44,16 @@ if (part('home')) {
   await page.click('.hero__email');
   await page.waitForTimeout(2200);
   ok('hero "Email me" glides to the contact section', Math.abs((await page.evaluate(() => document.getElementById('contact').getBoundingClientRect().top)) - 76) < 40 || (await page.evaluate(() => Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2)));
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForTimeout(500);
+  // checked at rest at Contact: on the way back up the name may already be on screen again
+  await page.waitForFunction(() => !document.documentElement.classList.contains('lenis-scrolling'), null, { timeout: 4000 }).catch(() => {});
   ok('the 3D name pauses off screen', (await page.getAttribute('.hero', 'data-still')) !== null && (await nbRunning()) === 0);
-  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(500);
 
   // What I do: three decorative 3D scenes, animating while on screen and paused off it
   ok('pillar scenes: three, all decorative', (await page.locator('.pillar__art .ik[aria-hidden="true"]').count()) === 3);
   const ikRunning = () => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.target?.closest?.('.ik')).length);
-  await page.evaluate(() => document.getElementById('practice').scrollIntoView());
+  await page.evaluate(() => document.getElementById('practice').scrollIntoView({ behavior: 'instant' }));
   // the scenes hold still while the page is scrolling and resume once it settles
   await page.waitForFunction(() => !document.documentElement.classList.contains('lenis-scrolling'), null, { timeout: 4000 }).catch(() => {});
   await page.waitForTimeout(400);
@@ -143,6 +143,25 @@ if (part('home')) {
   // The bar: Contact is the one outlined link, and the name takes you back to the top without a reload
   const boxed = await page.evaluate(() => [...document.querySelectorAll('.site-header nav .nav__link')].map((a) => { const cs = getComputedStyle(a); return [a.dataset.nav, cs.borderTopWidth, parseFloat(cs.borderTopLeftRadius)]; }));
   ok('Contact is the one outlined link in the bar', boxed.every(([id, bw, r]) => (id === 'contact' ? bw === '1px' && r > 0 && r <= 10 : bw === '0px')), JSON.stringify(boxed));
+
+  // The line under the current link draws in, slides across, and leaves when Contact takes over
+  const line = async (id, move) => {
+    await page.evaluate((id) => window.scrollTo({ top: id ? document.getElementById(id).getBoundingClientRect().top + scrollY - (id === 'contact' ? 100 : 0) : 0, behavior: 'instant' }), id);
+    const seen = await page.waitForFunction(([id, move]) => {
+      const bar = document.querySelector('.nav__bar');
+      const link = document.querySelector(`.nav [data-nav="${id}"]`);
+      const moving = bar.getAnimations().some((a) => a.transitionProperty === 'clip-path');
+      return bar.dataset.move === move && moving && (move === 'out' || bar.style.clipPath.includes(`100% - ${link.offsetLeft + link.offsetWidth}px`));
+    }, [id, move], { timeout: 3000 }).then(() => true, () => false);
+    await page.waitForTimeout(650);
+    return seen;
+  };
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(700);
+  ok('the menu line draws in under Work', await line('work', 'in'));
+  ok('the menu line slides to About', await line('about', 'slide'));
+  ok('the menu line leaves when Contact takes over', await line('contact', 'out'));
+  ok('the menu line draws in again on the way back', await line('about', 'in'));
   await page.evaluate(() => { window.__samePage = true; window.scrollTo({ top: document.getElementById('about').offsetTop, behavior: 'instant' }); });
   await page.waitForTimeout(400);
   await page.click('.wordmark');
@@ -194,7 +213,7 @@ if (part('phone')) {
     const r = await page.locator('.menu-btn').boundingBox();
     await page.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2);
   };
-  await page.evaluate(() => window.scrollTo(0, document.querySelector('.hiw-real').getBoundingClientRect().top + scrollY));
+  await page.evaluate(() => window.scrollTo({ top: document.querySelector('.hiw-real').getBoundingClientRect().top + scrollY, behavior: 'instant' }));
   await page.waitForTimeout(700);
   const y0 = await page.evaluate(() => scrollY);
   await tapMenu();
@@ -381,6 +400,7 @@ if (part('still')) {
   await page.evaluate(() => document.querySelectorAll('.hiw-tab')[2].click());
   await page.waitForTimeout(60);
   ok('reduced motion: the track is laid from the start, and a stop opens at once', (await page.getAttribute('.hiw-track', 'data-anim')) === 'done' && (await page.evaluate(() => { const p = document.querySelector('.hiw-panel[data-on]'); return p.id === 'hiw-panel-system' && p.querySelector('.hiw-panel__shots').getAnimations().length === 0 && getComputedStyle(p.querySelector('.hiw-panel__text')).opacity === '1' && [...document.querySelectorAll('.hiw-tab__fill')].filter((e) => new DOMMatrix(getComputedStyle(e).transform).a === 1).length === 3; })));
+  ok('reduced motion: the menu line appears without moving', (await page.evaluate(() => getComputedStyle(document.querySelector('.nav__bar')).transitionDuration)) === '0s');
   ok('reduced motion: pillar scenes hold still', (await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.target?.closest?.('.ik')).length)) === 0);
   ok('reduced motion: 3D name holds still', (await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.target?.closest?.('.nb')).length)) === 0);
   ok('reduced motion: no scroll smoothing on the page', (await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)) === 'auto');

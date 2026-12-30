@@ -1,5 +1,4 @@
 import { useLayoutEffect, useEffect, useRef, useState } from 'react';
-import { m } from 'motion/react';
 import { useActiveSection, useScrolled } from '../lib/hooks.js';
 import { useSite } from '../i18n/index.jsx';
 import { Icon } from './Icon.jsx';
@@ -10,6 +9,46 @@ const useIsoLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect
 const NAV = ['work', 'about', 'contact'];
 // Contact is the one action in the bar: it gets a thin outline instead of the sliding bar.
 const BOXED = 'contact';
+
+// The line under the current link. It is as wide as the list and clipped to a left and a right edge,
+// so drawing in, drawing out and sliding are all the same move: the two edges travel (Header.css
+// times them). Closed means both edges meet, on the side the line will next come from.
+function useNavLine(listRef, barRef, active) {
+  const line = useRef({ l: 0, r: 0 });
+  useIsoLayout(() => {
+    const set = (l, r, move) => {
+      const bar = barRef.current;
+      if (move) bar.dataset.move = move;
+      bar.style.clipPath = `inset(0 calc(100% - ${r}px) 0 ${l}px)`;
+      line.current = { l, r };
+    };
+    const place = (animate) => {
+      const bar = barRef.current;
+      const { l, r } = line.current;
+      const closed = l === r;
+      const el = active === BOXED ? null : listRef.current.querySelector(`[data-nav="${active}"]`);
+      // Contact lights its own outline, so the line leaves towards it; at the top of the page it leaves left
+      if (!el) return closed ? undefined : active === BOXED ? set(r, r, 'out') : set(l, l, 'out');
+      const left = el.offsetLeft;
+      const right = left + el.offsetWidth;
+      if (!right || (left === l && right === r)) return undefined;
+      if (closed) {
+        // start at the near edge of the link, without travelling there
+        const from = l > left ? right : left;
+        bar.style.transition = 'none';
+        set(from, from);
+        bar.getBoundingClientRect();
+        bar.style.transition = '';
+      }
+      return set(left, right, animate ? (closed ? 'in' : 'slide') : undefined);
+    };
+    place(true);
+    const settle = () => place(false);
+    window.addEventListener('resize', settle);
+    document.fonts?.ready.then(settle);
+    return () => window.removeEventListener('resize', settle);
+  }, [active]);
+}
 
 // Which ground (night pass or paper) sits under the header right now.
 function useGroundUnderHeader(initial) {
@@ -63,25 +102,8 @@ export function Header({ page = 'home' }) {
   // Case studies sit under Work (or Contact once it is reached); the 404 belongs to no section.
   const active = page === 'home' ? sectionActive : page === 'case' ? (sectionActive === 'contact' ? 'contact' : 'work') : null;
   const listRef = useRef(null);
-  const [bar, setBar] = useState(null);
-
-  // Measure the active link so the pencil bar can slide between links. On the outlined Contact the
-  // bar fades out where it is; the outline turns lavender instead.
-  useIsoLayout(() => {
-    const measure = () => {
-      const list = listRef.current;
-      const el = list?.querySelector(`[data-nav="${active}"]`);
-      if (!list || !el) return setBar(null);
-      if (active === BOXED) return setBar((b) => (b ? { ...b, off: true } : null));
-      const a = list.getBoundingClientRect();
-      const b = el.getBoundingClientRect();
-      setBar({ x: b.left - a.left, w: b.width });
-    };
-    measure();
-    window.addEventListener('resize', measure);
-    document.fonts?.ready.then(measure);
-    return () => window.removeEventListener('resize', measure);
-  }, [active]);
+  const barRef = useRef(null);
+  useNavLine(listRef, barRef, active);
 
   const href = (id) => (page === 'home' ? `#${id}` : `/#${id}`);
 
@@ -140,15 +162,7 @@ export function Header({ page = 'home' }) {
                 </a>
               </li>
             ))}
-            {bar ? (
-              <m.li
-                aria-hidden="true"
-                className="nav__bar"
-                initial={false}
-                animate={{ x: bar.x, width: bar.w, opacity: bar.off ? 0 : 1 }}
-                transition={{ type: 'spring', stiffness: 220, damping: 30, mass: 0.8 }}
-              />
-            ) : null}
+            <li ref={barRef} aria-hidden="true" className="nav__bar" />
           </ul>
         </nav>
         <button
