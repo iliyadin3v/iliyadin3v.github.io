@@ -15,7 +15,8 @@ const OUT = 'public/img';
 
 // crop: [left, top, width, height] in source pixels. trim: remove flat white margins after cropping.
 const jobs = [
-  // Live plater.bg redesign (English version, captured 2026-12-30, 1440px @2x)
+  // Live plater.bg redesign (English version, captured 2026-12-30, 1440px @2x; labels the site still
+  // shows in Bulgarian inside its phone screens and map are set in English by scripts/english-screens.mjs)
   { key: 'plater-live-hero', src: LIVE_EN + 'd-hero-2.png', crop: [0, 0, 2880, 1706], source: 'plater.bg/en live capture, hero' },
   { key: 'plater-live-hero-m', src: LIVE_EN + 'm-hero.png', source: 'plater.bg/en live capture, mobile hero 390px @3x' },
   { key: 'plater-live-what', src: LIVE_EN + 'd-01-what-0.png', crop: [0, 144, 2880, 1776], source: 'plater.bg/en live capture, what is Plater' },
@@ -32,8 +33,8 @@ const jobs = [
 
   // Plater screens in photographed devices, for "How I work on Plater" (composed 2026-12-30)
   { key: 'plater-photo-audit', src: 'assets-src/plater-photos/studio-laptop.png', source: 'Composed: Behance audit slide 9 (before) in MacBook Pro 1; mockups-design.com template from D:/Work/Mockups (free for portfolio use), on an AI-generated empty studio backdrop (Higgsfield, 2026-12-30)' },
-  { key: 'plater-photo-staff', src: 'assets-src/plater-photos/studio-waiter.png', source: 'Composed: plater.bg/en waiter screens (tables, bill request) in iPhone 16 no. 5, empty rows shortened to fit the phone; mockups-design.com template from D:/Work/Mockups (free for portfolio use), on an AI-generated empty studio backdrop (Higgsfield, 2026-12-30)' },
-  { key: 'plater-photo-guest', src: 'assets-src/plater-photos/studio-guest.png', source: 'Composed: plater.bg/en guest menu and dish screens in iPhone 16 no. 3, options list shortened to fit the phone; mockups-design.com template from D:/Work/Mockups (free for portfolio use), on an AI-generated empty studio backdrop (Higgsfield, 2026-12-30)' },
+  { key: 'plater-photo-staff', src: 'assets-src/plater-photos/studio-waiter.png', source: 'Composed: plater.bg/en waiter screens (tables, bill request; table names set in English) in iPhone 16 no. 5, empty rows shortened to fit the phone; mockups-design.com template from D:/Work/Mockups (free for portfolio use), on an AI-generated empty studio backdrop (Higgsfield, 2026-12-30)' },
+  { key: 'plater-photo-guest', src: 'assets-src/plater-photos/studio-guest.png', source: 'Composed: plater.bg/en guest menu and dish screens (currency set in English) in iPhone 16 no. 3, options list shortened to fit the phone; mockups-design.com template from D:/Work/Mockups (free for portfolio use), on an AI-generated empty studio backdrop (Higgsfield, 2026-12-30)' },
 
   // Iliya's Plater UX audit slides (Behance, published 2026-06-26), crops of before / proposal panels
   { key: 'plater-before-hero', src: SLIDES + 'slide-09.png', crop: [40, 580, 1920, 1560], trim: true, source: 'Behance audit slide 9, before' },

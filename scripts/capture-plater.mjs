@@ -2,9 +2,11 @@
 // Uses the locally installed Microsoft Edge through playwright-core (no browser download).
 // Viewport captures (what a visitor actually sees) at each section, stepping through tall ones.
 // Output: assets-src/plater-live-en/*.png  (sources; scripts/images.mjs optimizes them)
+// The English site still shows some Bulgarian inside its phone screens and on the map. Run
+// scripts/english-screens.mjs first: its fully English versions are shown in the page instead.
 // `node scripts/capture-plater.mjs bg` captures the Bulgarian site into assets-src/plater-live instead.
 import { chromium } from 'playwright-core';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readdir } from 'node:fs/promises';
 import path from 'node:path';
 
 const BG = process.argv[2] === 'bg';
@@ -15,7 +17,15 @@ const LOCALE = BG ? 'bg-BG' : 'en-GB';
 await mkdir(OUT, { recursive: true });
 const browser = await chromium.launch({ channel: 'msedge' });
 
+const EN = path.join(OUT, 'screens', 'en');
+const english = BG ? [] : (await readdir(EN).catch(() => [])).filter((f) => f.endsWith('.png'));
+let shown = new Set();
+
 async function prepare(page) {
+  for (const file of english) {
+    const name = file.replace('.png', '');
+    await page.route(new RegExp(`/${name}(-\\d+)?\\.(avif|webp)$`), (route) => { shown.add(name); return route.fulfill({ path: path.join(EN, file), contentType: 'image/png' }); });
+  }
   await page.goto(URL, { waitUntil: 'networkidle' });
   // Decline non-essential cookies so the banner is not in the captures.
   const decline = page.getByRole('button', { name: /Отказ|Decline|Reject/i }).first();
@@ -70,4 +80,4 @@ async function mobile() {
 
 await Promise.all([desktop(), mobile()]);
 await browser.close();
-console.log('captured to', OUT);
+console.log('captured to', OUT, '| English screens shown:', [...shown].join(', ') || 'none');
