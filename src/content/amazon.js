@@ -1,7 +1,7 @@
 // Amazon customer support case study. Source: Iliya's own slides on Behance (published 2025-07-08).
 // Iliya confirmed on 2026-12-30 that both test rounds were run. The slides also claim "+12% support tickets
-// per page views": left out, since only Amazon could measure it. The slides don't say how many people were
-// in the second round, so the page doesn't either. Changes not visible on the screens are marked as proposals.
+// per page views": left out, since only Amazon could measure it. The same 12 people took part in both
+// rounds (confirmed by Iliya on 2026-12-30). Changes not visible on the screens are marked as proposals.
 
 export const amazon = {
   slug: 'amazon',
@@ -95,7 +95,7 @@ export const amazon = {
       nav: 'Results',
       type: 'pairs',
       heading: 'Found in 13 seconds instead of 45',
-      intro: 'I then compared the current layout with a high-fidelity Figma prototype of the redesign, measuring whether people found support, how long it took and how frustrating it was. The current-site figures come from the first round, with 12 people. The redesign was also rated 4.6 out of 5 for satisfaction.',
+      intro: 'The same 12 people then tried a high-fidelity Figma prototype of the redesign. I compared it with the current site, measuring whether people found support, how long it took and how frustrating it was. They also rated the redesign 4.6 out of 5 for satisfaction.',
       caption: 'Test results for the current site and the redesigned prototype',
       columns: ['Measure', 'Current site', 'Redesign'],
       rows: [
@@ -112,7 +112,7 @@ export const amazon = {
       heading: 'Limits and what I took from it',
       limits: [
         'This is a concept. Amazon didn’t commission it and it was never built.',
-        'The tests were small. They show a clear direction, not figures to expect across all of Amazon.',
+        'The tests were small, and the same 12 people did both rounds. Some of the improvement may come from having done the task before.',
         'The order, checkout and app links are proposals. I didn’t draw them on these screens.',
       ],
       lessons: [
