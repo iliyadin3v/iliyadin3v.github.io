@@ -28,6 +28,7 @@ export const plater = {
   sections: [
     {
       id: 'context',
+      scene: 'plater',
       nav: 'Context',
       type: 'text-media',
       heading: 'The product behind the site',

@@ -26,6 +26,7 @@ export const aura = {
   sections: [
     {
       id: 'context',
+      scene: 'aura',
       nav: 'Context',
       type: 'text-media',
       heading: 'One place for body and mind',

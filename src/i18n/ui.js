@@ -19,6 +19,42 @@ const en = {
     product: { play: 'Send an order', steps: ['The order is new on the kitchen board.', 'The order is cooking.', 'The order is ready.', 'The order is on the waiter’s table.'], done: 'The order went from the guest’s phone, through the kitchen board, to the waiter’s table.' },
     systems: { play: 'Change the colour', done: 'The button, switch, slider, tab and card took on the new colour.' },
     brand: { play: 'Publish a post', done: 'The phone published a post onto the pile.' },
+    // The project pages. The caption under each one says what else can be pressed
+    plater: {
+      play: 'Order a dish',
+      steps: [1, 2, 3, 4].map((n) => `Table ${n} ordered from a phone. The kitchen cooked the dish and it reached the table.`),
+      caption: 'One order in a restaurant that runs on Plater. Press any table to order from it.',
+    },
+    triptryst: {
+      play: 'Book a flight',
+      steps: ['The plane landed on the second island and the lights came on in the hotel there.', 'The plane flew back to the first island and the lights came on in the hotel there.'],
+      caption: 'Four answers, one flight and a hotel at the other end. Press a hotel to switch its lights.',
+    },
+    aura: {
+      play: 'Run a lap',
+      done: 'The runner finished a lap and the day’s bar filled up on the phone.',
+      caption: 'Every lap fills one day of the week. The dumbbell and the face can be pressed too.',
+    },
+    vault: {
+      play: 'Pay by card',
+      done: 'The payment was rounded up and the change went into the vault.',
+      caption: 'Each payment is rounded up and the change is saved. Press the wheel to turn it.',
+    },
+    nike: {
+      play: 'Buy as a guest',
+      steps: ['The guest order went through delivery, shipping, billing and payment.', 'The member order went through the same four steps.'],
+      caption: 'Guest or member, the box goes through the same four steps. Press either button to send a pair.',
+    },
+    amazon: {
+      play: 'Ask for help',
+      done: 'The question went to the headset icon in the header, and the right help topic opened.',
+      caption: 'From a problem with a parcel to the right help topic, through one icon. Press any topic to open it.',
+    },
+    luscious: {
+      play: 'Cook a dish',
+      steps: ['Tomato, mushroom and cheese went into the pan, and the dish is on the plate.', 'Carrot, lemon and tomato went into the pan, and the dish is on the plate.', 'Mushroom, carrot and cheese went into the pan, and the dish is on the plate.'],
+      caption: 'Three recipes from the same board. Press an ingredient to toss it.',
+    },
   },
 
   selectedWork: 'Selected work',

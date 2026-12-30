@@ -24,6 +24,7 @@ export const luscious = {
   sections: [
     {
       id: 'context',
+      scene: 'luscious',
       nav: 'Context',
       type: 'text-media',
       heading: 'What should I cook tonight?',

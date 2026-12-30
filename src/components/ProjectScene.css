@@ -1,0 +1,14 @@
+/* The project's own scene: a night panel as wide as the text column's pictures */
+.cs-scene {
+  margin-bottom: var(--s-7);
+}
+.cs-scene__panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--frame-r);
+  background: var(--night);
+  height: clamp(300px, 34vw, 500px);
+}
+.cs-scene figcaption {
+  margin-top: var(--s-3);
+}

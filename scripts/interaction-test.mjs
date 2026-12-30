@@ -1,6 +1,7 @@
 // Drives the interactive parts with keyboard, mouse and touch, and reports what changed.
 // Usage: node scripts/interaction-test.mjs [baseUrl] [parts]
-// Parts, comma separated, so a run can be split: home, phone, menu, email, case, others, english, still.
+// Parts, comma separated, so a run can be split: home, phone, menu, email, case, scenes-1, scenes-2,
+// others, english, still.
 // Without them, everything runs.
 import { chromium } from 'playwright-core';
 
@@ -508,6 +509,103 @@ if (part('case')) {
   ok('case: no placeholder content on the page', !placeholderText && (await page.locator('main .placeholder').count()) === 0);
   ok('no page errors (case)', errors.length === 0, errors.join(' | '));
   await ctx.close();
+}
+
+// The scene on each project page: built from its sketch, one story per press, then still
+for (const [group, KINDS] of [['scenes-1', ['plater', 'triptryst', 'aura', 'vault']], ['scenes-2', ['nike', 'amazon', 'luscious']]]) {
+  if (!part(group)) continue;
+  const open = async (kind, options) => {
+    const c = await browser.newContext(options);
+    const p = await c.newPage();
+    const errors = [];
+    p.on('pageerror', (e) => errors.push(e.message));
+    await p.goto(`${BASE}/work/${kind}/`, { waitUntil: 'networkidle' });
+    const to = (y) => p.evaluate((off) => window.scrollTo({ top: off === null ? 0 : document.querySelector('.cs-scene').getBoundingClientRect().top + scrollY - off, behavior: 'instant' }), y);
+    const pic = () => p.evaluate(() => document.querySelector('.cs-scene .ps__canvas').toDataURL());
+    const said = () => p.textContent('.cs-scene [role="status"]');
+    const press = () => p.evaluate(() => document.querySelector('.cs-scene .ps-play').click());
+    return { c, p, errors, to, pic, said, press };
+  };
+  const full = async (kind) => {
+    const { c, p, errors, to, pic, said, press } = await open(kind, { viewport: { width: 1440, height: 900 } });
+    await to(120);
+    await p.waitForTimeout(500);
+    const sketch = await pic();
+    await p.waitForTimeout(6600);
+    const done = await pic();
+    await p.waitForTimeout(700);
+    ok(`${kind} scene: built from its sketch, tells its story, then rests`, sketch !== done && done === (await pic()) && (await said()) === '');
+    await p.focus('.cs-scene .ps-play');
+    await p.keyboard.press('Enter');
+    await p.waitForTimeout(1200);
+    const midway = await pic();
+    const early = await said();
+    await p.waitForTimeout(4300);
+    const second = await pic();
+    ok(`${kind} scene: a press tells it again, leaves a change and says what happened`, midway !== done && early === '' && second !== done && (await said()).length > 20, await said());
+    // quick presses in the middle of a story must not jam it
+    await p.evaluate(async () => { const b = document.querySelector('.cs-scene .ps-play'); for (let i = 0; i < 40; i++) { b.click(); await new Promise((r) => setTimeout(r, 35)); } });
+    await p.waitForTimeout(4600);
+    await press();
+    const cleared = await said();
+    await p.waitForTimeout(5300);
+    const third = await pic();
+    await p.waitForTimeout(500);
+    ok(`${kind} scene: still works after forty quick presses`, cleared === '' && (await said()).length > 20 && third === (await pic()));
+    // the drawing itself takes a press: find a part under the pointer
+    const box = await p.locator('.cs-scene .ps').boundingBox();
+    let hit = null;
+    for (let i = 0; i < 160 && !hit; i++) {
+      const [x, y] = [box.x + box.width * (0.14 + 0.045 * (i % 16)), box.y + box.height * (0.12 + 0.075 * Math.floor(i / 16))];
+      await p.mouse.move(x, y);
+      await p.waitForTimeout(20);
+      if (await p.evaluate(() => document.querySelector('.cs-scene__panel').style.cursor === 'pointer')) hit = [x, y];
+    }
+    const before = await pic();
+    if (hit) await p.mouse.click(...hit);
+    await p.waitForTimeout(250);
+    ok(`${kind} scene: a part of the drawing can be pressed`, hit !== null && before !== (await pic()));
+    await press();
+    await to(null);
+    await p.waitForTimeout(500);
+    const away = await pic();
+    await p.waitForTimeout(600);
+    ok(`${kind} scene: stops off screen, no errors`, away === (await pic()) && errors.length === 0, errors.join(' | '));
+    await c.close();
+  };
+  const quiet = async (kind) => {
+    const { c, p, errors, to, pic, said, press } = await open(kind, { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    await to(80);
+    await p.waitForTimeout(500);
+    const states = [await pic()];
+    await p.waitForTimeout(600);
+    const still = states[0] === (await pic());
+    for (let i = 0; i < 2; i++) {
+      await press();
+      await p.waitForTimeout(150);
+      states.push(await pic());
+    }
+    const told = (await said()).length > 20;
+    ok(`${kind} scene: on a phone with reduced motion it stands finished and each press shows the next state`, still && told && states[0] !== states[1] && states[1] !== states[2] && errors.length === 0, errors.join(' | '));
+    ok(`${kind} scene: fits a phone and has its still and its caption`, await p.evaluate((k) => document.documentElement.scrollWidth <= innerWidth && document.querySelector('.cs-scene noscript').textContent.includes(`scenes/${k}.webp`) && document.querySelector('.cs-scene figcaption').textContent.length > 20 && (() => { const b = document.querySelector('.cs-scene .ps-play'); const r = b.getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top - 3) === b && document.elementFromPoint(r.left + r.width / 2, r.bottom + 3) === b; })(), kind));
+    if (kind === 'plater') {
+      // the caption invites a press on a table: that holds without movement too
+      const box = await p.locator('.cs-scene .ps').boundingBox();
+      let hit = null;
+      for (let i = 0; i < 160 && !hit; i++) {
+        const [x, y] = [box.x + box.width * (0.14 + 0.045 * (i % 16)), box.y + box.height * (0.12 + 0.075 * Math.floor(i / 16))];
+        await p.mouse.move(x, y);
+        if (await p.evaluate(() => document.querySelector('.cs-scene__panel').style.cursor === 'pointer')) hit = [x, y];
+      }
+      const before = await pic();
+      if (hit) await p.mouse.click(...hit);
+      await p.waitForTimeout(150);
+      ok('plater scene: with reduced motion the drawing can be pressed too', hit !== null && before !== (await pic()));
+    }
+    await c.close();
+  };
+  await Promise.all(KINDS.map(full));
+  await Promise.all(KINDS.map(quiet));
 }
 
 // ---------- Vault and Aura case studies ----------

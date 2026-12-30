@@ -207,5 +207,5 @@ Don't:
 - Don't add glow, gradient panels or translucent card surfaces; translucency belongs only to the small 3D parts of the opening.
 - Don't hijack scroll or add a custom cursor.
 Map: scripts/edge-tone.mjs
-Map: src/components/PillarArt.jsx
+Map: src/components/ScenePanel.jsx
 Full: .impeccable/design-full.md (read a section when you need its detail)

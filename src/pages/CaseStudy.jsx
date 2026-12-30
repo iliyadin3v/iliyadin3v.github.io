@@ -9,6 +9,7 @@ import { Icon } from '../components/Icon.jsx';
 import { CompareStates } from '../components/CompareStates.jsx';
 import { DecisionLens } from '../components/DecisionLens.jsx';
 import { OrderDemo } from '../components/OrderDemo.jsx';
+import { ProjectScene } from '../components/ProjectScene.jsx';
 import { useActiveSection } from '../lib/hooks.js';
 import { useSite } from '../i18n/index.jsx';
 import './CaseStudy.css';
@@ -545,6 +546,7 @@ export function CaseStudy({ slug }) {
                   <h2 className="t-h2 cs-section__h" id={`${s.id}-h`}>
                     {s.heading}
                   </h2>
+                  {s.scene ? <ProjectScene kind={s.scene} /> : null}
                   {R ? <R s={s} /> : null}
                 </section>
               );

@@ -110,6 +110,7 @@ export const vault = {
 
     {
       id: 'saving',
+      scene: 'vault',
       nav: 'Saving',
       type: 'screens',
       heading: 'Saving that runs itself, and says what it did',

@@ -24,6 +24,7 @@ export const triptryst = {
   sections: [
     {
       id: 'context',
+      scene: 'triptryst',
       nav: 'Context',
       type: 'text-media',
       heading: 'One website for the whole trip',

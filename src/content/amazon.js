@@ -68,6 +68,7 @@ export const amazon = {
 
     {
       id: 'solution',
+      scene: 'amazon',
       nav: 'Solution',
       type: 'gallery',
       heading: 'One icon, in the same place everywhere',

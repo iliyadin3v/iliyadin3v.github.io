@@ -1,6 +1,6 @@
-/* ===== What I do: three built scenes =====
-   pillarScenes.js draws each scene on its canvas in the opening's plane and materials. The still is
-   what shows without scripts. */
+/* ===== The built scenes =====
+   sceneStage.js draws a scene on its canvas in the opening's plane and materials. The still is what
+   shows without scripts. */
 .ps {
   position: absolute;
   inset: 0;

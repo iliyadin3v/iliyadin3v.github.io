@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { PillarArt } from './PillarArt.jsx';
+import { ScenePanel } from './ScenePanel.jsx';
+import { createPillarScene } from './pillarScenes.js';
 import { useSite } from '../i18n/index.jsx';
 import './Pillars.css';
 
@@ -26,7 +27,7 @@ export function Pillars({ items }) {
         <div className="pillars__grid">
           {items.map((p) => (
             <article key={p.id} className={`pillar pillar--${p.id}`}>
-              <PillarArt kind={p.id} />
+              <ScenePanel className="pillar__art" kind={p.id} create={createPillarScene} />
               <h3 className="pillar__title">{p.title}</h3>
               <p className="pillar__lede">{p.lede}</p>
               <ul className="pillar__proof">

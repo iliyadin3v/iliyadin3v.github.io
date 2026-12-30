@@ -70,6 +70,7 @@ export const nike = {
 
     {
       id: 'path',
+      scene: 'nike',
       nav: 'Path',
       type: 'figure',
       heading: 'One path to a paid order',

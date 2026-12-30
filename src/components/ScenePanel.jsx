@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSite } from '../i18n/index.jsx';
-import { createPillarScene } from './pillarScenes.js';
-import './PillarArt.css';
+import './ScenePanel.css';
 
-// One scene of "What I do", in the opening's plane and materials. pillarScenes.js draws it on a
-// canvas; it is built from its sketch the first time it comes into view and then plays its story
-// once. The drawing is decorative (the proof lists carry the meaning), but its button is a real one,
-// so the story also plays from the keyboard, and it says what happened for assistive tech.
+// One 3D scene on a canvas, with its button. `create` is what draws it: pillarScenes.js on the home
+// page, projectScenes.js on the project pages. The scene is built from its sketch the first time it
+// comes into view and then plays its story once. The drawing is decorative (the text beside it
+// carries the meaning), but its button is a real one, so the story also plays from the keyboard, and
+// it says what happened for assistive tech.
 const seenKey = (kind) => `scene-${kind}`;
 
-export function PillarArt({ kind }) {
+export function ScenePanel({ kind, create, className }) {
   const { t } = useSite();
   const panel = useRef(null);
   const canvas = useRef(null);
@@ -20,8 +20,9 @@ export function PillarArt({ kind }) {
 
   useEffect(() => {
     // only a visitor's own press is announced, not the first run
-    const onEnd = (stage) => asked.current && setSaid(t.scenes[kind].steps?.[stage] ?? t.scenes[kind].done);
-    const s = createPillarScene({ canvas: canvas.current, panel: panel.current, kind, onEnd });
+    // (a frame later, so a message that repeats is a change after the empty one and is read again)
+    const onEnd = (stage) => asked.current && requestAnimationFrame(() => setSaid(t.scenes[kind].steps?.[stage] ?? t.scenes[kind].done));
+    const s = create({ canvas: canvas.current, panel: panel.current, kind, onEnd });
     scene.current = s;
     setLive(true);
     let seen = false;
@@ -51,10 +52,10 @@ export function PillarArt({ kind }) {
       scene.current = null;
       s.destroy();
     };
-  }, [kind, t]);
+  }, [kind, create, t]);
 
   return (
-    <div className="pillar__art" ref={panel}>
+    <div className={className} ref={panel}>
       <div className="ps" aria-hidden="true">
         <canvas className="ps__canvas" ref={canvas} />
         <noscript>

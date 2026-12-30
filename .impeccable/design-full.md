@@ -269,7 +269,7 @@ Breakpoints observed: 1200 (case-study table of contents), 1100 (pillars and fea
 
 ## Elevation & Depth
 
-Mostly flat, with tonal layering doing the work. On night, a raised panel is one lightness step up (`graphite-raised`) with a hairline border and a single deep, soft drop shadow plus a 4% inset top light. On paper, sheets and screenshots carry a lower, warmer sheet shadow. Real depth exists only in the opening's built name and the three pillar scenes: the same axonometric plane with no perspective, drawn on canvases. The name's grid takes a contact shadow and a long soft cast; the pillar objects sit on the same grid under the same light, each throwing a soft shadow as long as it is tall, and the standing Valora sign throws one shaped like its letters.
+Mostly flat, with tonal layering doing the work. On night, a raised panel is one lightness step up (`graphite-raised`) with a hairline border and a single deep, soft drop shadow plus a 4% inset top light. On paper, sheets and screenshots carry a lower, warmer sheet shadow. Real depth exists only in the opening's built name, the three pillar scenes and the project scenes: the same axonometric plane with no perspective, drawn on canvases. The name's grid takes a contact shadow and a long soft cast; the pillar objects sit on the same grid under the same light, each throwing a soft shadow as long as it is tall, and the standing Valora sign throws one shaped like its letters.
 
 ### Shadow Vocabulary
 - **Panel** (`box-shadow: 0 1px 0 oklch(100% 0 0 / 0.04) inset, 0 24px 48px -28px oklch(0% 0 0 / 0.8)`): raised panels and image frames on night.
@@ -317,13 +317,24 @@ A sticky 60px bar: wordmark, then Work, About, Contact in the control style. The
 Most groupings are not boxed at all: pillars, work cards, metadata rows and case-study blocks are separated by a single top rule instead.
 
 ### Pillars and their Scenes
-Three practices, each opened by a scene in the opening's plane and materials, above a 620 title, a lede and a proof list marked with short lavender dashes (8 by 2px). Each scene is one canvas (`src/components/pillarScenes.js`, drawn with `src/components/sceneKit.js`), fitted to its art box, on a drafting grid that runs past the box on every side. Screens are opaque night faces on banded violet walls; raised parts are white, a token colour or dim graphite, all with the name's three wall bands. The shared art height (280 to 340px) keeps the three titles on one line.
+Three practices, each opened by a scene in the opening's plane and materials, above a 620 title, a lede and a proof list marked with short lavender dashes (8 by 2px). Each scene is one canvas (`src/components/pillarScenes.js`, on the stage in `sceneStage.js`, drawn with `sceneKit.js`), fitted to its art box, on a drafting grid that runs past the box on every side. Screens are opaque night faces on banded violet walls; raised parts are white, a token colour or dim graphite, all with the name's three wall bands. The shared art height (280 to 340px) keeps the three titles on one line.
 - **Build:** the first time a scene comes into view it sketches itself, fills and rises in about 1.4s, then plays its story once and rests. Side by side they take turns: the sign stands, the order travels, then the colour changes. Nothing loops.
 - **Answers:** parts with an action sink under the pointer like the letters of the name, the board turns up to 2.6 degrees, and one bordered button at the lower right plays the story again. What happened is announced to screen readers.
 - **Product design ("Send an order"):** the order leaves the guest's phone, goes New, Cooking, Ready on the kitchen board (the column's header lights) and lands on a table on the waiter's phone, which lights with the ready card (about 3.9s).
 - **Design systems ("Change the colour"):** the site's four accent steps are keys; the pressed one stays down and the button, switch, card, slider and tab take on its colour, nearest first. The switch, slider and tabs work.
 - **Brand and launch ("Publish a post"):** the Valora mark is drawn flat, gains its thickness and tips up to stand as a sign; its letters rock when pressed. The phone publishes posts onto a pile that stays three high.
 - **Limits:** each scene stops when it leaves the screen itself; under reduced motion they stand finished and a press jumps to the next state; without scripts a still shows (`public/scenes/`, taken by `scripts/scene-stills.mjs`).
+
+### Project Scenes
+Every project page carries one scene about what the project is for, right under the heading of the section it explains, in the same plane, materials and light as the pillar scenes (`src/components/projectScenes.js`; the stage they all share is `sceneStage.js`). The night panel is as wide as the page's pictures (300 to 500px tall, frame corners) and a caption below says what the scene shows and what else can be pressed. One palette for all seven: the subject is told by the objects, never by a client's colours or logo.
+- **Plater, the restaurant ("Order a dish"):** a table orders from its phone, the order reaches the kitchen screen, the pan cooks and the dish lands on that table. Tables take turns; pressing one orders from it.
+- **TripTryst, the flight ("Book a flight"):** four search fields fill, the plane crosses to the other island and the hotel there lights up. The next press flies back.
+- **AURA, the lap ("Run a lap"):** the runner's lap fills the day's bar on the phone and the face smiles. The dumbbell lifts when pressed.
+- **Vault, the safe ("Pay by card"):** a card pays at the phone, the change goes into the slot, the wheel turns and the next lamp lights.
+- **Nike, the box ("Buy as a guest"):** a shoe goes into its box and passes the four checkout steps. The member key runs the same four.
+- **Amazon, the headset ("Ask for help"):** a parcel's question goes to the headset icon, the help topics ripple and one opens.
+- **Luscious, the kitchen ("Cook a dish"):** three ingredients go into the pan and the dish lands on the plate. Three recipes in turn.
+- **Depth:** in these scenes parts also throw their shadow on the part they stand on (`casts` on the scene). A press during a story only nudges the part; it never restarts or jams it.
 
 ### The Name, Built (signature)
 The opening's object, decorative (`aria-hidden`); a visually hidden h1 carries the name.

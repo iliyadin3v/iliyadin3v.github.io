@@ -42,6 +42,30 @@ export const rect = (x, y, w, d, r = 0) => {
 };
 export const disc = (cx, cy, r) => Array.from({ length: 28 }, (_, i) => [cx + r * Math.cos((i * Math.PI) / 14), cy + r * Math.sin((i * Math.PI) / 14)]).flat();
 
+// A running track: a box with fully round ends
+export const oval = (x, y, w, d) => {
+  const r = d / 2;
+  const end = (cx, from) => Array.from({ length: 15 }, (_, i) => [cx + r * Math.cos((from + (i * 180) / 14) * RAD), y + r + r * Math.sin((from + (i * 180) / 14) * RAD)]).flat();
+  return [...end(x + w - r, -90), ...end(x + r, 90)];
+};
+// An island: an ellipse with an uneven coast
+export const coast = (cx, cy, rx, ry, seed = 0) =>
+  Array.from({ length: 48 }, (_, i) => {
+    const a = (i * Math.PI) / 24;
+    const k = 1 + 0.06 * Math.sin(3 * a + seed) + 0.035 * Math.sin(5 * a + 2.1 * seed + 1);
+    return [cx + rx * k * Math.cos(a), cy + ry * k * Math.sin(a)];
+  }).flat();
+// A smooth outline through a few points
+export const curve = (pts, n = 5) =>
+  pts.flatMap((_, i) => {
+    const at = (k) => pts[(i + k + pts.length) % pts.length];
+    const [a, b, c, d] = [at(-1), at(0), at(1), at(2)];
+    return Array.from({ length: n }, (_, j) => {
+      const t = j / n;
+      return [0, 1].map((k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3));
+    }).flat();
+  });
+
 // ---------- Tones ----------
 // A solid's colours from one lightness and chroma, banded like the letters of the name: a light rim,
 // a wall and a darker foot under the face
@@ -184,6 +208,35 @@ export function createPainter(canvas) {
     ctx.globalAlpha = 1;
     ctx.imageSmoothingEnabled = true;
     ctx.drawImage(shade, 0, 0, w * Q, h * Q);
+  };
+
+  // The shadow one part throws on another, kept inside that part's face
+  P.cast = (face, s, d, alpha) => {
+    ctx.save();
+    path(face);
+    ctx.clip();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    const n = s.length;
+    const add = (q) => {
+      let area = 0;
+      for (let i = 0; i < q.length; i += 2) area += q[i] * q[(i + 3) % q.length] - q[(i + 2) % q.length] * q[i + 1];
+      const m = q.length / 2;
+      for (let i = 0; i < m; i++) {
+        const k = 2 * (area < 0 ? m - 1 - i : i);
+        ctx[i ? 'lineTo' : 'moveTo'](q[k], q[k + 1]);
+      }
+      ctx.closePath();
+    };
+    add(s);
+    add(s.map((v, i) => v + d[i % 2]));
+    for (let i = 0; i < n; i += 2) {
+      const [x, y, u, v] = [s[i], s[i + 1], s[(i + 2) % n], s[(i + 3) % n]];
+      add([x, y, u, v, u + d[0], v + d[1], x + d[0], y + d[1]]);
+    }
+    ctx.fill();
+    ctx.restore();
   };
 
   // One solid from its face on screen (s) and the vector that leads from the face to its foot (d)
