@@ -1,13 +1,16 @@
 // Captures the live plater.bg redesign as source imagery for the case study.
 // Uses the locally installed Microsoft Edge through playwright-core (no browser download).
 // Viewport captures (what a visitor actually sees) at each section, stepping through tall ones.
-// Output: assets-src/plater-live/*.png  (sources; scripts/images.mjs optimizes them)
+// Output: assets-src/plater-live-en/*.png  (sources; scripts/images.mjs optimizes them)
+// `node scripts/capture-plater.mjs bg` captures the Bulgarian site into assets-src/plater-live instead.
 import { chromium } from 'playwright-core';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
-const OUT = path.resolve('assets-src/plater-live');
-const URL = 'https://plater.bg/';
+const BG = process.argv[2] === 'bg';
+const OUT = path.resolve(BG ? 'assets-src/plater-live' : 'assets-src/plater-live-en');
+const URL = BG ? 'https://plater.bg/' : 'https://plater.bg/en';
+const LOCALE = BG ? 'bg-BG' : 'en-GB';
 
 await mkdir(OUT, { recursive: true });
 const browser = await chromium.launch({ channel: 'msedge' });
@@ -34,8 +37,8 @@ async function shoot(page, name) {
 }
 
 // Desktop 1440x960, 2x
-{
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 960 }, deviceScaleFactor: 2, locale: 'bg-BG' });
+async function desktop() {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 960 }, deviceScaleFactor: 2, locale: LOCALE });
   const page = await ctx.newPage();
   await prepare(page);
   // Hero: three frames so a frame without a card mid-transition can be chosen.
@@ -57,13 +60,14 @@ async function shoot(page, name) {
 }
 
 // Mobile 390x844, 3x
-{
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, locale: 'bg-BG' });
+async function mobile() {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, locale: LOCALE });
   const page = await ctx.newPage();
   await prepare(page);
   await shoot(page, 'm-hero');
   await ctx.close();
 }
 
+await Promise.all([desktop(), mobile()]);
 await browser.close();
 console.log('captured to', OUT);

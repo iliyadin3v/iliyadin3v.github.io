@@ -10,22 +10,23 @@ import { edgeTone } from './edge-tone.mjs';
 const WORK = 'D:/Work/';
 const SLIDES = 'assets-src/plater-audit/';
 const LIVE = 'assets-src/plater-live/';
+const LIVE_EN = 'assets-src/plater-live-en/';
 const OUT = 'public/img';
 
 // crop: [left, top, width, height] in source pixels. trim: remove flat white margins after cropping.
 const jobs = [
-  // Live plater.bg redesign (captured 2026-11-17, 1440px @2x)
-  { key: 'plater-live-hero', src: LIVE + 'd-hero-2.png', crop: [0, 0, 2880, 1706], source: 'plater.bg live capture, hero' },
-  { key: 'plater-live-hero-m', src: LIVE + 'm-hero.png', source: 'plater.bg live capture, mobile hero 390px @3x' },
-  { key: 'plater-live-what', src: LIVE + 'd-01-what-0.png', crop: [0, 144, 2880, 1776], source: 'plater.bg live capture, what is Plater' },
-  { key: 'plater-live-steps', src: LIVE + 'd-02-s2-0.png', crop: [0, 144, 2880, 420], source: 'plater.bg live capture, how to start' },
-  { key: 'plater-live-guest', src: LIVE + 'd-03-features-0.png', crop: [0, 144, 2880, 1776], source: 'plater.bg live capture, guest ordering' },
-  { key: 'plater-live-zones', src: LIVE + 'd-03-features-1.png', crop: [0, 640, 2880, 1280], source: 'plater.bg live capture, delivery zones' },
-  { key: 'plater-live-staff', src: LIVE + 'd-04-s4-0.png', crop: [0, 144, 2880, 1776], source: 'plater.bg live capture, staff phones' },
-  { key: 'plater-live-pricing', src: LIVE + 'd-07-pricing-0.png', crop: [0, 144, 2880, 1776], source: 'plater.bg live capture, pricing table' },
-  { key: 'plater-live-scenarios', src: LIVE + 'd-07-pricing-1.png', crop: [0, 144, 2880, 1776], source: 'plater.bg live capture, plan scenarios' },
-  { key: 'plater-live-faq', src: LIVE + 'd-08-faq-0.png', crop: [0, 144, 2880, 1776], source: 'plater.bg live capture, FAQ' },
-  { key: 'plater-live-contact', src: LIVE + 'd-09-contact-0.png', crop: [0, 144, 2880, 1776], source: 'plater.bg live capture, contact' },
+  // Live plater.bg redesign (English version, captured 2026-12-30, 1440px @2x)
+  { key: 'plater-live-hero', src: LIVE_EN + 'd-hero-2.png', crop: [0, 0, 2880, 1706], source: 'plater.bg/en live capture, hero' },
+  { key: 'plater-live-hero-m', src: LIVE_EN + 'm-hero.png', source: 'plater.bg/en live capture, mobile hero 390px @3x' },
+  { key: 'plater-live-what', src: LIVE_EN + 'd-01-what-0.png', crop: [0, 144, 2880, 1776], source: 'plater.bg/en live capture, what is Plater' },
+  { key: 'plater-live-steps', src: LIVE_EN + 'd-02-s2-0.png', crop: [0, 144, 2880, 420], source: 'plater.bg/en live capture, how to start' },
+  { key: 'plater-live-guest', src: LIVE_EN + 'd-03-features-0.png', crop: [0, 144, 2880, 1776], source: 'plater.bg/en live capture, guest ordering' },
+  { key: 'plater-live-zones', src: LIVE_EN + 'd-03-features-1.png', crop: [0, 640, 2880, 1280], source: 'plater.bg/en live capture, delivery zones' },
+  { key: 'plater-live-staff', src: LIVE_EN + 'd-04-s4-0.png', crop: [0, 144, 2880, 1776], source: 'plater.bg/en live capture, staff phones' },
+  { key: 'plater-live-pricing', src: LIVE_EN + 'd-08-pricing-0.png', crop: [0, 144, 2880, 1776], source: 'plater.bg/en live capture, pricing table' },
+  { key: 'plater-live-scenarios', src: LIVE_EN + 'd-08-pricing-1.png', crop: [0, 144, 2880, 1776], source: 'plater.bg/en live capture, plan scenarios' },
+  { key: 'plater-live-faq', src: LIVE_EN + 'd-09-faq-0.png', crop: [0, 144, 2880, 1776], source: 'plater.bg/en live capture, FAQ' },
+  { key: 'plater-live-contact', src: LIVE_EN + 'd-10-contact-0.png', crop: [0, 144, 2880, 1776], source: 'plater.bg/en live capture, contact' },
 
   { key: 'plater-live-contact-en', src: LIVE + 'd-en-contact.png', crop: [0, 144, 2880, 1776], source: 'plater.bg/en live capture, contact (2026-12-23)' },
 
@@ -50,16 +51,16 @@ const jobs = [
   { key: 'plater-audit-cover', src: SLIDES + 'slide-01.png', source: 'Behance audit slide 1, cover' },
 
   // Hero artifact-stack fragments (tight crops of the real work)
-  { key: 'frag-kds', src: LIVE + 'd-hero-2.png', crop: [1600, 168, 800, 650], source: 'plater.bg live capture, kitchen board in hero' },
-  { key: 'frag-bill', src: LIVE + 'd-04-s4-0.png', crop: [1858, 728, 612, 752], source: 'plater.bg live capture, waiter bill request' },
+  { key: 'frag-kds', src: LIVE_EN + 'd-hero-2.png', crop: [1600, 168, 800, 650], source: 'plater.bg/en live capture, kitchen board in hero' },
+  { key: 'frag-bill', src: LIVE_EN + 'd-04-s4-0.png', crop: [1858, 728, 612, 752], source: 'plater.bg/en live capture, waiter bill request' },
   { key: 'frag-audit', src: SLIDES + 'slide-05.png', crop: [240, 280, 2160, 860], source: 'Behance audit slide 5, problems found' },
   { key: 'frag-vault', src: WORK + 'Vault/Figma Pages/Homepage.png', crop: [0, 0, 786, 1080], source: 'D:/Work/Vault/Figma Pages/Homepage.png (top)' },
   { key: 'frag-valora', src: WORK + 'Valora/Wallpapers/Desktop/Valora-Logo-Desktop-Black-01.png', crop: [2700, 900, 2600, 2600], source: 'D:/Work/Valora/Wallpapers/Desktop/Valora-Logo-Desktop-Black-01.png (crop)' },
 
   // "The Pass" redesign: order-scene screen and working drawings beside finished screens
-  { key: 'scene-guest', src: LIVE + 'd-03-features-0.png', crop: [400, 600, 1000, 1320], source: 'plater.bg live capture, guest ordering phones' },
-  { key: 'scene-kds', src: LIVE + 'd-hero-2.png', crop: [1606, 334, 776, 442], source: 'plater.bg live capture, kitchen board panel only' },
-  { key: 'scene-owner', src: LIVE + 'd-03-features-1.png', crop: [352, 948, 2176, 972], source: 'plater.bg live capture, owner admin panel: delivery zones' },
+  { key: 'scene-guest', src: LIVE_EN + 'd-03-features-0.png', crop: [400, 600, 1000, 1320], source: 'plater.bg/en live capture, guest ordering phones' },
+  { key: 'scene-kds', src: LIVE_EN + 'd-hero-2.png', crop: [1606, 334, 776, 442], source: 'plater.bg/en live capture, kitchen board panel only' },
+  { key: 'scene-owner', src: LIVE_EN + 'd-03-features-1.png', crop: [352, 948, 2176, 972], source: 'plater.bg/en live capture, owner admin panel: delivery zones' },
   { key: 'vault-flow', src: WORK + 'Vault/Pages/User Flow.png', source: 'D:/Work/Vault/Pages/User Flow.png' },
   { key: 'aura-ia', src: WORK + 'Aura/Presentation/Information Architecture.png', source: 'D:/Work/Aura/Presentation/Information Architecture.png' },
 

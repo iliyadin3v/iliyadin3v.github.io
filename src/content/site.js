@@ -43,7 +43,7 @@ export const artifacts = [
   {
     id: 'bill',
     image: 'frag-bill',
-    alt: "Plater waiter app on a phone showing a bill request for table 4: 51.80 euro, the ordered items, and a green 'Paid' button.",
+    alt: "Plater waiter app on a phone showing a bill request for table 4: 51.80 euro, the ordered items, and a green 'Mark Paid' button.",
     title: 'Plater, waiter phone',
     note: 'A bill request arrives with the whole order and one action: paid.',
     href: '/work/plater/#flows',

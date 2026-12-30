@@ -1,8 +1,8 @@
 // Plater case study. Sources:
 //  - Iliya's UX audit, published on Behance 2026-06-26 (findings, fixes, before/proposal screens, takeaways)
-//  - the live plater.bg site, captured 2026-11-17 (shipped screens and copy)
+//  - the live plater.bg site: copy read 2026-11-17, English screens captured 2026-12-30 from plater.bg/en
 //  - Iliya's CV, confirmed citable on 2026-11-17 (product facts)
-// Bulgarian copy is quoted as `bg` with an English translation.
+// Bulgarian copy is quoted as `bg` with the wording of Plater's own English site.
 // `placeholder: true` marks content Iliya still has to supply; it is kept here but not shown on the
 // site (hidden at his request, 2026-12-08). Remove the flag once the real text is in.
 
@@ -13,8 +13,8 @@ export const plater = {
   lede: 'A UX audit of the plater.bg website, and the redesign that shipped from it. How a restaurant platform learned to explain itself to owners who have never bought software.',
   hero: {
     image: 'plater-live-hero',
-    alt: 'The live plater.bg homepage. Headline: "Restaurant management system". Beside it, a kitchen board and two phones show one order moving from the table (1) to the kitchen (2) to the waiter (3).',
-    caption: 'Shipped: plater.bg, captured November 2026.',
+    alt: 'The live plater.bg homepage. Headline: "Restaurant management software". Beside it, a kitchen board and two phones show one order moving from the table (1) to the kitchen (2) to the waiter (3).',
+    caption: 'Shipped: the English version of plater.bg, captured December 2026.',
     viewTransition: 'plater-shot',
   },
   meta: [
@@ -148,7 +148,7 @@ export const plater = {
           frames: [
             { image: 'plater-before-hero', alt: 'Old plater.app hero: "Digitize your restaurant." with a food photo, a sample order card and a row of four stats: 15 minutes, Free, 12 languages, None.' },
             { image: 'plater-proposal-hero', alt: 'Proposed hero: "Digitize your restaurant in 15 minutes." with one Start free button and a See demo link.' },
-            { image: 'plater-live-hero', alt: 'Shipped hero: "Restaurant management system", one Start free button, and an order shown moving from table to kitchen to waiter.' },
+            { image: 'plater-live-hero', alt: 'Shipped hero: "Restaurant management software", one filled Start for free button, and an order shown moving from table to kitchen to waiter.' },
           ],
           note: 'The proposal cut the hero to one claim and one action, with “See demo” opening a preview. The shipped hero goes further: it names the category instead of promising a time, and the demo is no longer behind a click. One order moves through three numbered stages, table, kitchen, waiter, right next to the headline.',
         },
@@ -159,7 +159,7 @@ export const plater = {
           frames: [
             { image: 'plater-before-pricing', alt: 'Old pricing: four dense columns titled Free, Basic, Pro and Bespoke, each with a long bullet list.' },
             { image: 'plater-proposal-pricing', alt: 'Proposed pricing: one comparison table for Free, Basic and Pro, a dark banner for bespoke builds, and three "Which plan is for you?" cards.' },
-            { image: 'plater-live-scenarios', alt: 'Shipped pricing: the end of the comparison table, a dark "Looking for something custom?" banner, and three cards matching plans to venue types.' },
+            { image: 'plater-live-scenarios', alt: 'Shipped pricing: the end of the comparison table, a dark "Need something custom?" banner, and three cards matching plans to venue types.' },
           ],
           note: 'The structure shipped as proposed: one table for three self-serve plans, a separate custom path and scenario cards. On the live site each plan is named by the job it does (digital menu, orders and kitchen, bar and automation). The scenario cards say: a small café or takeaway starts with Free or Basic, a busy restaurant with tables picks Pro, and a larger venue talks to the team.',
         },
@@ -170,9 +170,9 @@ export const plater = {
           frames: [
             { image: 'plater-before-journey', alt: 'Old features section: "Everything your restaurant stops doing by hand." followed by dense feature blocks.' },
             { image: 'plater-proposal-journey', alt: 'Proposed section: "From paper menu to a fully digital dining room, in three steps." Step one: build a digital menu that looks like you.' },
-            { image: 'plater-live-what', alt: 'Shipped "What is Plater" section: four accordion rows (the menu, orders, kitchen and bar, one system) next to a photo of a dining room.' },
+            { image: 'plater-live-what', alt: 'Shipped "What Plater is" section: four accordion rows (the menu, orders, kitchen and bar, one system) next to a photo of a dining room.' },
           ],
-          note: 'The three-step story shipped in two parts: “What is Plater” groups the product into four things an owner recognises (the menu, orders, kitchen and bar, one system), and a separate three-step “How to start” covers signing up, adding the menu and taking orders.',
+          note: 'The three-step story shipped in two parts: “What Plater is” groups the product into four things an owner recognises (the menu, orders, kitchen and bar, one system), and a three-step strip below it covers signing up, adding the menu and taking orders.',
         },
         {
           id: 'faq',
@@ -181,10 +181,10 @@ export const plater = {
           frames: [
             { image: 'plater-before-faq', alt: 'Old FAQ: "Questions we get, honestly." with the first answer written as a full paragraph.' },
             { image: 'plater-proposal-faq', alt: 'Proposed FAQ: the same questions, each answer opening with a bold one-line summary.' },
-            { image: 'plater-live-faq', alt: 'Shipped FAQ: "What restaurant owners ask", with question rows and a call to start on the free plan.' },
+            { image: 'plater-live-faq', alt: 'Shipped FAQ: "What restaurant owners ask us", with question rows and a call to start on the free plan.' },
           ],
           note: 'Shipped as proposed: every answer opens with one bold sentence, written the way owners talk.',
-          quote: { bg: 'Не, щом ползвате Facebook, ще се справите.', en: '“Do I need technical knowledge?” No. If you use Facebook, you’ll manage.' },
+          quote: { bg: 'Не, щом ползвате Facebook, ще се справите.', en: '“Do I need technical skills?” No, if you can post on Facebook, you’ll be fine.' },
         },
         {
           id: 'contact',
@@ -193,9 +193,9 @@ export const plater = {
           frames: [
             { image: 'plater-before-contact', alt: 'Old contact block: "Talk to a human. No funnels." with phone, email and a generic form.' },
             { image: 'plater-proposal-contact', alt: 'Proposed contact: two tabs, Getting started and Custom build, with intake dropdowns for venue type, number of locations and delivery.' },
-            { image: 'plater-live-contact', alt: 'Shipped contact: "Write to us" with a short form (name, email, optional venue name, message) and a reply within one working day.' },
+            { image: 'plater-live-contact', alt: 'Shipped contact: "Write to us" with a short form (name, email, optional venue name, message) and a reply within one business day.' },
           ],
-          note: 'Shipped simpler than proposed. The custom path moved up into pricing (“Looking for something custom? Write to us”), so the contact form stayed short: name, email, an optional venue name and a message, with a promise to reply within one working day.',
+          note: 'Shipped simpler than proposed. The custom path moved up into pricing (“Need something custom? Write to us”), so the contact form stayed short: name, email, an optional venue name and a message, with a promise to reply within one business day.',
         },
       ],
     },
@@ -211,10 +211,10 @@ export const plater = {
       hotspots: [
         {
           n: 1,
-          x: 39.5,
-          y: 31,
+          x: 41.5,
+          y: 33.5,
           title: 'Name the category before making promises',
-          body: 'The headline says what Plater is: a restaurant management system. The old hero and the proposal led with speed (“in 15 minutes”). An owner who has never bought software needs to recognise the thing first.',
+          body: 'The headline says what Plater is: restaurant management software. The old hero and the proposal led with speed (“in 15 minutes”). An owner who has never bought software needs to recognise the thing first.',
           finding: '01',
         },
         {
@@ -227,16 +227,16 @@ export const plater = {
         },
         {
           n: 3,
-          x: 41.5,
-          y: 70,
+          x: 39,
+          y: 69.5,
           title: 'One filled button',
-          body: '“Start free” is the only filled action. “What is Plater” is an outline button that scrolls down the page, so the two never compete.',
+          body: '“Start for free” is the only filled action. “What Plater is” is an outline button that scrolls down the page, so the two never compete.',
           finding: '01',
         },
         {
           n: 4,
-          x: 10.5,
-          y: 77,
+          x: 7.5,
+          y: 77.7,
           title: 'Answer objections where the decision happens',
           body: 'Three checks under the buttons: no commission, a free plan, works in the browser without an app. They are the same worries the FAQ answers, met before the click.',
           finding: '05',
@@ -277,7 +277,7 @@ export const plater = {
         { n: '01', area: 'Hero', status: 'Shipped, changed', kind: 'changed', detail: 'One action and a category headline. An order moving through the product replaced the demo link.' },
         { n: '02', area: 'Pricing', status: 'Shipped', kind: 'shipped', detail: 'One table, a recommended plan, a custom path and scenario cards.' },
         { n: '03', area: 'Changelog', status: 'Removed', kind: 'removed', detail: 'No longer on the homepage.' },
-        { n: '04', area: 'Story', status: 'Shipped, changed', kind: 'changed', detail: '“What is Plater” plus a three-step “How to start”.' },
+        { n: '04', area: 'Story', status: 'Shipped, changed', kind: 'changed', detail: '“What Plater is” plus three steps to get started.' },
         { n: '05', area: 'FAQ', status: 'Shipped', kind: 'shipped', detail: 'Bold one-line answers in the owner’s words.' },
         { n: '06', area: 'Contact paths', status: 'Shipped, changed', kind: 'changed', detail: 'Custom path in pricing, and a short contact form.' },
       ],

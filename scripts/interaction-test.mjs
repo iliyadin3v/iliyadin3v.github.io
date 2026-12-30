@@ -132,9 +132,9 @@ if (part('home')) {
   await page.waitForTimeout(200);
   ok('copy button copies and says so', (await page.textContent('.copy-btn')).includes('Copied'));
 
-  // Selected work: the Bulgarian shot is captioned in English, the feature says what its case holds,
+  // Selected work: the shot says it is the English version of the site, the feature says what its case holds,
   // and More work runs newest first with every row a link
-  ok('the Plater shot is captioned in English', (await page.textContent('.wk-shot--main figcaption')).includes('Restaurant management system'));
+  ok('the Plater shot says it is the English site', (await page.textContent('.wk-shot--main figcaption')).includes('English version of plater.bg'));
   ok('the Plater feature says what is in its case study', (await page.locator('.wk-feature .wk-inside').count()) === 1);
   const years = await page.evaluate(() => [...document.querySelectorAll('#more .more__year')].map((e) => parseInt(e.textContent.replace(/\D/g, ''), 10)));
   ok('More work runs newest first', years.every((y, i) => i === 0 || y <= years[i - 1]), years.join(' '));

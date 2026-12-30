@@ -25,9 +25,8 @@ export const selected = [
       alt: 'The old plater.app hero from the UX audit: "Digitize your restaurant." with a food photo, a sample order card and four stats competing for attention.',
     },
     image: 'plater-live-hero',
-    // The shipped site is Bulgarian; the caption gives the headline the decision below refers to.
-    imageLabel: 'Shipped: plater.bg, in Bulgarian. The headline reads “Restaurant management system”.',
-    alt: 'The live plater.bg homepage: the Bulgarian headline "Restaurant management system" next to a kitchen board and two phones showing an order moving from table to kitchen to waiter.',
+    imageLabel: 'Shipped: the English version of plater.bg.',
+    alt: 'The live plater.bg homepage: the headline "Restaurant management software" next to a kitchen board and two phones showing an order moving from table to kitchen to waiter.',
     viewTransition: 'plater-shot',
     inside: 'Six audit findings, five parts of the page shown before, as proposed and as shipped, and an interactive demo of the order flow.',
     link: { href: '/work/plater/', label: 'Read the case study: audit and redesign' },

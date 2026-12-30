@@ -26,7 +26,7 @@ A product designer who is Design Lead & Marketing Specialist at Valora, the only
 
 - Visitors compare several portfolios in one sitting; the first viewport and the first case study carry the decision.
 - The site links out to Behance (iliyadinev), LinkedIn (iliya-dinev-5b0940194), GitHub (iliyadin3v), and the live product (plater.bg marketing site, plater.app business portal).
-- Content is in English. Plater's own product and marketing copy is Bulgarian; quote it with translation when shown.
+- Content is in English. Plater's own product and marketing copy is Bulgarian; quote it with translation when shown. Screens of the shipped site come from its English version (plater.bg/en).
 
 ## Capabilities and Constraints
 
