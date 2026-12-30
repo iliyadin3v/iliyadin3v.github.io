@@ -1,7 +1,8 @@
 // Amazon customer support case study. Source: Iliya's own slides on Behance (published 2025-07-08).
 // Iliya confirmed on 2026-12-30 that both test rounds were run. The slides also claim "+12% support tickets
 // per page views": left out, since only Amazon could measure it. The same 12 people took part in both
-// rounds (confirmed by Iliya on 2026-12-30). Changes not visible on the screens are marked as proposals.
+// rounds and each did several tasks (confirmed by Iliya on 2026-12-30), so success is a share of tasks,
+// not of people. Changes not visible on the screens are marked as proposals.
 
 export const amazon = {
   slug: 'amazon',
@@ -37,7 +38,7 @@ export const amazon = {
         items: [
           'The support link was in a menu, mixed in with shopping categories.',
           'Reviews kept repeating that support was hard to find.',
-          '70% of the people looking for support struggled on their first try.',
+          'In testing, 70% of first attempts to find support were a struggle.',
         ],
       },
       constraints: {
@@ -55,7 +56,7 @@ export const amazon = {
       nav: 'Research',
       type: 'pairs',
       heading: 'Where people looked first',
-      intro: 'I tested the current site with 12 people. 75% looked in the top navigation or the footer first, and only 8% scrolled far enough to find support. Three familiar principles explain why, and what to do about it.',
+      intro: 'I tested the current site with 12 people, who each did several tasks. 75% looked in the top navigation or the footer first, and only 8% scrolled far enough to find support. Three familiar principles explain why, and what to do about it.',
       caption: 'Three design principles, what each one explains and what it led to',
       columns: ['Principle', 'What it explains', 'What I did'],
       rows: [
@@ -95,11 +96,11 @@ export const amazon = {
       nav: 'Results',
       type: 'pairs',
       heading: 'Found in 13 seconds instead of 45',
-      intro: 'The same 12 people then tried a high-fidelity Figma prototype of the redesign. I compared it with the current site, measuring whether people found support, how long it took and how frustrating it was. They also rated the redesign 4.6 out of 5 for satisfaction.',
+      intro: 'The same 12 people then did several tasks on a high-fidelity Figma prototype of the redesign. I compared it with the current site, measuring how many tasks ended with support found, how long it took and how frustrating it was. They also rated the redesign 4.6 out of 5 for satisfaction.',
       caption: 'Test results for the current site and the redesigned prototype',
       columns: ['Measure', 'Current site', 'Redesign'],
       rows: [
-        { problem: 'People who found support', answer: '56%', where: '92%' },
+        { problem: 'Tasks where support was found', answer: '56%', where: '92%' },
         { problem: 'Average time to find it', answer: '45 seconds', where: '13 seconds' },
         { problem: 'Frustration, from 1 to 5', answer: '4.1', where: '2.3' },
       ],
