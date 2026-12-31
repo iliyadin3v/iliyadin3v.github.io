@@ -74,7 +74,7 @@ export const amazon = {
       heading: 'One icon, in the same place everywhere',
       intro: 'The change is small on purpose. Amazon’s header stays as people know it, with one addition. I also proposed support links on order, checkout and product pages, and a Support button in the app’s bottom bar.',
       items: [
-        { image: 'amazon-header', enlarge: 0.74, alt: 'The Amazon home page on desktop. A headset icon sits between the search bar and the language menu.', title: 'On desktop', body: 'A headset beside the search bar, on every page. It’s the same symbol call centres use, so it needs no explaining.' },
+        { image: 'amazon-header', enlarge: 0.74, alt: 'The Amazon home page on desktop. A headset icon sits between the search bar and the language menu.', title: 'On desktop', body: 'A headset beside the search bar, on every page. The symbol is familiar from call centres.' },
         { image: 'amazon-phone', alt: 'The Amazon home page on a phone. The headset icon sits in the top bar beside the account name and the cart.', title: 'On a phone', body: 'The same headset, in the top bar beside the account and the cart. No menu to open first.' },
         { image: 'amazon-topics', enlarge: 0, alt: 'Nine help topics as cards, among them a delivery, order or return; payment, charges or gift cards; and something else.', title: 'Where it leads', body: 'Straight to the customer service page: nine topics to choose from, then a search through the help library.' },
       ],
@@ -97,7 +97,7 @@ export const amazon = {
       nav: 'Results',
       type: 'pairs',
       heading: 'Found in 13 seconds instead of 45',
-      intro: 'The same 12 people then did several tasks on a high-fidelity Figma prototype of the redesign. I compared it with the current site, measuring how many tasks ended with support found, how long it took and how frustrating it was. They also rated the redesign 4.6 out of 5 for satisfaction.',
+      intro: 'The same 12 people then did several tasks on a high-fidelity Figma prototype of the redesign. They also rated the redesign 4.6 out of 5 for satisfaction.',
       caption: 'Test results for the current site and the redesigned prototype',
       columns: ['Measure', 'Current site', 'Redesign'],
       rows: [
@@ -118,7 +118,7 @@ export const amazon = {
         'The order, checkout and app links are proposals. I didn’t draw them on these screens.',
       ],
       lessons: [
-        { title: 'Look where people look', body: 'Watching where 12 people searched first decided where the icon went. I didn’t have to guess.' },
+        { title: 'Look where people look', body: 'Watching where 12 people searched first decided where the icon went.' },
         { title: 'Place it before you redesign it', body: 'A better help page is no use to someone who can’t find it, so the way in came first.' },
         { title: 'Design for a bad moment', body: 'Someone who needs support is already annoyed. Every extra click costs more than it would while shopping.' },
       ],

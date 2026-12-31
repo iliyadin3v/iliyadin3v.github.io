@@ -10,7 +10,7 @@ export const plater = {
   slug: 'plater',
   name: 'Plater',
   title: 'Plater',
-  lede: 'A UX audit of the plater.bg website, and the redesign that shipped from it. How a restaurant platform learned to explain itself to owners who have never bought software.',
+  lede: 'A UX audit of the plater.bg website, and the redesign that shipped from it. The goal was a site that owners can follow even if they’ve never bought software.',
   hero: {
     image: 'plater-live-hero', enlarge: 0.3,
     alt: 'The live plater.bg homepage. Headline: "Restaurant management software". Beside it, a kitchen board and two phones show one order moving from the table (1) to the kitchen (2) to the waiter (3).',
@@ -48,7 +48,7 @@ export const plater = {
       type: 'problem',
       heading: 'A good product, explained badly',
       body: [
-        'By 2026 the product could do a lot, and the website said all of it at once. The audit’s summary: Plater had a strong, product-focused landing page that overwhelmed new visitors with dense copy, mixed messaging and under-prioritised primary actions.',
+        'By 2026 the product could do a lot, and the website said all of it at once. The audit found a strong page about the product, but dense copy, mixed messages and buttons that didn’t stand out overwhelmed new visitors.',
       ],
       users: {
         heading: 'Who has to understand it',
@@ -263,7 +263,7 @@ export const plater = {
           image: 'plater-live-pricing', enlarge: 0.3,
           alt: 'The shipped pricing table: Free at 0 euro, Basic at 19.99 euro marked recommended, and Pro at 39.99 euro, with ticks for menu, online orders, delivery, table ordering and kitchen and bar screens.',
           title: 'Plans compared by what changes',
-          body: 'Nine rows, not four columns of bullets. Each plan is named by its job, and the recommended plan is the only filled button.',
+          body: 'One table with nine rows replaced four columns of bullets. Each plan is named by its job, and the recommended plan is the only filled button.',
         },
       ],
     },
@@ -296,14 +296,14 @@ export const plater = {
       heading: 'Limits and what I took from it',
       limits: [
         'This was an expert review, not a usability study of the website. The product research (eight sessions in restaurants) was about the app, not this page.',
-        'The shipped site differs from the proposal in several places. The case shows both rather than presenting the proposal as the final design.',
+        'The shipped site differs from the proposal in several places.',
       ],
       lessons: [
         { title: 'Lead with one job', body: 'Owners should understand straight away that Plater takes them from a paper menu to digital orders with little setup.' },
-        { title: 'Tell a workflow story, not a feature list', body: 'Menu, orders, kitchen and bar are easier to remember than a dozen features.' },
-        { title: 'Design pricing for decisions, not completeness', body: 'Help people pick by the size and type of their venue.' },
+        { title: 'Explain the product as a workflow', body: 'Menu, orders, kitchen and bar are easier to remember than a dozen features.' },
+        { title: 'Help owners choose a plan', body: 'Match plans to the size and type of venue.' },
         { title: 'Put transparency where it helps', body: 'Release notes and policies build trust when they support the main path instead of competing with it.' },
-        { title: 'Give self-serve and custom setups their own paths', body: '“Start yourself” and “talk to us” are different needs and deserve different paths.' },
+        { title: 'Give self-serve and custom setups their own paths', body: 'One contact block used to serve a small café and a group of restaurants the same way.' },
       ],
       next: {
         placeholder: true,

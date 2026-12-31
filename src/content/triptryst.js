@@ -30,7 +30,7 @@ export const triptryst = {
       heading: 'One website for the whole trip',
       body: [
         'Planning a trip usually means several websites: one for the flight, another for the hotel, a third to compare prices. TripTryst puts those steps in one place.',
-        'The home page starts with the only thing a traveller has to decide first: where from, where to, when and how many people. Ideas for places to go come further down.',
+        'The home page starts with what a traveller has to decide first: where from, where to, when and how many people. Ideas for places to go come further down.',
       ],
       media: [{ image: 'trip-home', start: 0.32, alt: 'The TripTryst home page: the headline “Book Smarter, Travel Further” over a pale world map, and one search bar with From where, Where to, Depart and return, and 1 adult.', caption: 'The home page: one headline, one search bar.' }],
     },
@@ -145,13 +145,13 @@ export const triptryst = {
       type: 'learning',
       heading: 'Limits and what I took from it',
       limits: [
-        'There’s no research or testing on record for this project, so this page makes no claims about how people used it.',
+        'I reviewed competitors, but there’s no user research or testing on record for this project.',
         'Prices, dates, airlines and names on the screens are placeholders.',
         'The airport list shows only codes. I’d add city names, because few people know that NRT is Tokyo.',
       ],
       lessons: [
-        { title: 'Context makes a price', body: 'A number on its own says little. The history and nearby dates help people decide.' },
-        { title: 'Repeat what works', body: 'Flights and hotels share a layout, so the second booking is easier than the first.' },
+        { title: 'Give the price some context', body: 'Price history and nearby dates help people decide.' },
+        { title: 'Repeat what works', body: 'Flights and hotels share a layout, so there’s less to learn the second time.' },
         { title: 'Sell the next step later', body: 'Hotels appear after the flight is paid for, when they help instead of getting in the way.' },
       ],
       next: {

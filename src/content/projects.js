@@ -156,7 +156,7 @@ export const platerProcess = {
   start: 'June 2024',
   end: 'Live at pilot venues',
   story:
-    'Plater rarely follows the plan above. With a team of three and a release every two weeks, steps get swapped, squeezed or done twice, and that’s fine. The one thing I never skip is putting something in front of the people who will use it. I understand a problem best when I can watch someone try it.',
+    'Plater rarely follows the plan above. With a team of three and a release every two weeks, steps get swapped, squeezed or done twice, and that’s fine. The step I protect most is putting the app in front of the people who will use it. I understand a problem best when I watch someone run into it.',
   stance: {
     text: 'If you need the whole product designed, built with the developers and checked where people use it,',
     link: 'let’s talk.',

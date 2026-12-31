@@ -32,7 +32,7 @@ export const aura = {
       heading: 'One place for body and mind',
       body: [
         'Aura brings physical, mental and emotional wellbeing into one app: mood check-ins, sleep, steps and calories, logging meals and workouts, programs, and tips that follow your goals.',
-        'When I compared trackers such as Fitbit and Google Fit, they centred on physical fitness, with mental and emotional wellbeing underplayed or kept apart. Aura starts from how you feel and lets the numbers follow.',
+        'When I compared trackers such as Fitbit and Google Fit, they centred on physical fitness, with mental and emotional wellbeing underplayed or kept apart. Aura asks how you feel first, then shows the numbers.',
       ],
       media: [
         { image: 'aura-pair', start: 0.094, alt: 'Two Aura screens: My Mood, a list of daily moods each with its heart rate; and the logging hub, with tiles to scan a meal, log a workout, a mood or sleep.', caption: 'The mood log, with heart rate beside each day, and the logging hub.' },
@@ -63,7 +63,7 @@ export const aura = {
         heading: 'What Aura had to do',
         items: [
           'Stay simple enough for a beginner: one number per tracker, not a dashboard.',
-          'Treat mood and sleep as first-class, beside steps and calories.',
+          'Give mood and sleep the same weight as steps and calories.',
           'Remind gently, at the right moments, instead of all day.',
           'Read clearly for people of any age and any comfort with technology.',
         ],
@@ -93,7 +93,7 @@ export const aura = {
       heading: 'First run',
       intro: 'After the welcome screen, three illustrated cards and a short sign-up: personal details, a password, and the body measurements the trackers need.',
       items: [
-        { image: 'aura-s-goal', alt: 'Onboarding card “Track Your Goal” with an illustration of a woman looking at an X-ray.', title: 'Goals', body: 'The first of three cards on goals, activity and food. Help with goals is offered, not demanded up front.' },
+        { image: 'aura-s-goal', alt: 'Onboarding card “Track Your Goal” with an illustration of a woman looking at an X-ray.', title: 'Goals', body: 'The first of three cards on goals, activity and food.' },
         { image: 'aura-s-details', alt: 'Personal details: first name, last name and email, with a Confirm button.', title: 'Details', body: 'Name and email on one screen, nothing else yet.' },
         { image: 'aura-s-password', alt: 'Password setup with a four-segment strength meter at three of four, the A–Z and 0–9 rules met, and Confirm enabled.', title: 'Password', body: 'A strength meter and two rules, A–Z and 0–9, that grey out once met. Confirm waits until then.' },
         { image: 'aura-s-profile', alt: 'Complete your profile: choose gender, date of birth, weight in kilograms and height in centimetres.', title: 'Profile', body: 'Gender, date of birth, weight and height, with the unit beside each field.' },
@@ -112,7 +112,7 @@ export const aura = {
       caption: 'Aura home screen. Pins mark the four decisions in the list.',
       hotspots: [
         { n: 1, x: 66, y: 18.4, title: 'One question before any numbers', body: 'Home opens by asking “How are you feeling today?” with five faces to tap. Mental wellbeing was the gap I set out to close, so mood comes first, and it takes one tap.' },
-        { n: 2, x: 88, y: 48.5, title: 'One number per tile', body: 'Steps and weather sit side by side, each with one figure. Steps also shows progress to a goal (“50% of your goal”), not a log of raw data.' },
+        { n: 2, x: 88, y: 48.5, title: 'One number per tile', body: 'Steps and weather sit side by side, each with one figure. Steps also shows progress to a goal (“50% of your goal”).' },
         { n: 3, x: 33, y: 71, title: 'The week at a glance', body: 'Calories show today’s figure and a strip of seven bars with today picked out, so the pattern is visible without opening a chart.' },
         { n: 4, x: 50, y: 89.6, title: 'Logging in the middle of the tab bar', body: 'Meals, barcodes, workouts and mood are all logged from the centre tab, the easiest one to reach with a thumb.' },
       ],
@@ -123,7 +123,7 @@ export const aura = {
       nav: 'Check-ins',
       type: 'screens',
       heading: 'Check-ins instead of forms',
-      intro: 'Mood and sleep are logged by answering one question, not by filling in a form: a dial for mood, five plain answers for sleep, and a week that shows the pattern in colour.',
+      intro: 'Mood and sleep are each logged by answering one question, with a dial for mood and five plain answers for sleep. The week then shows the pattern in colour.',
       items: [
         { image: 'aura-s-dial', alt: '“How would you describe your mood?” with a neutral face and a colour dial from sad to happy, the needle at neutral. “I Feel Neutral.”', title: 'Mood', body: 'A dial from sad to happy, with the answer written out: “I feel neutral.”' },
         { image: 'aura-s-sleeprate', alt: '“How would you rate your sleep quality?” with five answers: Excellent 7–9 hours, Good 6–7, Fair 5, Poor 3–4, Worst under 3, each with a face.', title: 'Sleep check-in', body: 'Five answers from Excellent to Worst, each with the hours it means.' },
@@ -172,14 +172,14 @@ export const aura = {
       type: 'learning',
       heading: 'Limits and what I took from it',
       limits: [
-        'Aura is a concept. No research or test results are documented for it, so this page makes no claims about how people used it.',
+        'Aura is a concept. There’s no user research or testing on record for it.',
         'Wearable syncing and personalised insights are part of the concept, not built features. Every number on the screens is a placeholder.',
         'The centre tab is labelled “Log in”, which reads like signing in. I would rename it “Log”.',
       ],
       lessons: [
-        { title: 'Ask before you measure', body: 'Opening with one question about how someone feels makes the rest of the screen about them, not about the data.' },
+        { title: 'Ask before you measure', body: 'Opening with one question about how someone feels makes the rest of the screen about them.' },
         { title: 'One number per tile', body: 'Each tracker shows one figure and progress to a goal. The detail lives one tap deeper.' },
-        { title: 'Questions beat forms', body: 'A dial or five plain answers is faster to log than fields, and easier to keep doing every day.' },
+        { title: 'Questions beat forms', body: 'A dial or five plain answers should be quicker to log than a form. I haven’t tested that yet.' },
       ],
       next: {
         heading: 'What I would test next',

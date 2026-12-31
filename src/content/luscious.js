@@ -103,7 +103,7 @@ export const luscious = {
       type: 'learning',
       heading: 'Limits and what I took from it',
       limits: [
-        'There’s no research or testing on record for this project, so this page makes no claims about how people used it.',
+        'There’s no user research or testing on record for this project.',
         'Recipes, comments and counts on the screens are placeholders.',
         'White text straight on food photos is hard to read on the lighter ones. I’d put a dark layer behind it today.',
       ],

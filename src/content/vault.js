@@ -14,7 +14,7 @@ export const vault = {
   hero: {
     image: 'vault-hero',
     alt: 'Vault on a phone lying on concrete in raking light: spent $142.57 since 1 July, a spend tracker split into transfers and financial services, and tiles for Round Ups and Weekly Depositer.',
-    caption: 'Track spending, the screen the saving rules hang off (mockup).',
+    caption: 'The Track spending screen, which leads to the saving rules (mockup).',
     viewTransition: 'vault-shot',
   },
   meta: [
@@ -97,14 +97,14 @@ export const vault = {
       heading: 'Crypto without watching the chart',
       body: [
         'The market lists coins with price and daily change, filtered by all, watchlists and trending. A coin opens on its chart with Buy and Sell at the bottom, and stats, positions and open orders one tab away.',
-        'For someone nervous about volatility, the most useful action is often not a trade but an alert. “Let me know when the price is” takes a target from a ruler or the keypad, and the confirmation says plainly what happens next.',
+        'For someone nervous about volatility, an alert is often more useful than a trade. “Let me know when the price is” takes a target from a ruler or the keypad, and the confirmation says plainly what happens next.',
       ],
       image: 'vault-crypto',
       alt: 'Four crypto screens: the market list with Bitcoin, Ethereum and other coins; the Ethereum detail with a weekly chart and Buy and Sell; Create ETH price alert with a $3,500 target and a keypad; and Price alert created.',
       figCaption: 'Market, coin, price alert, confirmation. Prices are placeholders.',
       callout: {
         heading: 'Testing the send flow',
-        body: 'I tested the core flows with five people new to crypto. Three of them completed a send on the first try, so I redesigned the confirmation step until all five did. Friction stays in front of the actions you cannot undo, and nowhere else.',
+        body: 'I tested the core flows with five people new to crypto. Three of them completed a send on the first try, so I redesigned the confirmation step until all five did.',
       },
     },
 
@@ -162,7 +162,7 @@ export const vault = {
       ],
       lessons: [
         { title: 'Borrow trust from banking', body: 'People already know how a banking app behaves. Putting crypto inside that asks less of them than a trading app would.' },
-        { title: 'Put friction where it protects', body: 'A confirmation step earns its cost before something irreversible. Anywhere else it is only a delay.' },
+        { title: 'Put friction where it protects', body: 'Ask people to confirm before something irreversible. Elsewhere, an extra step only slows them down.' },
         { title: 'Automation has to explain itself', body: 'Rules that move money need one place to set them and a message every time they act.' },
       ],
       next: {
