@@ -1,6 +1,7 @@
 import { Picture, ratio } from './Picture.jsx';
 import { Icon } from './Icon.jsx';
 import { HowIWork } from './HowIWork.jsx';
+import { MoreWork } from './MoreWork.jsx';
 import { useSite } from '../i18n/index.jsx';
 import './Work.css';
 
@@ -140,41 +141,7 @@ export function Work({ projects, archive, process }) {
           ))}
         </div>
 
-        <section className="more" id="more" aria-labelledby="more-h">
-          <h3 className="more__title t-h3" id="more-h">
-            {t.moreWork}
-          </h3>
-          <div className="more__list">
-            <p className="more__row more__row--head label" aria-hidden="true">
-              <span>{t.moreHead[0]}</span>
-              <span>{t.moreHead[1]}</span>
-              <span>{t.moreHead[2]}</span>
-              <span />
-            </p>
-            <ul>
-              {archive.map((it) => (
-                <li key={it.name}>
-                  <a className="more__row" href={it.href}>
-                    <span className="more__pic">
-                      <Picture name={it.image} alt="" sizes="120px" />
-                    </span>
-                    <span className="more__name">{it.name}</span>
-                    <span className="more__type">
-                      {it.type}, {it.status.toLowerCase()}
-                    </span>
-                    <span className="more__year t-mono">
-                      <span className="visually-hidden">{t.published}</span>
-                      {it.year}
-                    </span>
-                    <span className="more__go">
-                      <Icon name="arrow-right" />
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <MoreWork archive={archive} />
       </div>
     </section>
   );

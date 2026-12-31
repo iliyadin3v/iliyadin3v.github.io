@@ -338,6 +338,11 @@ Every project page carries one scene about what the project is for, right under 
 - **Luscious, the kitchen ("Cook a dish"):** three ingredients go into the pan and the dish lands on the plate. Three recipes in turn.
 - **Depth:** in these scenes parts also throw their shadow on the part they stand on (`casts` on the scene). A press during a story only nudges the part; it never restarts or jams it.
 
+### More Work Rows
+Each row of the More work list opens with a small scene (`src/components/rowScenes.js`, `MoreWork.jsx`): one object per project, close up, on the shared stage. 168 to 248px wide at 8:5, on phones 38% of the screen at 5:4 with the name, type and year stacked beside it. Hairline frame, small corners; under a pointer or focus the frame turns to the accent with the row's text.
+- **Nike:** a sneaker hops and lands in the next of three colourways. **Amazon:** a parcel asks, the headset rings, the answer is a tick. **TripTryst:** the plane leaves over the island and comes round again as the hotel lights up. **Luscious:** the pan is tossed and everything lands one place further.
+- **Playing:** built and played once per visit, one row after another; then again whenever any part of the row is pointed at or reached with the keyboard. The row stays one link, so the scenes carry no controls. Reduced motion shows them finished and still. No photos or screenshots in this list, and no client marks on the objects.
+
 ### The Name, Built (signature)
 The opening's object, decorative (`aria-hidden`); a visually hidden h1 carries the name.
 - **Drawing:** one canvas (`src/components/nameScene.js`) draws the name from the font's own outlines (`src/content/name-outlines.json`, traced from Mona Sans 620 at -0.03em by `scripts/name-outlines.mjs`; run it again if the name or the font changes). Axonometric, no perspective: 56° tilt, -30° turn. Every position is in em of the word's font-size. Without scripts the same name shows as a still, real type with a text-shadow stack for walls.

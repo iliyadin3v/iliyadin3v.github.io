@@ -8,23 +8,10 @@
 //   nike       a shoe goes into its box and passes the four steps of the checkout
 //   amazon     a parcel's question goes to the headset, which opens the right help topic
 //   luscious   three ingredients go into the pan and the dish comes out on the plate
-import { coast, curve, disc, oval, rect, smooth } from './sceneKit.js';
+import { coast, curve, disc, lamp, oval, rect, shop, smooth } from './sceneKit.js';
 import { createStage } from './sceneStage.js';
 
 const RAD = Math.PI / 180;
-
-// Short names for the parts most scenes share
-const shop = ({ solid, C, T }) => ({
-  slab: (x, y, w, d, h, r, tone, more) => solid({ p: rect(x, y, w, d, r), h, tone, ...more }),
-  puck: (cx, cy, r, h, tone, more) => solid({ p: disc(cx, cy, r), h, tone, ...more }),
-  // an outline standing up: its front is at y, it reaches back by its depth
-  board: (y, deep, up3, tone, more) => solid({ up3, y, deep, h: Math.max(...up3.filter((_, i) => i % 2)), tone, ...more }),
-  screen: (x, y, w, d, marks, more) => solid({ p: rect(x, y, w, d, 0.12), h: 0.15, tone: T.screen, edge: C.hair, marks, ...more }),
-  line: (x, y, w, d = 0.07, alpha = 0.5) => ({ p: rect(x, y, w, d, d / 2), fill: C.ink, alpha }),
-  dark: (x, y, w, d = 0.08) => ({ p: rect(x, y, w, d, d / 2), fill: C.night, alpha: 0.8 }),
-});
-// A mark that is on by degrees: { on: 0 } drives its strength
-const lamp = (p, fill, o, k = 1) => ({ p, fill, get alpha() { return o.on * k; } });
 
 const SCENES = {
   plater(api) {

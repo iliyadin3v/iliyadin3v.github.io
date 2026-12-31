@@ -277,8 +277,50 @@ if (part('home')) {
   ok('the Plater feature says what is in its case study', (await page.locator('.wk-feature .wk-inside').count()) === 1);
   const years = await page.evaluate(() => [...document.querySelectorAll('#more .more__year')].map((e) => parseInt(e.textContent.replace(/\D/g, ''), 10)));
   ok('More work runs newest first', years.every((y, i) => i === 0 || y <= years[i - 1]), years.join(' '));
-  ok('every More work row has a picture and opens its own page', (await page.evaluate(() => [...document.querySelectorAll('#more li a.more__row')].map((a) => a.getAttribute('href') + a.querySelectorAll('.more__pic img').length).join(' '))) === '/work/nike/1 /work/amazon/1 /work/triptryst/1 /work/luscious/1');
+  ok('every More work row has a picture and opens its own page', (await page.evaluate(() => [...document.querySelectorAll('#more li a.more__row')].map((a) => a.getAttribute('href') + a.querySelectorAll('.more__pic canvas').length).join(' '))) === '/work/nike/1 /work/amazon/1 /work/triptryst/1 /work/luscious/1');
   ok('every More work row is a link', (await page.locator('#more li').count()) === (await page.locator('#more li a.more__row').count()));
+
+  // More work: each row's scene is built on first view, plays when any part of the row is pointed at or
+  // focused, and leaves something changed. With reduced motion it stands finished and stays as it is.
+  await Promise.all(
+    [false, true].map(async (still) => {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 }, reducedMotion: still ? 'reduce' : 'no-preference' });
+      const p = await ctx.newPage();
+      const errors = [];
+      p.on('pageerror', (e) => errors.push(e.message));
+      const shot = (k) => p.evaluate((n) => document.querySelector(`#more a[href$="/${n}/"] canvas`).toDataURL(), k);
+      const kinds = ['nike', 'amazon', 'triptryst', 'luscious'];
+      await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+      if (!still) await p.evaluate((ks) => ks.forEach((k) => sessionStorage.setItem(`scene-row-${k}`, '1')), kinds).then(() => p.reload({ waitUntil: 'networkidle' }));
+      await p.locator('#more').evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await p.waitForTimeout(700);
+      const moved = [];
+      for (const k of kinds) {
+        const before = await shot(k);
+        await p.hover(`#more a[href$="/${k}/"] .more__type`);
+        await p.waitForTimeout(450);
+        moved.push((await shot(k)) !== before);
+      }
+      if (still) ok('More work: with reduced motion the scenes stand finished and do not move', moved.every((m) => !m), moved.join(' '));
+      else {
+        ok('More work: pointing anywhere on a row plays its scene', moved.every(Boolean), moved.join(' '));
+        await p.mouse.move(5, 5);
+        await p.waitForTimeout(3200);
+        const [rest, later] = [await shot('nike'), (await p.waitForTimeout(300), await shot('nike'))];
+        ok('More work: a scene comes to rest after its story', rest === later);
+        await p.locator('#more a[href$="/nike/"]').focus();
+        await p.keyboard.press('Tab');
+        await p.keyboard.press('Shift+Tab');
+        await p.waitForTimeout(400);
+        ok('More work: the keyboard plays it too', (await shot('nike')) !== later);
+        await p.click('#more a[href$="/nike/"] .more__pic');
+        await p.waitForURL('**/work/nike/');
+        ok('More work: pressing the picture opens the project', p.url().endsWith('/work/nike/'));
+      }
+      ok(`More work scenes${still ? ', still' : ''}: no page errors`, errors.length === 0, errors.join(' | '));
+      await ctx.close();
+    }),
+  );
 
   // The bar: Contact is the one outlined link, and the name takes you back to the top without a reload
   const boxed = await page.evaluate(() => [...document.querySelectorAll('.site-header nav .nav__link')].map((a) => { const cs = getComputedStyle(a); return [a.dataset.nav, cs.borderTopWidth, parseFloat(cs.borderTopLeftRadius)]; }));

@@ -2,32 +2,22 @@ import { useEffect, useRef, useState } from 'react';
 import { useSite } from '../i18n/index.jsx';
 import './ScenePanel.css';
 
-// One 3D scene on a canvas, with its button. `create` is what draws it: pillarScenes.js on the home
-// page, projectScenes.js on the project pages. The scene is built from its sketch the first time it
-// comes into view and then plays its story once. The drawing is decorative (the text beside it
-// carries the meaning), but its button is a real one, so the story also plays from the keyboard, and
-// it says what happened for assistive tech.
-const seenKey = (kind) => `scene-${kind}`;
+const seenKey = (id) => `scene-${id}`;
 
-export function ScenePanel({ kind, create, className }) {
-  const { t } = useSite();
-  const panel = useRef(null);
-  const canvas = useRef(null);
+// Runs a scene on a canvas: built from its sketch the first time its panel comes into view, after
+// which it plays its story once; on a return visit it stands finished. `id` is what the visit
+// remembers it by, `onEnd` hears where each story ended, `onReady` that it can be asked to play.
+export function useScene({ id, kind, create, panel, canvas, onEnd, onReady }) {
   const scene = useRef(null);
-  const [said, setSaid] = useState('');
-  const [live, setLive] = useState(false);
-  const asked = useRef(false);
-
+  const calls = useRef({});
+  calls.current = { onEnd, onReady };
   useEffect(() => {
-    // only a visitor's own press is announced, not the first run
-    // (a frame later, so a message that repeats is a change after the empty one and is read again)
-    const onEnd = (stage) => asked.current && requestAnimationFrame(() => setSaid(t.scenes[kind].steps?.[stage] ?? t.scenes[kind].done));
-    const s = create({ canvas: canvas.current, panel: panel.current, kind, onEnd });
+    const s = create({ canvas: canvas.current, panel: panel.current, kind, onEnd: (stage) => calls.current.onEnd?.(stage) });
     scene.current = s;
-    setLive(true);
+    calls.current.onReady?.();
     let seen = false;
     try {
-      seen = sessionStorage.getItem(seenKey(kind)) === '1';
+      seen = sessionStorage.getItem(seenKey(id)) === '1';
     } catch {
       /* private windows may refuse storage; play it */
     }
@@ -39,7 +29,7 @@ export function ScenePanel({ kind, create, className }) {
         if (!e.isIntersecting || (!seen && e.intersectionRatio < 0.45)) return;
         s.begin(seen);
         try {
-          sessionStorage.setItem(seenKey(kind), '1');
+          sessionStorage.setItem(seenKey(id), '1');
         } catch {
           /* as above */
         }
@@ -52,7 +42,32 @@ export function ScenePanel({ kind, create, className }) {
       scene.current = null;
       s.destroy();
     };
-  }, [kind, create, t]);
+  }, [id, kind, create, panel, canvas]);
+  return scene;
+}
+
+// One scene with its button. `create` is what draws it: pillarScenes.js on the home page,
+// projectScenes.js on the project pages. The drawing is decorative (the text beside it carries the
+// meaning), but its button is a real one, so the story also plays from the keyboard, and it says
+// what happened for assistive tech.
+export function ScenePanel({ kind, create, className }) {
+  const { t } = useSite();
+  const panel = useRef(null);
+  const canvas = useRef(null);
+  const [said, setSaid] = useState('');
+  const [live, setLive] = useState(false);
+  const asked = useRef(false);
+  const scene = useScene({
+    id: kind,
+    kind,
+    create,
+    panel,
+    canvas,
+    // only a visitor's own press is announced, not the first run
+    // (a frame later, so a message that repeats is a change after the empty one and is read again)
+    onEnd: (stage) => asked.current && requestAnimationFrame(() => setSaid(t.scenes[kind].steps?.[stage] ?? t.scenes[kind].done)),
+    onReady: () => setLive(true),
+  });
 
   return (
     <div className={className} ref={panel}>

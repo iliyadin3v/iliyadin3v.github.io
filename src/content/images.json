@@ -1830,17 +1830,6 @@
     ],
     "edge": "dark"
   },
-  "more-nike": {
-    "width": 300,
-    "height": 200,
-    "files": [
-      {
-        "w": 300,
-        "file": "more-nike-300.webp"
-      }
-    ],
-    "edge": "light"
-  },
   "amazon-support": {
     "width": 2880,
     "height": 1740,
@@ -1948,21 +1937,6 @@
       {
         "w": 2400,
         "file": "amazon-map-2400.webp"
-      }
-    ],
-    "edge": "dark"
-  },
-  "more-amazon": {
-    "width": 804,
-    "height": 536,
-    "files": [
-      {
-        "w": 640,
-        "file": "more-amazon-640.webp"
-      },
-      {
-        "w": 804,
-        "file": "more-amazon-804.webp"
       }
     ],
     "edge": "dark"
@@ -2156,29 +2130,6 @@
       }
     ],
     "edge": "dark"
-  },
-  "more-trip": {
-    "width": 1620,
-    "height": 1080,
-    "files": [
-      {
-        "w": 640,
-        "file": "more-trip-640.webp"
-      },
-      {
-        "w": 1080,
-        "file": "more-trip-1080.webp"
-      },
-      {
-        "w": 1600,
-        "file": "more-trip-1600.webp"
-      },
-      {
-        "w": 1620,
-        "file": "more-trip-1620.webp"
-      }
-    ],
-    "edge": "light"
   },
   "lus-laptop": {
     "width": 4000,
@@ -2450,29 +2401,6 @@
       {
         "w": 2400,
         "file": "lus-icon-2400.webp"
-      }
-    ],
-    "edge": "light"
-  },
-  "more-luscious": {
-    "width": 3667,
-    "height": 2445,
-    "files": [
-      {
-        "w": 640,
-        "file": "more-luscious-640.webp"
-      },
-      {
-        "w": 1080,
-        "file": "more-luscious-1080.webp"
-      },
-      {
-        "w": 1600,
-        "file": "more-luscious-1600.webp"
-      },
-      {
-        "w": 2400,
-        "file": "more-luscious-2400.webp"
       }
     ],
     "edge": "light"

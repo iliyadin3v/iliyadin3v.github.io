@@ -192,11 +192,12 @@ a.wk-frame:hover img {
   grid-column: 1 / span 3;
 }
 .more__list {
+  --more-pic: clamp(168px, 17vw, 248px);
   grid-column: 4 / -1;
 }
 .more__row {
   display: grid;
-  grid-template-columns: 120px minmax(0, 1.1fr) minmax(0, 1.5fr) 64px 24px;
+  grid-template-columns: var(--more-pic) minmax(0, 1.1fr) minmax(0, 1.5fr) 64px 24px;
   align-items: center;
   gap: var(--s-4) var(--s-5);
   min-height: 60px;
@@ -208,21 +209,26 @@ a.wk-frame:hover img {
 a.more__row:hover {
   color: var(--accent-on-night);
 }
+/* A small built scene (rowScenes.js); it plays when the row is pointed at or focused */
 .more__pic {
+  position: relative;
   overflow: hidden;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 8 / 5;
   border-radius: var(--radius-small);
-  background: var(--night-2);
-  box-shadow: 0 0 0 1px var(--frame-line);
+  background: var(--night);
+  box-shadow: 0 0 0 1px var(--night-rule);
+  transition: box-shadow var(--dur-hover) var(--ease);
 }
+.more__pic canvas,
 .more__pic img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 600ms var(--ease-out);
 }
-a.more__row:hover .more__pic img {
-  transform: scale(1.05);
+a.more__row:hover .more__pic,
+a.more__row:focus-visible .more__pic {
+  box-shadow: 0 0 0 1px var(--accent-on-night);
 }
 .more__go svg {
   transition: transform var(--dur-hover) var(--ease);
@@ -239,6 +245,10 @@ a.more__row:hover .more__go svg {
 .more__type {
   color: var(--on-night-2);
   font-size: var(--text-small);
+}
+/* the status stays in one piece: no "self-" at the end of a line */
+.more__type span {
+  white-space: nowrap;
 }
 a.more__row:hover .more__type {
   color: inherit;
@@ -301,12 +311,17 @@ a.more__row:hover .more__type {
     margin-bottom: 0;
   }
   .more__row {
-    grid-template-columns: 88px minmax(0, 1fr) auto;
-    grid-template-areas: 'pic name go' 'pic type year';
+    grid-template-columns: var(--more-pic) minmax(0, 1fr) auto;
+    grid-template-rows: 1fr auto auto auto 1fr;
+    grid-template-areas: 'pic . .' 'pic name go' 'pic type type' 'pic year year' 'pic . .';
     gap: 2px var(--s-4);
+  }
+  .more__list {
+    --more-pic: clamp(120px, 38vw, 200px);
   }
   .more__pic {
     grid-area: pic;
+    aspect-ratio: 5 / 4;
   }
   .more__name {
     align-self: end;
@@ -323,7 +338,6 @@ a.more__row:hover .more__type {
   }
   .more__year {
     grid-area: year;
-    justify-self: end;
   }
   .more__go {
     grid-area: go;

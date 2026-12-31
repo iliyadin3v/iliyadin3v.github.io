@@ -481,7 +481,7 @@ export function createStage({ canvas, panel, kind, scenes, onEnd }) {
     if (!r.width) return;
     P.size(r.width, r.height, Math.min(2, window.devicePixelRatio || 1));
     // on a wide panel the scene stands clear of the button in the corner; on a narrow one it stops above it
-    P.fit(scene.show, scene.cap && r.width > 720 ? [20, 24, 24, 24] : [18, 18, 54, 18], scene.cap ?? 96);
+    P.fit(scene.show, scene.pad ?? (scene.cap && r.width > 720 ? [20, 24, 24, 24] : [18, 18, 54, 18]), scene.cap ?? 96);
     dirty = true;
     if (reduce.matches && begun) finish();
     else {

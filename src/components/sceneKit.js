@@ -74,6 +74,20 @@ export const tone = (l, c, hue) => {
   return { face: `oklch(${l * 100}% ${c} ${hue})`, walls: [k(0.9, 1.2), k(0.7, 1.45), k(0.52, 1.35)] };
 };
 
+// ---------- Parts ----------
+// Short names for the parts most scenes share
+export const shop = ({ solid, C, T }) => ({
+  slab: (x, y, w, d, h, r, tone, more) => solid({ p: rect(x, y, w, d, r), h, tone, ...more }),
+  puck: (cx, cy, r, h, tone, more) => solid({ p: disc(cx, cy, r), h, tone, ...more }),
+  // an outline standing up: its front is at y, it reaches back by its depth
+  board: (y, deep, up3, tone, more) => solid({ up3, y, deep, h: Math.max(...up3.filter((_, i) => i % 2)), tone, ...more }),
+  screen: (x, y, w, d, marks, more) => solid({ p: rect(x, y, w, d, 0.12), h: 0.15, tone: T.screen, edge: C.hair, marks, ...more }),
+  line: (x, y, w, d = 0.07, alpha = 0.5) => ({ p: rect(x, y, w, d, d / 2), fill: C.ink, alpha }),
+  dark: (x, y, w, d = 0.08) => ({ p: rect(x, y, w, d, d / 2), fill: C.night, alpha: 0.8 }),
+});
+// A mark that is on by degrees: { on: 0 } drives its strength
+export const lamp = (p, fill, o, k = 1) => ({ p, fill, get alpha() { return o.on * k; } });
+
 // ---------- Painter ----------
 export function createPainter(canvas) {
   const ctx = canvas.getContext('2d');

@@ -90,10 +90,10 @@ export const selected = [
 // TripTryst and Luscious confirmed as work assignments by Iliya on 2026-11-17. EVOLVE removed at his
 // request on 2026-12-30.
 export const archive = [
-  { name: 'Nike checkout', type: 'Checkout redesign', status: 'Self-initiated', year: '2025', image: 'more-nike', href: '/work/nike/' },
-  { name: 'Amazon support', type: 'Tested support redesign', status: 'Self-initiated', year: '2025', image: 'more-amazon', href: '/work/amazon/' },
-  { name: 'TripTryst', type: 'Travel booking website', status: 'Work assignment', year: '2024', image: 'more-trip', href: '/work/triptryst/' },
-  { name: 'Luscious', type: 'Recipe website', status: 'Work assignment', year: '2024', image: 'more-luscious', href: '/work/luscious/' },
+  { name: 'Nike checkout', type: 'Checkout redesign', status: 'Self-initiated', year: '2025', scene: 'nike', href: '/work/nike/' },
+  { name: 'Amazon support', type: 'Tested support redesign', status: 'Self-initiated', year: '2025', scene: 'amazon', href: '/work/amazon/' },
+  { name: 'TripTryst', type: 'Travel booking website', status: 'Work assignment', year: '2024', scene: 'triptryst', href: '/work/triptryst/' },
+  { name: 'Luscious', type: 'Recipe website', status: 'Work assignment', year: '2024', scene: 'luscious', href: '/work/luscious/' },
 ];
 
 // "How I work on Plater": the plan as four straight steps, then the same work as it really went,
